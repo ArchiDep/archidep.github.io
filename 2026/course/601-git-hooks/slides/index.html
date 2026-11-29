@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Git Hooks · ArchiDep</title>
+<meta name="description" content="Slides for the Git Hooks chapter of the ArchiDep course." />
+<link rel="canonical" href="https://archidep.ch/2026/course/601-git-hooks/slides/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="ArchiDep" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Git Hooks" />
+<meta property="og:description" content="Slides for the Git Hooks chapter of the ArchiDep course." />
+<meta property="og:url" content="https://archidep.ch/2026/course/601-git-hooks/slides/" />
+<meta name="twitter:card" content="summary" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="/2026/assets/course/slides-940eb979bd223be9b42860b5ee22039e.css">
+    <link rel="stylesheet" href="/2026/assets/theme/slides-1bfa61bfe965aba7f67ce0bcd0c97c9d.css">
+  </head>
+  <body data-theme="light">
+    <div class="reveal">
+      <div class="slides">
+        <section data-markdown>
+          <textarea data-template># Git Hooks
+
+Architecture & Deployment <!-- .element: class="subtitle" -->
+
+**Notes:**
+
+Learn what a Git hook is, where it runs, and two ways of deploying an
+application with a `git push`.
+
+**Recommended reading**
+
+- [Version Control with Git](/2026/course/201-git/)
+- [Collaborating with Git](/2026/course/203-git-collaborating/)
+
+---
+
+## What is a Git hook?
+
+A **program that Git runs** when an action happens.
+
+- Found **by its name** in the `.git/hooks` directory
+- Run only if it is **executable**
+
+**Notes:**
+
+A hook can be any kind of executable file: a shell script, a Python script, a
+compiled program. The `.sample` files Git puts in `.git/hooks` are examples:
+their extension keeps Git from running them.
+
+---
+
+### Hooks for most actions
+
+| Hook           | Runs                      |
+| :------------- | :------------------------ |
+| `pre-commit`   | Before a commit           |
+| `commit-msg`   | After writing the message |
+| `pre-push`     | Before sending a push     |
+| `pre-receive`  | Before taking a push      |
+| `post-receive` | After taking a push       |
+
+**Notes:**
+
+The `git help hooks` command lists every hook, with when each one runs.
+
+---
+
+## Where does a hook run?
+
+<img class="w-11/12" src="./images/where-hooks-run-edaf91be9becdc79ba827e8d6cc37d3e.svg" alt="Git on your computer runs the pre-commit and pre-push hooks; Git on the server, which receives the push, runs the pre-receive and post-receive hooks" />
+
+**Notes:**
+
+A server-side hook runs on the server, but what it prints is sent back to the
+terminal of whoever pushed, on lines that start with `remote:`.
+
+---
+
+### Before or after the action
+
+- `pre-...` runs **before**: if it fails, the action **does not happen**
+- `post-...` runs **after**: the action **has already happened**
+
+**Notes:**
+
+A hook fails when it ends with a non-zero exit status. A failing `pre-receive`
+hook makes the server refuse the push.
+
+---
+
+### Hooks are not cloned
+
+A hook is **not part of the repository's history**.
+
+A clone brings the commits, **never the hooks**.
+
+**Notes:**
+
+This is on purpose: otherwise, cloning a repository from the Internet could make
+your computer run someone else's program the next time you commit.
+
+---
+
+## Deploying with a push
+
+<!-- slide-front-matter class: center, middle -->
+
+Push to the **server**, or push to **GitHub** with a **webhook**
+
+---
+
+### Pushing to the server
+
+<img class="w-11/12" src="./images/push-to-server-699fee6e50df76abdbf96fb36c6cc8c0.svg" alt="git push on your computer connects to Git on the server over SSH; Git runs the post-receive hook, which restarts the application" />
+
+**Notes:**
+
+[Heroku](https://www.heroku.com), one of the first cloud platforms, deploys this
+way, with `git push heroku main`.
+
+---
+
+### What is a webhook?
+
+An **HTTP request** that a service sends to another one **when something
+happens**.
+
+A webhook is **not a Git hook**.
+
+---
+
+### Pushing to GitHub, with a webhook
+
+<img class="w-11/12" src="./images/push-to-github-webhook-986e3e3dafc3e5dc979a551dc5975590.svg" alt="git push on your computer goes to GitHub; GitHub sends a webhook, an HTTP request, to the hosting platform; the platform fetches the code from GitHub and starts the application" />
+
+**Notes:**
+
+The push never reaches the platform. You connect the platform to your GitHub
+repository once, and it registers its webhook with GitHub for you.
+</textarea>
+        </section>
+      </div>
+    </div>
+
+    <script src="/2026/assets/course/slides-2c72572e9136d3599f72d77b37c5d8d6.js">
+    </script>
+
+    <div id="meta" class="absolute bottom-4 left-4 z-10 flex items-end gap-2 font-meta">
+      <a id="heig-vd-logo" href="https://heig-vd.ch/" target="_blank" rel="noopener noreferrer">
+        <img src="/favicons/heig.png" alt="HEIG-VD logo" width="40" height="40">
+      </a>
+
+      <a href="https://github.com/ArchiDep/website/blob/d8f743028a9d08fd4094532fae53e2bb6729c86b/course/chapters/601-git-hooks/slides/slides.md" class="tooltip" data-tip="Source code" target="_blank" rel="noopener noreferrer">
+        <svg class="size-6 opacity-50 hover:opacity-100" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <title>GitHub</title>
+  <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path>
+</svg>
+      </a>
+
+      <a id="download-pdf" href="https://github.com/ArchiDep/archidep.github.io/releases/download/pdf/2026/archidep-601-git-hooks-slides.pdf" class="print:hidden tooltip" data-tip="Download PDF" download>
+        <svg xmlns="http://www.w3.org/2000/svg" class="size-6 opacity-50 hover:opacity-100" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m.75 12 3 3m0 0 3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/>
+</svg>
+      </a>
+
+      <a href="https://archidep.ch/2026/course/601-git-hooks/slides/" class="tooltip print:hidden" data-tip="Go to the live site.">
+  <span class="badge badge-warning badge-sm">Backup copy</span>
+</a>
+    </div>
+
+    <div id="footer" class="tooltip absolute bottom-4 left-1/4 right-1/4 z-10 text-center font-meta text-sm opacity-25 hover:opacity-100">
+      <div class="tooltip-content">
+        <ul class="list-none m-0 p-0 flex flex-col gap-1">
+          <li>Architecture &amp; Deployment 2026-2027</li>
+          <li class="text-xs">
+            v0.1.0 on branch main
+          </li>
+          
+          <li class="text-xs">
+            Rev: d8f743028a9d08fd4094532fae53e2bb6729c86b
+          </li>
+        </ul>
+      </div>
+      <a href="https://archidep.ch" class="!no-underline hover:!underline">
+        ArchiDep 26-27 main@d8f7430
+      </a>
+    </div>
+  </body>
+</html>

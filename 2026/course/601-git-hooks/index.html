@@ -5,13 +5,13 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Git Hooks · ArchiDep</title>
-<meta name="description" content="Learn the basics of Git hooks." />
+<meta name="description" content="Learn what a Git hook is, where it runs, and two ways of deploying an application with a git push." />
 <link rel="canonical" href="https://archidep.ch/2026/course/601-git-hooks/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="ArchiDep" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:title" content="Git Hooks" />
-<meta property="og:description" content="Learn the basics of Git hooks." />
+<meta property="og:description" content="Learn what a Git hook is, where it runs, and two ways of deploying an application with a git push." />
 <meta property="og:url" content="https://archidep.ch/2026/course/601-git-hooks/" />
 <meta name="twitter:card" content="summary" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -97,7 +97,7 @@
       </span>
     </li>
     <li>
-      <a href="https://github.com/ArchiDep/website/blob/bccb2928ed888db1ef5b6e904337db42073bbb46/course/chapters/601-git-hooks/subject.md">Rev: bccb2928ed888db1ef5b6e904337db42073bbb46</a>
+      <a href="https://github.com/ArchiDep/website/blob/d8f743028a9d08fd4094532fae53e2bb6729c86b/course/chapters/601-git-hooks/subject.md">Rev: d8f743028a9d08fd4094532fae53e2bb6729c86b</a>
     </li>
   </ul>
 </div>
@@ -120,7 +120,8 @@
   Git Hooks
 </h1>
 
-      <div class="my-4"><p>Learn the basics of Git hooks.</p></div>
+      <div class="my-4"><p>Learn what a Git hook is, where it runs, and two ways of deploying an
+application with a <code>git push</code>.</p></div>
 
       <div class="my-4 toc collapse screen:collapse-arrow print:collapse-open bg-neutral/25 dark:bg-neutral border-base-300 border @toc:hidden">
         <input type="checkbox">
@@ -131,24 +132,39 @@
         <nav class="toc collapse-content text-sm" aria-labelledby="on-this-page-inline-title">
           <ul class="section-nav">
   <li class="toc-entry toc-h2">
+    <a href="#presentation">Presentation</a>
+    
+  </li><li class="toc-entry toc-h2">
     <a href="#what-is-a-git-hook">What is a Git hook?</a>
     <ul class="section-nav">
   <li class="toc-entry toc-h3">
-    <a href="#what-kind-of-hooks-are-there">What kind of hooks are there?</a>
+    <a href="#creating-a-hook">Creating a hook</a>
     
   </li><li class="toc-entry toc-h3">
-    <a href="#how-can-i-create-a-hook">How can I create a hook?</a>
-    <ul class="section-nav">
-  <li class="toc-entry toc-h4">
-    <a href="#hooks-are-not-under-version-control">Hooks are not under version control</a>
+    <a href="#what-kinds-of-hooks-are-there">What kinds of hooks are there?</a>
     
   </li>
 </ul>
-  </li><li class="toc-entry toc-h3">
-    <a href="#how-do-i-use-a-hook">How do I use a hook?</a>
+  </li><li class="toc-entry toc-h2">
+    <a href="#where-does-a-hook-run">Where does a hook run?</a>
+    
+  </li><li class="toc-entry toc-h2">
+    <a href="#before-or-after-the-action">Before or after the action</a>
+    
+  </li><li class="toc-entry toc-h2">
+    <a href="#hooks-are-not-cloned">Hooks are not cloned</a>
+    
+  </li><li class="toc-entry toc-h2">
+    <a href="#deploying-with-a-push">Deploying with a push</a>
+    <ul class="section-nav">
+  <li class="toc-entry toc-h3">
+    <a href="#pushing-to-the-server">Pushing to the server</a>
     
   </li><li class="toc-entry toc-h3">
-    <a href="#what-are-hooks-good-for">What are hooks good for?</a>
+    <a href="#pushing-to-github-with-a-webhook">Pushing to GitHub, with a webhook</a>
+    
+  </li><li class="toc-entry toc-h3">
+    <a href="#comparing-the-two">Comparing the two</a>
     
   </li>
 </ul>
@@ -162,7 +178,25 @@
 
       
 
-      
+      <div class="not-prose print:hidden">
+  <div class="mt-4 mb-2 flex justify-between items-end gap-x-2">
+    <h2 id="presentation" class="text-4xl font-bold">Presentation</h2>
+    <div class="flex items-center gap-2">
+      <a href="/2026/course/601-git-hooks/slides/?show-notes=true" target="_blank" rel="noopener noreferrer" class="flex items-center gap-x-2 opacity-75 hover:opacity-100 tooltip" data-tip="Open with speaker notes">
+        <svg xmlns="http://www.w3.org/2000/svg" class="size-8" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/>
+</svg>
+      </a>
+      <a href="/2026/course/601-git-hooks/slides/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-x-2 opacity-75 hover:opacity-100 tooltip" data-tip="Open">
+        <svg xmlns="http://www.w3.org/2000/svg" class="size-8" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5m.75-9 3-3 2.148 2.148A12.061 12.061 0 0 1 16.5 7.605"/>
+</svg>
+      </a>
+    </div>
+  </div>
+
+  <iframe class="w-full aspect-video dark:opacity-85" src="/2026/course/601-git-hooks/slides/?view=scroll" title="Slides"></iframe>
+</div>
 
       <p><strong>You will need</strong></p>
 <ul>
@@ -177,96 +211,235 @@
 <li><a href="/2026/cheatsheets/shell-scripting/">Shell Scripting</a></li>
 </ul>
 <h2 id="what-is-a-git-hook">What is a Git hook?<a href="#what-is-a-git-hook" aria-label="Link to heading 'What is a Git hook?'" data-heading-content="What is a Git hook?" class="anchor"></a></h2>
-<p>A Git hook is <strong>an executable file</strong> that can be <strong>triggered when certain
-actions occur</strong>. Hooks can be any kind of executable file, e.g. a compiled
-binary program, a shell script, a Ruby script, a Python script, etc.</p>
-<p>Hooks must be executable files with a specific name in the <code>hooks</code> directory
-inside a repository’s Git directory (inside the <code>.git</code> directory in a normal
-repository).</p>
-<p>You can find example hook files in most Git repositores:</p>
+<p>A Git hook is <strong>a program that Git runs when a certain action happens</strong>: before
+a commit, after a push has been received, and so on. A hook can be any kind of
+executable file: a shell script, a Python script, a compiled program, etc.</p>
+<p>Git finds a hook by its name, in the <code>hooks</code> directory of a repository’s Git
+directory (<code>.git/hooks</code> in a normal repository). A file named <code>pre-commit</code> in
+that directory is run before each commit, a file named <code>post-receive</code> after each
+push the repository receives. Git only runs a hook that is executable.</p>
+<p>Every repository created by <code>git init</code> or <code>git clone</code> starts with example hooks:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">cd</span> <span class="l-function-call">/path/to/a/git/repository</span></span>
 <span class="l-line" data-line="2"></span>
-<span class="l-line" data-line="3">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">cat</span> <span class="l-function-call">.git/hooks/pre-commit.sample</span></span>
-<span class="l-line" data-line="4"><span class="l-comment">#!/bin/sh</span></span>
-<span class="l-line" data-line="5"><span class="l-comment">#</span></span>
-<span class="l-line" data-line="6"><span class="l-comment"># An example hook script to verify what is about to be committed.</span></span>
-<span class="l-line" data-line="7"><span class="l-function-call">...</span></span></code></pre>
-<div class="note note-more"><div class="title"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /><span>More information</span></div><div class="content"><p>These example files are not triggered because they are not executable and do not
-have the right name.</p></div></div>
-<h3 id="what-kind-of-hooks-are-there">What kind of hooks are there?<a href="#what-kind-of-hooks-are-there" aria-label="Link to heading 'What kind of hooks are there?'" data-heading-content="What kind of hooks are there?" class="anchor"></a></h3>
-<p>Hook scripts must have a specific name (and be executable) to be triggered.</p>
-<p>These hook scripts are only limited by a developer’s imagination.
-Some example hook scripts include:</p>
+<span class="l-line" data-line="3">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">ls</span> <span class="l-function-call">.git/hooks</span></span>
+<span class="l-line" data-line="4"><span class="l-function-call">applypatch-msg.sample</span>      <span class="l-variable-parameter">pre-merge-commit.sample</span>    <span class="l-variable-parameter">push-to-checkout.sample</span></span>
+<span class="l-line" data-line="5"><span class="l-function-call">commit-msg.sample</span>          <span class="l-variable-parameter">pre-push.sample</span>            <span class="l-variable-parameter">sendemail-validate.sample</span></span>
+<span class="l-line" data-line="6"><span class="l-function-call">fsmonitor-watchman.sample</span>  <span class="l-variable-parameter">pre-rebase.sample</span>          <span class="l-variable-parameter">update.sample</span></span>
+<span class="l-line" data-line="7"><span class="l-function-call">post-update.sample</span>         <span class="l-variable-parameter">pre-receive.sample</span></span>
+<span class="l-line" data-line="8"><span class="l-function-call">pre-applypatch.sample</span>      <span class="l-variable-parameter">prepare-commit-msg.sample</span></span>
+<span class="l-line" data-line="9"><span class="l-function-call">pre-commit.sample</span></span>
+<span class="l-line" data-line="10"></span>
+<span class="l-line" data-line="11">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">cat</span> <span class="l-function-call">.git/hooks/pre-commit.sample</span></span>
+<span class="l-line" data-line="12"><span class="l-comment">#!/bin/sh</span></span>
+<span class="l-line" data-line="13"><span class="l-comment">#</span></span>
+<span class="l-line" data-line="14"><span class="l-comment"># An example hook script to verify what is about to be committed.</span></span>
+<span class="l-line" data-line="15"><span class="l-function-call">...</span></span></code></pre>
+<p>These examples are executable, but Git never runs them: their <code>.sample</code>
+extension means that their names are not the names Git looks for. Removing the
+extension would turn one into a real hook.</p>
+<h3 id="creating-a-hook">Creating a hook<a href="#creating-a-hook" aria-label="Link to heading 'Creating a hook'" data-heading-content="Creating a hook" class="anchor"></a></h3>
+<p>Create a new repository:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">cd</span> <span class="l-function-call">/path/to/projects</span></span>
+<span class="l-line" data-line="2">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">mkdir</span> <span class="l-function-call">git-hook-example</span></span>
+<span class="l-line" data-line="3">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">cd</span> <span class="l-function-call">git-hook-example</span></span>
+<span class="l-line" data-line="4">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">git</span> <span class="l-function-call">init</span></span></code></pre>
+<p>Create a hook script named <code>pre-commit</code>, which Git will run before every commit,
+and make it executable:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">echo</span> <span class="l-string">&#39;#!/bin/bash&#39;</span> <span class="l-operator">&gt;</span> <span class="l-string-special-path">.git/hooks/pre-commit</span></span>
+<span class="l-line" data-line="2">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">echo</span> <span class="l-string">&#39;echo You are about to commit...&#39;</span> <span class="l-operator">&gt;&gt;</span> <span class="l-string-special-path">.git/hooks/pre-commit</span></span>
+<span class="l-line" data-line="3">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">chmod</span> <span class="l-function-call">+x</span> <span class="l-variable-parameter">.git/hooks/pre-commit</span></span></code></pre>
+<p>You now have a <code>pre-commit</code> hook:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">cat</span> <span class="l-function-call">.git/hooks/pre-commit</span></span>
+<span class="l-line" data-line="2"><span class="l-comment">#!/bin/bash</span></span>
+<span class="l-line" data-line="3"><span class="l-function-builtin">echo</span> <span class="l-variable-parameter">You</span> <span class="l-variable-parameter">are</span> <span class="l-variable-parameter">about</span> <span class="l-variable-parameter">to</span> <span class="l-variable-parameter">commit...</span></span></code></pre>
+<p>Make a commit. Git runs the hook first, and its output appears in your terminal
+before the commit’s:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">echo</span> <span class="l-function-call">content</span> <span class="l-operator">&gt;</span> <span class="l-string-special-path">file.txt</span></span>
+<span class="l-line" data-line="2">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">git</span> <span class="l-function-call">add</span> <span class="l-variable-parameter">.</span></span>
+<span class="l-line" data-line="3">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">git</span> <span class="l-function-call">commit</span> <span class="l-variable-parameter">-m</span> <span class="l-string">&quot;Test&quot;</span></span>
+<span class="l-line" data-line="4"><span class="l-function-call">You</span> <span class="l-variable-parameter">are</span> <span class="l-variable-parameter">about</span> <span class="l-variable-parameter">to</span> <span class="l-variable-parameter">commit...</span></span>
+<span class="l-line" data-line="5"><span class="l-punctuation-bracket">[</span><span class="l-function-call">main</span> <span class="l-punctuation-bracket">(</span><span class="l-function-call">root-commit</span><span class="l-punctuation-bracket">)</span> 14b306d<span class="l-punctuation-bracket">]</span> <span class="l-function-call">Test</span></span>
+<span class="l-line" data-line="6"> <span class="l-number">1</span> <span class="l-variable-parameter">file</span> <span class="l-variable-parameter">changed,</span> <span class="l-number">1</span> <span class="l-variable-parameter">insertion</span><span class="l-punctuation-bracket">(</span><span class="l-function-call">+</span><span class="l-punctuation-bracket">)</span></span>
+<span class="l-line" data-line="7"> <span class="l-function-call">create</span> <span class="l-variable-parameter">mode</span> <span class="l-number">100644</span> <span class="l-variable-parameter">file.txt</span></span></code></pre>
+<h3 id="what-kinds-of-hooks-are-there">What kinds of hooks are there?<a href="#what-kinds-of-hooks-are-there" aria-label="Link to heading 'What kinds of hooks are there?'" data-heading-content="What kinds of hooks are there?" class="anchor"></a></h3>
+<p>There are hooks for most of what Git does. Some examples:</p>
 <table>
 <thead>
 <tr>
 <th align="left">Hook</th>
+<th align="left">When Git runs it</th>
 <th align="left">Example usage</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td align="left"><code>pre-commit</code></td>
-<td align="left">Check the commit message for spelling errors.</td>
+<td align="left">Before a commit is made</td>
+<td align="left">Check that the code follows the coding style.</td>
+</tr>
+<tr>
+<td align="left"><code>commit-msg</code></td>
+<td align="left">After the commit message is written</td>
+<td align="left">Check that the message follows a convention.</td>
+</tr>
+<tr>
+<td align="left"><code>pre-push</code></td>
+<td align="left">Before a push sends commits</td>
+<td align="left">Run the tests before sharing the code.</td>
 </tr>
 <tr>
 <td align="left"><code>pre-receive</code></td>
-<td align="left">Enforce project coding standards.</td>
-</tr>
-<tr>
-<td align="left"><code>post-commit</code></td>
-<td align="left">Email/SMS team members of a new commit.</td>
+<td align="left">When a push arrives, before it is taken</td>
+<td align="left">Refuse commits that break the project’s rules.</td>
 </tr>
 <tr>
 <td align="left"><code>post-receive</code></td>
-<td align="left">Push the code to production.</td>
+<td align="left">After a push has been taken</td>
+<td align="left">Deploy the new version of an application.</td>
 </tr>
 </tbody>
 </table>
-<p>You can type the <code>git help hooks</code> command to get the full list of hooks and
-their documentation. A full list is also available <a href="https://githooks.com" target="_blank" rel="noopener noreferrer">here</a>.</p>
-<h3 id="how-can-i-create-a-hook">How can I create a hook?<a href="#how-can-i-create-a-hook" aria-label="Link to heading 'How can I create a hook?'" data-heading-content="How can I create a hook?" class="anchor"></a></h3>
-<p>Create a new repository:</p>
-<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">cd</span> <span class="l-function-call">/path/to/projects</span></span>
-<span class="l-line" data-line="2">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">mkdir</span> <span class="l-function-call">git-hook-example</span></span>
-<span class="l-line" data-line="3">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">cd</span> <span class="l-function-call">git-hook-example</span></span>
-<span class="l-line" data-line="4">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">git</span> <span class="l-function-call">init</span></span></code></pre>
-<p>Create a hook script named <code>pre-commit</code> that will be executed before every
-commit:</p>
-<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">echo</span> <span class="l-string">&#39;#!/bin/bash&#39;</span> <span class="l-operator">&gt;</span> <span class="l-string-special-path">.git/hooks/pre-commit</span></span>
-<span class="l-line" data-line="2">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">echo</span> <span class="l-string">&#39;echo You are about to commit...&#39;</span> <span class="l-operator">&gt;&gt;</span> <span class="l-string-special-path">.git/hooks/pre-commit</span></span>
-<span class="l-line" data-line="3">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">chmod</span> <span class="l-function-call">+x</span> <span class="l-variable-parameter">.git/hooks/pre-commit</span></span></code></pre>
-<p>You now have a <code>pre-commit</code> hook script:</p>
-<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">cat</span> <span class="l-function-call">.git/hooks/pre-commit</span></span>
-<span class="l-line" data-line="2"><span class="l-comment">#!/bin/bash</span></span>
-<span class="l-line" data-line="3"><span class="l-function-builtin">echo</span> <span class="l-variable-parameter">You</span> <span class="l-variable-parameter">are</span> <span class="l-variable-parameter">about</span> <span class="l-variable-parameter">to</span> <span class="l-variable-parameter">commit...</span></span></code></pre>
-<h4 id="hooks-are-not-under-version-control">Hooks are not under version control<a href="#hooks-are-not-under-version-control" aria-label="Link to heading 'Hooks are not under version control'" data-heading-content="Hooks are not under version control" class="anchor"></a></h4>
-<p>Note that hooks are not part of the working tree and thus <strong>cannot be put under
-version control</strong>:</p>
+<p>The <code>git help hooks</code> command lists them all, with when each one runs.</p>
+<h2 id="where-does-a-hook-run">Where does a hook run?<a href="#where-does-a-hook-run" aria-label="Link to heading 'Where does a hook run?'" data-heading-content="Where does a hook run?" class="anchor"></a></h2>
+<p>A hook runs <strong>on the machine where Git performs the action</strong>, in the repository
+that performs it:</p>
+<ul>
+<li>The hooks of a commit (<code>pre-commit</code>, <code>commit-msg</code>) and of a push being sent
+(<code>pre-push</code>) run on <strong>your computer</strong>, in your repository, because that is
+where you commit and push from. They are called <strong>client-side</strong> hooks.</li>
+<li>The hooks of a push being received (<code>pre-receive</code>, <code>post-receive</code>) run <strong>on
+the machine that receives the push</strong>, in the repository you push to. They are
+called <strong>server-side</strong> hooks.</li>
+</ul>
+<p>When you push to a repository on a server, Git on the server runs its hooks.
+What a hook prints there is sent back to your terminal, on lines that start with
+<code>remote:</code>, so that you can see what happened on the other side.</p>
+<h2 id="before-or-after-the-action">Before or after the action<a href="#before-or-after-the-action" aria-label="Link to heading 'Before or after the action'" data-heading-content="Before or after the action" class="anchor"></a></h2>
+<p>A hook ends with an exit status, like any other program: <code>0</code> if it succeeded,
+anything else if it failed. What a failure changes depends on whether the hook
+runs before or after the action:</p>
+<ul>
+<li>A hook named <code>pre-...</code> runs <strong>before</strong> the action. If it fails, Git <strong>does not
+perform the action</strong>. A failing <code>pre-commit</code> hook prevents the commit, and a
+failing <code>pre-receive</code> hook makes the server refuse the push.</li>
+<li>A hook named <code>post-...</code> runs <strong>after</strong> the action. The action has already
+happened, so a failing <code>post-receive</code> hook cannot undo the push: Git can only
+report the failure.</li>
+</ul>
+<div class="note note-more"><div class="title"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /><span>More information</span></div><div class="content"><p>This is how a Git hosting service such as GitHub can refuse some pushes, for
+example a push to a protected branch: its servers check the push before taking
+it, as a <code>pre-receive</code> hook would.</p></div></div>
+<h2 id="hooks-are-not-cloned">Hooks are not cloned<a href="#hooks-are-not-cloned" aria-label="Link to heading 'Hooks are not cloned'" data-heading-content="Hooks are not cloned" class="anchor"></a></h2>
+<p>The <code>hooks</code> directory is in the Git directory, not in the working directory, so
+a hook is <strong>not part of the repository’s history</strong>. You cannot commit it, and
+<code>git status</code> never shows it. In the example repository above, the <code>pre-commit</code>
+hook exists, but Git has nothing to commit:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">git</span> <span class="l-function-call">status</span></span>
 <span class="l-line" data-line="2"><span class="l-function-call">On</span> <span class="l-variable-parameter">branch</span> <span class="l-variable-parameter">main</span></span>
-<span class="l-line" data-line="3"></span>
-<span class="l-line" data-line="4"><span class="l-function-call">No</span> <span class="l-variable-parameter">commits</span> <span class="l-variable-parameter">yet</span></span>
-<span class="l-line" data-line="5"></span>
-<span class="l-line" data-line="6"><span class="l-function-call">nothing</span> <span class="l-variable-parameter">to</span> <span class="l-variable-parameter">commit</span> <span class="l-punctuation-bracket">(</span><span class="l-function-call">create/copy</span> <span class="l-variable-parameter">files</span> <span class="l-variable-parameter">and</span> <span class="l-variable-parameter">use</span> <span class="l-string">&quot;git add&quot;</span> <span class="l-variable-parameter">to</span> <span class="l-variable-parameter">track</span><span class="l-punctuation-bracket">)</span></span></code></pre>
-<div class="note note-more"><div class="title"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /><span>More information</span></div><div class="content"><p>This is a good thing, as you don’t want people to be able to send malicious hook
-scripts to your machine every time you clone a repository from the Internet.</p></div></div>
-<h3 id="how-do-i-use-a-hook">How do I use a hook?<a href="#how-do-i-use-a-hook" aria-label="Link to heading 'How do I use a hook?'" data-heading-content="How do I use a hook?" class="anchor"></a></h3>
-<p>Following the previous example, make a commit and the <code>pre-commit</code> hook will be
-automatically triggered:</p>
-<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">echo</span> <span class="l-function-call">content</span> <span class="l-operator">&gt;</span> <span class="l-string-special-path">file.txt</span></span>
-<span class="l-line" data-line="2">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">git</span> <span class="l-function-call">add</span> <span class="l-variable-parameter">.</span></span>
-<span class="l-line" data-line="3">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">git</span> <span class="l-function-call">commit</span> <span class="l-variable-parameter">-m</span> <span class="l-string">&quot;Test&quot;</span></span>
-<span class="l-line" data-line="4"></span>
-<span class="l-line" data-line="5"><span class="l-function-call">You</span> <span class="l-variable-parameter">are</span> <span class="l-variable-parameter">about</span> <span class="l-variable-parameter">to</span> <span class="l-variable-parameter">commit...</span></span>
-<span class="l-line" data-line="6"></span>
-<span class="l-line" data-line="7"><span class="l-punctuation-bracket">[</span><span class="l-function-call">main</span> <span class="l-variable-parameter">14b306d]</span> <span class="l-variable-parameter">Test</span></span>
-<span class="l-line" data-line="8"> <span class="l-number">1</span> <span class="l-variable-parameter">file</span> <span class="l-variable-parameter">changed,</span> <span class="l-number">1</span> <span class="l-variable-parameter">insertion</span><span class="l-punctuation-bracket">(</span>+<span class="l-punctuation-bracket">)</span>, <span class="l-number">1</span> <span class="l-variable-parameter">deletion</span><span class="l-punctuation-bracket">(</span>-<span class="l-punctuation-bracket">)</span></span></code></pre>
-<h3 id="what-are-hooks-good-for">What are hooks good for?<a href="#what-are-hooks-good-for" aria-label="Link to heading 'What are hooks good for?'" data-heading-content="What are hooks good for?" class="anchor"></a></h3>
-<p>Hooks can be a way to automate repetitive or mundane tasks, like removing
-trailing spaces at each commit.</p>
-<p>Or they can be used to automate deployments, for example to run the latest
-version of a server-side application every time new commits are pushed.</p>
+<span class="l-line" data-line="3"><span class="l-function-call">nothing</span> <span class="l-variable-parameter">to</span> <span class="l-variable-parameter">commit,</span> <span class="l-variable-parameter">working</span> <span class="l-variable-parameter">tree</span> <span class="l-variable-parameter">clean</span></span></code></pre>
+<p>When you clone a repository, you therefore get its commits, but never its
+hooks.</p>
+<p>This is on purpose. A hook is a program that runs on your machine whenever you
+use Git. If hooks came with a clone, anyone publishing a repository on the
+Internet could make your computer run their program as soon as you committed in
+it.</p>
+<div class="note note-more"><div class="title"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /><span>More information</span></div><div class="content"><p>A team that wants to share hooks can still commit hook scripts in an ordinary
+directory of the repository, and have each developer tell Git to use them, with
+the <code>core.hooksPath</code> setting. Each developer has to make that choice for their
+own copy.</p></div></div>
+<h2 id="deploying-with-a-push">Deploying with a push<a href="#deploying-with-a-push" aria-label="Link to heading 'Deploying with a push'" data-heading-content="Deploying with a push" class="anchor"></a></h2>
+<p>Hooks can be used to deploy an application: every time new commits are pushed,
+the new version is installed and started, with no other command to type. There
+are two common ways of doing this, depending on where the push goes. Both are in
+use, and each one suits some projects better than the other.</p>
+<h3 id="pushing-to-the-server">Pushing to the server<a href="#pushing-to-the-server" aria-label="Link to heading 'Pushing to the server'" data-heading-content="Pushing to the server" class="anchor"></a></h3>
+<p>The first way is to <strong>push directly to the machine that runs the application</strong>.
+The repository of the deployment is a remote of your repository, as GitHub is,
+reached with Git over SSH. A <code>post-receive</code> hook on the server installs the new
+version and restarts the application. This is what you will do in <a href="/2026/course/602-git-automated-deployment/">the automated
+deployment exercise</a>.</p>
+<p><img src="slides/images/push-to-server-699fee6e50df76abdbf96fb36c6cc8c0.svg" alt="git push on the developer’s computer connects over SSH to Git on the server, which runs the post-receive hook, which restarts the application" /></p>
+<p>Some platforms work the same way. <a href="https://www.heroku.com" target="_blank" rel="noopener noreferrer">Heroku</a>, one of the first cloud
+platforms, made deployment with <code>git push heroku main</code> popular: your repository
+has a remote on Heroku’s servers, and the push itself builds your application.
+The build happens before the push is taken, as in a <code>pre-receive</code> hook, so its
+output appears in your terminal on <code>remote:</code> lines, and a build that fails makes
+Heroku refuse the push.</p>
+<h3 id="pushing-to-github-with-a-webhook">Pushing to GitHub, with a webhook<a href="#pushing-to-github-with-a-webhook" aria-label="Link to heading 'Pushing to GitHub, with a webhook'" data-heading-content="Pushing to GitHub, with a webhook" class="anchor"></a></h3>
+<p>The second way is to <strong>push to GitHub, and let GitHub notify the machine that
+deploys</strong>. The push does not go to the deployment at all.</p>
+<p>A <strong>webhook</strong> is an HTTP request that a service sends to another one when
+something happens. Here, after each push, GitHub sends an HTTP request to an
+address chosen by the deployment, saying which repository received new commits.
+The deployment then fetches the new commits from GitHub, and builds and starts
+the new version.</p>
+<p><img src="slides/images/push-to-github-webhook-986e3e3dafc3e5dc979a551dc5975590.svg" alt="git push on the developer’s computer goes to GitHub, which sends a webhook, an HTTP request, to the hosting platform, which then fetches the code from GitHub" /></p>
+<p>This is how many hosting platforms deploy from a GitHub repository, as you will
+see later in this course. You connect the platform to your repository once, and
+it registers its webhook with GitHub for you.</p>
+<div class="note note-warning"><div class="title"><svg
+  class="size-6"
+  xmlns="http://www.w3.org/2000/svg"
+  fill="none"
+  viewBox="0 0 24 24"
+  stroke-width="1.5"
+  stroke="currentColor"
+>
+  <path
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"
+  />
+</svg><span>Warning</span></div><div class="content"><p>A webhook is <strong>not a Git hook</strong>, despite the similar name. A Git hook is a
+program that Git runs. A webhook is an HTTP request that a web service sends.
+Git itself plays no part in it.</p></div></div>
+<h3 id="comparing-the-two">Comparing the two<a href="#comparing-the-two" aria-label="Link to heading 'Comparing the two'" data-heading-content="Comparing the two" class="anchor"></a></h3>
+<p>The two ways do the same thing, a deployment on every push, but not in the same
+place:</p>
+<table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="left">Push to the server</th>
+<th align="left">Push to GitHub, with a webhook</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Where your push goes</td>
+<td align="left">To the deployment, over SSH</td>
+<td align="left">To GitHub only</td>
+</tr>
+<tr>
+<td align="left">What triggers the deployment</td>
+<td align="left">A Git hook, on the server</td>
+<td align="left">An HTTP request from GitHub</td>
+</tr>
+<tr>
+<td align="left">Who can deploy</td>
+<td align="left">Whoever can connect to the server</td>
+<td align="left">Whoever can push to the repository on GitHub</td>
+</tr>
+<tr>
+<td align="left">Where you see the deployment’s output</td>
+<td align="left">In your terminal, on <code>remote:</code> lines</td>
+<td align="left">In the platform’s web interface</td>
+</tr>
+<tr>
+<td align="left">Can a failed deployment refuse a push</td>
+<td align="left">Yes</td>
+<td align="left">No: GitHub has taken the push before the deployment</td>
+</tr>
+<tr>
+<td align="left">How the deployment gets the code</td>
+<td align="left">It receives it from you</td>
+<td align="left">It fetches it from GitHub</td>
+</tr>
+</tbody>
+</table>
+<p>When you push to your server, GitHub and your server are two separate remotes.
+Each one has what you pushed to it, and nothing else. When a platform deploys
+from GitHub, you only push to GitHub, and the deployment follows it.</p>
 <h2 id="references">References<a href="#references" aria-label="Link to heading 'References'" data-heading-content="References" class="anchor"></a></h2>
 <ul>
 <li><a href="https://git-scm.com/book/en/v2" target="_blank" rel="noopener noreferrer">Pro Git Book</a>
@@ -274,7 +447,8 @@ version of a server-side application every time new commits are pushed.</p>
 <li><a href="https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks" target="_blank" rel="noopener noreferrer">Customizing Git - Git Hooks</a></li>
 </ul>
 </li>
-<li><a href="https://githooks.com" target="_blank" rel="noopener noreferrer">Git Hooks</a></li>
+<li><a href="https://git-scm.com/docs/githooks" target="_blank" rel="noopener noreferrer">githooks: the reference documentation of Git hooks</a></li>
+<li><a href="https://docs.github.com/en/webhooks/about-webhooks" target="_blank" rel="noopener noreferrer">GitHub: About webhooks</a></li>
 </ul>
 
       <div class="@toc:hidden w-full flex justify-center items-center">
@@ -292,24 +466,39 @@ version of a server-side application every time new commits are pushed.</p>
       <nav class="toc min-h-0 overflow-y-auto overscroll-contain" aria-labelledby="on-this-page-title">
         <ul class="section-nav">
   <li class="toc-entry toc-h2">
+    <a href="#presentation">Presentation</a>
+    
+  </li><li class="toc-entry toc-h2">
     <a href="#what-is-a-git-hook">What is a Git hook?</a>
     <ul class="section-nav">
   <li class="toc-entry toc-h3">
-    <a href="#what-kind-of-hooks-are-there">What kind of hooks are there?</a>
+    <a href="#creating-a-hook">Creating a hook</a>
     
   </li><li class="toc-entry toc-h3">
-    <a href="#how-can-i-create-a-hook">How can I create a hook?</a>
-    <ul class="section-nav">
-  <li class="toc-entry toc-h4">
-    <a href="#hooks-are-not-under-version-control">Hooks are not under version control</a>
+    <a href="#what-kinds-of-hooks-are-there">What kinds of hooks are there?</a>
     
   </li>
 </ul>
-  </li><li class="toc-entry toc-h3">
-    <a href="#how-do-i-use-a-hook">How do I use a hook?</a>
+  </li><li class="toc-entry toc-h2">
+    <a href="#where-does-a-hook-run">Where does a hook run?</a>
+    
+  </li><li class="toc-entry toc-h2">
+    <a href="#before-or-after-the-action">Before or after the action</a>
+    
+  </li><li class="toc-entry toc-h2">
+    <a href="#hooks-are-not-cloned">Hooks are not cloned</a>
+    
+  </li><li class="toc-entry toc-h2">
+    <a href="#deploying-with-a-push">Deploying with a push</a>
+    <ul class="section-nav">
+  <li class="toc-entry toc-h3">
+    <a href="#pushing-to-the-server">Pushing to the server</a>
     
   </li><li class="toc-entry toc-h3">
-    <a href="#what-are-hooks-good-for">What are hooks good for?</a>
+    <a href="#pushing-to-github-with-a-webhook">Pushing to GitHub, with a webhook</a>
+    
+  </li><li class="toc-entry toc-h3">
+    <a href="#comparing-the-two">Comparing the two</a>
     
   </li>
 </ul>
@@ -325,8 +514,12 @@ version of a server-side application every time new commits are pushed.</p>
   <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m.75 12 3 3m0 0 3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/>
 </svg>
         </a>
-        
-        <a href="https://github.com/ArchiDep/website/blob/bccb2928ed888db1ef5b6e904337db42073bbb46/course/chapters/601-git-hooks/subject.md" class="tooltip" data-tip="Source code" target="_blank" rel="noopener noreferrer">
+        <a href="https://github.com/ArchiDep/archidep.github.io/releases/download/pdf/2026/archidep-601-git-hooks-slides.pdf" class="tooltip" data-tip="Slides PDF" download>
+          <svg xmlns="http://www.w3.org/2000/svg" class="size-6 opacity-50 hover:opacity-100" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5m.75-9 3-3 2.148 2.148A12.061 12.061 0 0 1 16.5 7.605"/>
+</svg>
+        </a>
+        <a href="https://github.com/ArchiDep/website/blob/d8f743028a9d08fd4094532fae53e2bb6729c86b/course/chapters/601-git-hooks/subject.md" class="tooltip" data-tip="Source code" target="_blank" rel="noopener noreferrer">
           <svg class="size-6 opacity-50 hover:opacity-100" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <title>GitHub</title>
   <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path>
@@ -726,7 +919,7 @@ version of a server-side application every time new commits are pushed.</p>
           <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-4:flex course-item-due">
+      </li><li class="group hidden peer-has-checked/section-4:flex course-item-done">
         <a href="/2026/course/508-dns-config/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
@@ -744,7 +937,7 @@ version of a server-side application every time new commits are pushed.</p>
           <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-4:flex course-item-due">
+      </li><li class="group hidden peer-has-checked/section-4:flex course-item-done">
         <a href="/2026/course/510-nginx-static-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
@@ -753,7 +946,7 @@ version of a server-side application every time new commits are pushed.</p>
           
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-4:flex course-item-due">
+      </li><li class="group hidden peer-has-checked/section-4:flex course-item-done">
         <a href="/2026/course/511-nginx-reverse-proxy-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
@@ -762,7 +955,7 @@ version of a server-side application every time new commits are pushed.</p>
           
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-4:flex course-item-due">
+      </li><li class="group hidden peer-has-checked/section-4:flex course-item-done">
         <a href="/2026/course/512-brewscale-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
@@ -771,7 +964,7 @@ version of a server-side application every time new commits are pushed.</p>
           
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-4:flex course-item-next">
+      </li><li class="group hidden peer-has-checked/section-4:flex course-item-done">
         <a href="/2026/course/513-tls/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
@@ -780,7 +973,7 @@ version of a server-side application every time new commits are pushed.</p>
           <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-4:flex course-item-next">
+      </li><li class="group hidden peer-has-checked/section-4:flex course-item-due">
         <a href="/2026/course/514-certbot-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
@@ -789,7 +982,7 @@ version of a server-side application every time new commits are pushed.</p>
           
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-4:flex course-item-next">
+      </li><li class="group hidden peer-has-checked/section-4:flex course-item-due">
         <a href="/2026/course/515-revprod-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
@@ -800,32 +993,24 @@ version of a server-side application every time new commits are pushed.</p>
         </a>
       </li>
     
-      <li class="peer/section-5 group/section-5 course-section-future">
+      <li class="peer/section-5 group/section-5 course-section-next">
         <label for="section-automated-deployment-toggle" class="flex justify-between items-center">
           <span class="text-base-content/50 cursor-default">Automated Deployment</span>
-          <span class="group-has-checked/section-5:hidden">
-            <svg xmlns="http://www.w3.org/2000/svg" class="size-4 text-base-content/50" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
-</svg>
-          </span>
-          <span class="hidden group-has-checked/section-5:inline">
-            <svg xmlns="http://www.w3.org/2000/svg" class="size-4 text-base-content/50" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5"/>
-</svg>
-          </span>
-          <input type="checkbox" id="section-automated-deployment-toggle" class="hidden" checked>
+          
+          
+          <input type="checkbox" id="section-automated-deployment-toggle" class="hidden" checked disabled>
         </label>
       </li>
-      <li class="group hidden peer-has-checked/section-5:flex course-item-future course-item-current">
+      <li class="group hidden peer-has-checked/section-5:flex course-item-next course-item-current">
         <a href="/2026/course/601-git-hooks/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
   <span>Git Hooks</span>
 </span>
-          
+          <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-5:flex course-item-future">
+      </li><li class="group hidden peer-has-checked/section-5:flex course-item-next">
         <a href="/2026/course/602-git-automated-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
@@ -834,7 +1019,7 @@ version of a server-side application every time new commits are pushed.</p>
           
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-5:flex course-item-future">
+      </li><li class="group hidden peer-has-checked/section-5:flex course-item-next">
         <a href="/2026/course/603-graded-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f3c6-0a00e865c445d42dfb9f64bedfab8cf8.svg" alt="Graded exercise" width="20" height="20" /></span>
@@ -1026,7 +1211,7 @@ version of a server-side application every time new commits are pushed.</p>
         <span class="font-title">ArchiDep</span>
       </a>
       <span class="tooltip tooltip-left">
-        <span class="tooltip-content">main@bccb292</span>
+        <span class="tooltip-content">main@d8f7430</span>
         <span class="font-title">0.1.0</span>
       </span>
       

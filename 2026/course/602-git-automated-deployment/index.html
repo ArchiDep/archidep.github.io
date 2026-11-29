@@ -5,13 +5,13 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Set up an automated deployment with Git hooks · ArchiDep</title>
-<meta name="description" content="This guide describes how to automatically deploy a PHP application when pushing commits to a server." />
+<meta name="description" content="The goal of this exercise is to deploy a new version of Guess It with a single git push from your computer to your server, and a Git hook that installs and restarts the new version for you." />
 <link rel="canonical" href="https://archidep.ch/2026/course/602-git-automated-deployment/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="ArchiDep" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:title" content="Set up an automated deployment with Git hooks" />
-<meta property="og:description" content="This guide describes how to automatically deploy a PHP application when pushing commits to a server." />
+<meta property="og:description" content="The goal of this exercise is to deploy a new version of Guess It with a single git push from your computer to your server, and a Git hook that installs and restarts the new version for you." />
 <meta property="og:url" content="https://archidep.ch/2026/course/602-git-automated-deployment/" />
 <meta name="twitter:card" content="summary" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -97,7 +97,7 @@
       </span>
     </li>
     <li>
-      <a href="https://github.com/ArchiDep/website/blob/bccb2928ed888db1ef5b6e904337db42073bbb46/course/chapters/602-git-automated-deployment/exercise.md">Rev: bccb2928ed888db1ef5b6e904337db42073bbb46</a>
+      <a href="https://github.com/ArchiDep/website/blob/d8f743028a9d08fd4094532fae53e2bb6729c86b/course/chapters/602-git-automated-deployment/exercise.md">Rev: d8f743028a9d08fd4094532fae53e2bb6729c86b</a>
     </li>
   </ul>
 </div>
@@ -120,8 +120,9 @@
   Set up an automated deployment with Git hooks
 </h1>
 
-      <div class="my-4"><p>This guide describes how to automatically deploy a PHP application when pushing
-commits to a server.</p></div>
+      <div class="my-4"><p>The goal of this exercise is to deploy a new version of Guess It with a single
+<code>git push</code> from your computer to your server, and a <a href="/2026/course/601-git-hooks/">Git hook</a> that
+installs and restarts the new version for you.</p></div>
 
       <div class="my-4 toc collapse screen:collapse-arrow print:collapse-open bg-neutral/25 dark:bg-neutral border-base-300 border @toc:hidden">
         <input type="checkbox">
@@ -135,38 +136,75 @@ commits to a server.</p></div>
     <a href="#legend"><img class="emoji" src="/2026/assets/emoji/1f4dc-5f8aee4f266854e41de9778beaf7abca.svg" alt="📜" width="20" height="20" /> Legend</a>
     
   </li><li class="toc-entry toc-h2">
-    <a href="#set-up-directories"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Set up directories</a>
+    <a href="#requirements"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Requirements</a>
     
   </li><li class="toc-entry toc-h2">
-    <a href="#update-the-todolist-nginx-configuration"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Update the todolist nginx configuration</a>
+    <a href="#make-a-change-to-deploy"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Make a change to deploy</a>
     
   </li><li class="toc-entry toc-h2">
-    <a href="#create-a-bare-git-repository-on-the-server"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Create a bare Git repository on the server</a>
-    <ul class="section-nav">
-  <li class="toc-entry toc-h3">
-    <a href="#add-a-post-receive-hook-to-the-git-repository"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Add a <code>post-receive</code> hook to the Git repository</a>
-    
-  </li>
-</ul>
-  </li><li class="toc-entry toc-h2">
-    <a href="#add-the-servers-git-repository-as-a-remote"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Add the server’s Git repository as a remote</a>
+    <a href="#add-your-server-as-a-remote"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Add your server as a remote</a>
     
   </li><li class="toc-entry toc-h2">
-    <a href="#trigger-an-automated-deployment"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Trigger an automated deployment</a>
-    <ul class="section-nav">
-  <li class="toc-entry toc-h3">
-    <a href="#check-that-the-automated-deployment-worked-on-the-server"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Check that the automated deployment worked on the server</a>
+    <a href="#push-to-your-server"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Push to your server</a>
     
-  </li>
-</ul>
   </li><li class="toc-entry toc-h2">
-    <a href="#commit-a-change-to-the-project-and-deploy-it"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Commit a change to the project and deploy it</a>
+    <a href="#let-a-push-update-your-deployment"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Let a push update your deployment</a>
+    
+  </li><li class="toc-entry toc-h2">
+    <a href="#push-again"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Push again</a>
+    
+  </li><li class="toc-entry toc-h2">
+    <a href="#add-a-post-receive-hook"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Add a <code>post-receive</code> hook</a>
+    
+  </li><li class="toc-entry toc-h2">
+    <a href="#deploy-with-a-push"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Deploy with a push</a>
+    
+  </li><li class="toc-entry toc-h2">
+    <a href="#look-at-what-the-push-changed"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Look at what the push changed</a>
+    
+  </li><li class="toc-entry toc-h2">
+    <a href="#keep-github-up-to-date"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Keep GitHub up to date</a>
     
   </li><li class="toc-entry toc-h2">
     <a href="#what-have-i-done"><img class="emoji" src="/2026/assets/emoji/1f3c1-8e9a2d7ef44c1052a246e062e4c3f796.svg" alt="🏁" width="20" height="20" /> What have I done?</a>
     <ul class="section-nav">
   <li class="toc-entry toc-h3">
     <a href="#architecture"><img class="emoji" src="/2026/assets/emoji/1f3db-dbe34f53028e0d3a38ebb7d3c1af041e.svg" alt="🏛️" width="20" height="20" /> Architecture</a>
+    
+  </li>
+</ul>
+  </li><li class="toc-entry toc-h2">
+    <a href="#where-is-everything"><img class="emoji" src="/2026/assets/emoji/1f4c1-ecf869302151b7838aff2f2125920206.svg" alt="📁" width="20" height="20" /> Where is everything?</a>
+    
+  </li><li class="toc-entry toc-h2">
+    <a href="#troubleshooting"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> Troubleshooting</a>
+    <ul class="section-nav">
+  <li class="toc-entry toc-h3">
+    <a href="#-remote-rejected-main---main-branch-is-currently-checked-out"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> <code>! [remote rejected] main -&gt; main (branch is currently checked out)</code></a>
+    
+  </li><li class="toc-entry toc-h3">
+    <a href="#-remote-rejected-main---main-working-directory-has-unstaged-changes"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> <code>! [remote rejected] main -&gt; main (Working directory has unstaged changes)</code></a>
+    
+  </li><li class="toc-entry toc-h3">
+    <a href="#does-not-appear-to-be-a-git-repository"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> <code>does not appear to be a git repository</code></a>
+    
+  </li><li class="toc-entry toc-h3">
+    <a href="#everything-up-to-date"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> <code>Everything up-to-date</code></a>
+    
+  </li><li class="toc-entry toc-h3">
+    <a href="#hint-the-hookspost-receive-hook-was-ignored-because-its-not-set-as-executable"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> <code>hint: The 'hooks/post-receive' hook was ignored because it's not set as executable.</code></a>
+    
+  </li><li class="toc-entry toc-h3">
+    <a href="#my-push-works-but-no-line-starts-with-remote"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> My push works, but no line starts with <code>remote:</code></a>
+    
+  </li><li class="toc-entry toc-h3">
+    <a href="#the-hook-stops-before-deployment-successful"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> The hook stops before <code>Deployment successful</code></a>
+    
+  </li><li class="toc-entry toc-h3">
+    <a href="#the-site-still-shows-the-old-version"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> The site still shows the old version</a>
+    
+  </li><li class="toc-entry toc-h3">
+    <a href="#502-bad-gateway-after-a-push"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> 502 Bad Gateway after a push</a>
     
   </li>
 </ul>
@@ -212,216 +250,1026 @@ commits to a server.</p></div>
   </li>
 </ul>
 
-      <p>It assumes that you have performed the previous <a href="/2026/course/511-nginx-reverse-proxy-deployment/">nginx &amp; PHP-FPM exercise</a>.</p>
-<h2 id="set-up-directories"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Set up directories<a href="#set-up-directories" aria-label="Link to heading 'Set up directories'" data-heading-content="Set up directories" class="anchor"></a></h2>
-<div class="callout callout-exercise group/callout"><div class="icon image"><img class="emoji" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="🛠️" width="20" height="20" /></div><div class="container"><div class="content"><p>Connect to your cloud server with SSH for this part of the exercise.</p></div></div></div>
-<p>Create two directories, <code>todolist-automated</code> and <code>todolist-automated-repo</code>, in your home directory:</p>
-<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">cd</span></span>
-<span class="l-line" data-line="2">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">mkdir</span> <span class="l-function-call">todolist-automated</span></span>
-<span class="l-line" data-line="3">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">mkdir</span> <span class="l-function-call">todolist-automated-repo</span></span></code></pre>
-<p>The <code>todolist-automated-repo</code> directory will be the Git repository. Later you
-will add it as a remote in your local Git repository, so that you can push
-commits to it.</p>
-<p>The <code>todolist-automated</code> directory will contain the currently deployed version
-of the code. The goal is that every time you push commits to the repository,
-this directory is automatically updated.</p>
-<h2 id="update-the-todolist-nginx-configuration"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Update the todolist nginx configuration<a href="#update-the-todolist-nginx-configuration" aria-label="Link to heading 'Update the todolist nginx configuration'" data-heading-content="Update the todolist nginx configuration" class="anchor"></a></h2>
-<p>In previous exercises you configured nginx to serve the PHP application from the
-<code>todolist-repo</code> directory. Edit that configuration:</p>
-<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">sudo</span> <span class="l-function-call">nano</span> <span class="l-variable-parameter">/etc/nginx/sites-available/todolist</span></span></code></pre>
-<p>Change <code>todolist-repo</code> to <code>todolist-automated</code> so that nginx looks for files in
-the correct directory.</p>
-<p>Tell nginx to reload its configuration:</p>
-<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">sudo</span> <span class="l-function-call">systemctl</span> <span class="l-variable-parameter">reload</span> <span class="l-variable-parameter">nginx</span></span></code></pre>
-<p>The site at http://todolist.jde.archidep.ch may not work anymore. You may get a
-<code>404 Not Found</code> error from nginx since there are no files in the
-<code>todolist-automated</code> directory yet.</p>
-<h2 id="create-a-bare-git-repository-on-the-server"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Create a bare Git repository on the server<a href="#create-a-bare-git-repository-on-the-server" aria-label="Link to heading 'Create a bare Git repository on the server'" data-heading-content="Create a bare Git repository on the server" class="anchor"></a></h2>
-<p>Git will not let you push commits to a normal repository with a working tree,
-so you need to use a bare repository instead, with only its Git directory:</p>
-<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">cd</span> <span class="l-function-call">~/todolist-automated-repo</span></span>
-<span class="l-line" data-line="2">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">git</span> <span class="l-function-call">init</span> <span class="l-variable-parameter">--bare</span></span>
-<span class="l-line" data-line="3"><span class="l-function-call">Initialized</span> <span class="l-variable-parameter">empty</span> <span class="l-variable-parameter">Git</span> <span class="l-variable-parameter">repository</span> <span class="l-variable-parameter">in</span> <span class="l-variable-parameter">/home/jde/todolist-automated-repo/</span></span></code></pre>
-<div class="callout callout-more group/callout" data-callout="602-git-automated-deployment:git-bare-repository"><div class="icon image"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></div><div class="container"><input id="callout-602-git-automated-deployment:git-bare-repository" type="checkbox" class="peer hidden" /><div class="content"><p>Remember that a Git repository has several parts: <a href="/2026/course/201-git/slides/#/11">the Git directory where the
-project’s history is stored, and the working tree which contains the current
-version of the files you are working on</a>.</p>
-<p>A bare repository is a repository with only a Git directory and no working tree.
-The project’s files are not checked out. It’s used mostly on servers for sharing
-or automation. Read <a href="https://www.saintsjd.com/2011/01/what-is-a-bare-git-repository/" target="_blank" rel="noopener noreferrer">What is a bare repository?</a> for more information.</p></div><label for="callout-602-git-automated-deployment:git-bare-repository" class="more tell-me-more">Would you like to know more?</label><div class="controls"><label for="callout-602-git-automated-deployment:git-bare-repository" class="less join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f31f-030fc6691abd2ab36c1d90407e02505e.svg" alt="🌟" width="20" height="20" /></span> Amazing!</label><button type="button" class="always-tell-me-more join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></span> Always tell me more!</button></div><button type="button" class="stop-telling-me-more"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f635-200d-1f4ab-8a44746659bab9f133830029b166edff.svg" alt="😵‍💫" width="20" height="20" /></span> Stop telling me more...</button></div></div>
-<h3 id="add-a-post-receive-hook-to-the-git-repository"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Add a <code>post-receive</code> hook to the Git repository<a href="#add-a-post-receive-hook-to-the-git-repository" aria-label="Link to heading 'Add a post-receive hook to the Git repository'" data-heading-content="Add a post-receive hook to the Git repository" class="anchor"></a></h3>
-<p>Copy this script:</p>
+      <h2 id="requirements"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Requirements<a href="#requirements" aria-label="Link to heading 'Requirements'" data-heading-content="Requirements" class="anchor"></a></h2>
+<p>Make sure you have completed the <a href="/2026/course/514-certbot-deployment/">TLS exercise</a> first:</p>
+<ul>
+<li>Guess It is deployed in <code>/srv/guessit</code>, a clone of your fork, as in the <a href="/2026/course/501-git-clone-deployment/">Git
+clone exercise</a>.</li>
+<li>Its configuration is in the environment, not in the code, and <code>git status</code> in
+<code>/srv/guessit</code> shows no changes, as at the end of <a href="/2026/course/504-config-through-environment/#pull-the-latest-version-on-the-server">the configuration
+exercise</a>.</li>
+<li>systemd runs it as the <code>guessit</code> user, as in the <a href="/2026/course/506-systemd-deployment/">systemd
+exercise</a>.</li>
+<li>nginx serves it at a name of its own over HTTPS, such as
+<code>https://guessit.jde.archidepN.ch</code>.</li>
+</ul>
+<p>Visit Guess It in your browser and check that it works.</p>
+<h2 id="make-a-change-to-deploy"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Make a change to deploy<a href="#make-a-change-to-deploy" aria-label="Link to heading 'Make a change to deploy'" data-heading-content="Make a change to deploy" class="anchor"></a></h2>
+<div class="callout callout-exercise group/callout"><div class="icon image"><img class="emoji" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="🛠️" width="20" height="20" /></div><div class="container"><div class="content"><p>Do this part of the exercise on your computer, not on your server.</p></div></div></div>
+<p>Open the <code>guessit-ex</code> directory of your fork, on your computer, in your editor.
+Find the navigation bar near the end of <code>server.js</code>, and change the name it
+shows, so that you can tell which version your server runs:</p>
+<pre class="lumis"><code class="language-javascript" translate="no" tabindex="0"><span class="l-line" data-line="1">  <span class="l-operator">&lt;</span><span class="l-tag-builtin">body</span><span class="l-operator">&gt;</span></span>
+<span class="l-line" data-line="2">    <span class="l-tag-delimiter">&lt;</span><span class="l-tag-builtin">nav</span> <span class="l-keyword-type">class</span><span class="l-operator">=</span>&quot;<span class="l-tag-attribute">navbar</span> <span class="l-tag-attribute">navbar-dark</span> <span class="l-tag-attribute">mb-4</span>&quot; <span class="l-tag-attribute">style</span><span class="l-operator">=</span><span class="l-string">&quot;background-color: var(--accent);&quot;</span><span class="l-tag-delimiter">&gt;</span></span>
+<span class="l-line" data-line="3">      <span class="l-tag-delimiter">&lt;</span><span class="l-tag-builtin">div</span> <span class="l-keyword-type">class</span><span class="l-operator">=</span>&quot;<span class="l-tag-attribute">container</span>&quot;<span class="l-tag-delimiter">&gt;</span></span>
+<span class="l-line l-highlighted" data-line="4">        <span class="l-tag-delimiter">&lt;</span><span class="l-tag-builtin">a</span> <span class="l-keyword-type">class</span><span class="l-operator">=</span>&quot;<span class="l-tag-attribute">navbar-brand</span>&quot; <span class="l-tag-attribute">href</span><span class="l-operator">=</span><span class="l-string">&quot;<span class="l-string-special-url">/</span>&quot;</span><span class="l-tag-delimiter">&gt;</span><span class="l-markup-link-label">🎯 Guess It, deployed with Git</span><span class="l-tag-delimiter">&lt;/</span><span class="l-tag-builtin">a</span><span class="l-tag-delimiter">&gt;</span></span>
+<span class="l-line" data-line="5">      <span class="l-tag-delimiter">&lt;/</span><span class="l-tag-builtin">div</span><span class="l-tag-delimiter">&gt;</span></span>
+<span class="l-line" data-line="6">    <span class="l-tag-delimiter">&lt;/</span><span class="l-tag-builtin">nav</span><span class="l-tag-delimiter">&gt;</span></span></code></pre>
+<p>Commit <strong>only</strong> <code>server.js</code>. Your copy may have other changes that you have not
+committed, such as the password you put in <code>schema.sql</code> during the <a href="/2026/course/410-sftp-deployment/">SFTP
+deployment</a>:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">git</span> <span class="l-function-call">add</span> <span class="l-variable-parameter">server.js</span></span>
+<span class="l-line" data-line="2">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">git</span> <span class="l-function-call">commit</span> <span class="l-variable-parameter">-m</span> <span class="l-string">&quot;Change the title&quot;</span></span></code></pre>
+<p>Do not push it to GitHub yet.</p>
+<h2 id="add-your-server-as-a-remote"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Add your server as a remote<a href="#add-your-server-as-a-remote" aria-label="Link to heading 'Add your server as a remote'" data-heading-content="Add your server as a remote" class="anchor"></a></h2>
+<p>Still in <code>guessit-ex</code> on your computer, add the deployment on your server as a
+new remote, named <code>archidep</code>:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">git</span> <span class="l-function-call">remote</span> <span class="l-variable-parameter">add</span> <span class="l-variable-parameter">archidep</span> <span class="l-variable-parameter">jde@W.X.Y.Z:/srv/guessit</span></span></code></pre>
+<div class="note note-tip"><div class="title"><img class="emoji" src="/2026/assets/emoji/1f48e-5a8d9af8b5b3922097b2cccfce844630.svg" alt="💎" width="20" height="20" /><span>Tip</span></div><div class="content"><p>Replace <code>jde</code> with your username and <code>W.X.Y.Z</code> with your server’s public IP
+address.</p></div></div>
+<p>The URL has the shape <code>&lt;user&gt;@&lt;host&gt;:&lt;path&gt;</code>. Git connects to your server over
+SSH, as the <code>ssh</code> command does, and authenticates you with your SSH key. It then
+looks for a repository at the path after the colon. This one starts with <code>/</code>, so
+it is an absolute path. A path without a leading <code>/</code> is relative to your home
+directory on the server.</p>
+<p>Your repository now has two remotes: <code>origin</code>, your fork on GitHub, and
+<code>archidep</code>, your server.</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">git</span> <span class="l-function-call">remote</span> <span class="l-variable-parameter">-v</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">archidep</span>  <span class="l-variable-parameter">jde@W.X.Y.Z:/srv/guessit</span> <span class="l-punctuation-bracket">(</span><span class="l-function-call">fetch</span><span class="l-punctuation-bracket">)</span></span>
+<span class="l-line" data-line="3"><span class="l-function-call">archidep</span>  <span class="l-variable-parameter">jde@W.X.Y.Z:/srv/guessit</span> <span class="l-punctuation-bracket">(</span><span class="l-function-call">push</span><span class="l-punctuation-bracket">)</span></span>
+<span class="l-line" data-line="4"><span class="l-function-call">origin</span>    <span class="l-variable-parameter">git@github.com:YOUR_GITHUB_USERNAME/guessit-ex.git</span> <span class="l-punctuation-bracket">(</span><span class="l-function-call">fetch</span><span class="l-punctuation-bracket">)</span></span>
+<span class="l-line" data-line="5"><span class="l-function-call">origin</span>    <span class="l-variable-parameter">git@github.com:YOUR_GITHUB_USERNAME/guessit-ex.git</span> <span class="l-punctuation-bracket">(</span><span class="l-function-call">push</span><span class="l-punctuation-bracket">)</span></span></code></pre>
+<h2 id="push-to-your-server"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Push to your server<a href="#push-to-your-server" aria-label="Link to heading 'Push to your server'" data-heading-content="Push to your server" class="anchor"></a></h2>
+<p>Push your <code>main</code> branch to your server:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">git</span> <span class="l-function-call">push</span> <span class="l-variable-parameter">archidep</span> <span class="l-variable-parameter">main</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">...</span></span>
+<span class="l-line" data-line="3"><span class="l-function-call">remote:</span> <span class="l-variable-parameter">error:</span> <span class="l-variable-parameter">refusing</span> <span class="l-variable-parameter">to</span> <span class="l-variable-parameter">update</span> <span class="l-variable-parameter">checked</span> <span class="l-variable-parameter">out</span> <span class="l-variable-parameter">branch:</span> <span class="l-variable-parameter">refs/heads/main</span></span>
+<span class="l-line" data-line="4"><span class="l-function-call">remote:</span> <span class="l-variable-parameter">error:</span> <span class="l-variable-parameter">By</span> <span class="l-variable-parameter">default,</span> <span class="l-variable-parameter">updating</span> <span class="l-variable-parameter">the</span> <span class="l-variable-parameter">current</span> <span class="l-variable-parameter">branch</span> <span class="l-variable-parameter">in</span> <span class="l-variable-parameter">a</span> <span class="l-variable-parameter">non-bare</span> <span class="l-variable-parameter">repository</span></span>
+<span class="l-line" data-line="5"><span class="l-function-call">remote:</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">denied,</span> <span class="l-variable-parameter">because</span> <span class="l-variable-parameter">it</span> <span class="l-variable-parameter">will</span> <span class="l-variable-parameter">make</span> <span class="l-variable-parameter">the</span> <span class="l-variable-parameter">index</span> <span class="l-variable-parameter">and</span> <span class="l-variable-parameter">work</span> <span class="l-variable-parameter">tree</span> <span class="l-variable-parameter">inconsistent</span></span>
+<span class="l-line" data-line="6"><span class="l-function-call">remote:</span> <span class="l-variable-parameter">with</span> <span class="l-variable-parameter">what</span> <span class="l-variable-parameter">you</span> <span class="l-variable-parameter">pushed,</span> <span class="l-variable-parameter">and</span> <span class="l-variable-parameter">will</span> <span class="l-variable-parameter">require</span> <span class="l-string">&#39;git reset --hard&#39;</span> <span class="l-variable-parameter">to</span> <span class="l-variable-parameter">match</span></span>
+<span class="l-line" data-line="7"><span class="l-function-call">remote:</span> <span class="l-variable-parameter">the</span> <span class="l-variable-parameter">work</span> <span class="l-variable-parameter">tree</span> <span class="l-variable-parameter">to</span> <span class="l-variable-parameter">HEAD.</span></span>
+<span class="l-line" data-line="8"><span class="l-function-call">...</span></span>
+<span class="l-line" data-line="9"><span class="l-function-call">To</span> <span class="l-variable-parameter">W.X.Y.Z:/srv/guessit</span></span>
+<span class="l-line" data-line="10"> <span class="l-operator">!</span> <span class="l-punctuation-bracket">[</span><span class="l-function-call">remote</span> <span class="l-variable-parameter">rejected]</span> <span class="l-variable-parameter">main</span> <span class="l-variable-parameter">-</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">main</span> <span class="l-punctuation-bracket">(</span><span class="l-function-call">branch</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">currently</span> <span class="l-variable-parameter">checked</span> <span class="l-variable-parameter">out</span><span class="l-punctuation-bracket">)</span></span>
+<span class="l-line" data-line="11">error: <span class="l-function-call">failed</span> <span class="l-variable-parameter">to</span> <span class="l-variable-parameter">push</span> <span class="l-variable-parameter">some</span> <span class="l-variable-parameter">refs</span> <span class="l-variable-parameter">to</span> <span class="l-string">&#39;W.X.Y.Z:/srv/guessit&#39;</span></span></code></pre>
+<p>Your server refused the push. The lines starting with <code>remote:</code> were printed by
+Git on your server, and sent back to your terminal.</p>
+<p><code>main</code> is the branch checked out in <code>/srv/guessit</code>, the one its files come
+from. By default, a push only moves the branch to the commit you pushed, and
+leaves the files as they are. Your deployment’s files would then no longer match
+its branch, so Git refuses the push instead. You will tell it to update the
+files as well.</p>
+<div class="callout callout-more group/callout" data-callout="602-git-automated-deployment:git-push-checked-out-branch"><div class="icon image"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></div><div class="container"><input id="callout-602-git-automated-deployment:git-push-checked-out-branch" type="checkbox" class="peer hidden" /><div class="content"><p>In Git’s message, the <strong>work tree</strong> is the working directory, and the <strong>index</strong>
+is the staging area. After such a push, <code>main</code> would point to your new commit,
+while the working directory and the staging area would still hold the previous
+version. <code>git status</code> on your server would then show the difference as changes
+made by hand, undoing your commit.</p>
+<p>A repository that only receives pushes, such as your fork on GitHub, is usually
+a <strong>bare</strong> repository: a Git directory with no working directory at all, created
+with <code>git init --bare</code>. Nothing is checked out in it, so a push never has files
+to update. Your server’s repository cannot be bare, since its working directory
+is your deployment.</p></div><label for="callout-602-git-automated-deployment:git-push-checked-out-branch" class="more tell-me-more">Would you like to know more?</label><div class="controls"><label for="callout-602-git-automated-deployment:git-push-checked-out-branch" class="less join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f31f-030fc6691abd2ab36c1d90407e02505e.svg" alt="🌟" width="20" height="20" /></span> Great!</label><button type="button" class="always-tell-me-more join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></span> Always tell me more!</button></div><button type="button" class="stop-telling-me-more"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f635-200d-1f4ab-8a44746659bab9f133830029b166edff.svg" alt="😵‍💫" width="20" height="20" /></span> Stop telling me more...</button></div></div>
+<h2 id="let-a-push-update-your-deployment"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Let a push update your deployment<a href="#let-a-push-update-your-deployment" aria-label="Link to heading 'Let a push update your deployment'" data-heading-content="Let a push update your deployment" class="anchor"></a></h2>
+<div class="callout callout-exercise group/callout"><div class="icon image"><img class="emoji" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="🛠️" width="20" height="20" /></div><div class="container"><div class="content"><p>Connect to your server with SSH for this part of the exercise.</p></div></div></div>
+<p>Go into your deployment, and check that it has no changes:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">cd</span> <span class="l-function-call">/srv/guessit</span></span>
+<span class="l-line" data-line="2"></span>
+<span class="l-line" data-line="3">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">git</span> <span class="l-function-call">status</span></span>
+<span class="l-line" data-line="4"><span class="l-function-call">On</span> <span class="l-variable-parameter">branch</span> <span class="l-variable-parameter">main</span></span>
+<span class="l-line" data-line="5"><span class="l-function-call">Your</span> <span class="l-variable-parameter">branch</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">up</span> <span class="l-variable-parameter">to</span> <span class="l-variable-parameter">date</span> <span class="l-variable-parameter">with</span> <span class="l-string">&#39;origin/main&#39;</span><span class="l-variable-parameter">.</span></span>
+<span class="l-line" data-line="6"></span>
+<span class="l-line" data-line="7"><span class="l-function-call">nothing</span> <span class="l-variable-parameter">to</span> <span class="l-variable-parameter">commit,</span> <span class="l-variable-parameter">working</span> <span class="l-variable-parameter">tree</span> <span class="l-variable-parameter">clean</span></span></code></pre>
+<p>Configure the repository so that Git updates the files of the working directory
+when a push updates the branch checked out there:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">git</span> <span class="l-function-call">config</span> <span class="l-variable-parameter">receive.denyCurrentBranch</span> <span class="l-variable-parameter">updateInstead</span></span></code></pre>
+<p>Check the new setting:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">git</span> <span class="l-function-call">config</span> <span class="l-variable-parameter">receive.denyCurrentBranch</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">updateInstead</span></span></code></pre>
+<p>With <code>updateInstead</code>, Git updates the files only if the working directory has no
+uncommitted changes. Otherwise it refuses the push, since updating the files
+would lose those changes. Your deployment has none, because its configuration
+is in the environment, and no longer a change to <code>server.js</code>.</p>
+<h2 id="push-again"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Push again<a href="#push-again" aria-label="Link to heading 'Push again'" data-heading-content="Push again" class="anchor"></a></h2>
+<div class="callout callout-exercise group/callout"><div class="icon image"><img class="emoji" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="🛠️" width="20" height="20" /></div><div class="container"><div class="content"><p>Go back to your terminal on your computer, not on your server, for this part.</p></div></div></div>
+<p>Push again:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">git</span> <span class="l-function-call">push</span> <span class="l-variable-parameter">archidep</span> <span class="l-variable-parameter">main</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">...</span></span>
+<span class="l-line" data-line="3"><span class="l-function-call">To</span> <span class="l-variable-parameter">W.X.Y.Z:/srv/guessit</span></span>
+<span class="l-line" data-line="4">   <span class="l-function-call">4ea6994..2faf028</span>  <span class="l-variable-parameter">main</span> <span class="l-variable-parameter">-</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">main</span></span></code></pre>
+<p>The push went through. Visit Guess It in your browser. Do you think it shows
+your new title? Why?</p>
+<div class="solution collapse screen:collapse-arrow print:collapse-open border border-neutral"><input type="checkbox" class="peer" /><div class="collapse-title font-semibold peer-hover:bg-primary/25"><div class="flex items-center gap-2"><img class="emoji" src="/2026/assets/emoji/1f914-263a7f4eeb6f69e46d969fa479188592.svg" alt="🤔" width="20" height="20" /><span>Check your prediction</span></div></div><div class="collapse-content overflow-x-auto"><p>No: Guess It still shows the previous title, although <code>server.js</code> has changed on
+your server. Node.js read <code>server.js</code> when the application started. Guess It
+runs in production mode, without <code>--watch</code>, so it keeps running the code it read
+until it is restarted, and nothing has restarted it.</p></div></div>
+<h2 id="add-a-post-receive-hook"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Add a <code>post-receive</code> hook<a href="#add-a-post-receive-hook" aria-label="Link to heading 'Add a post-receive hook'" data-heading-content="Add a post-receive hook" class="anchor"></a></h2>
+<div class="callout callout-exercise group/callout"><div class="icon image"><img class="emoji" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="🛠️" width="20" height="20" /></div><div class="container"><div class="content"><p>Go back to your terminal that is still connected to your server over SSH for
+this part.</p></div></div></div>
+<p>Check that the push updated your deployment:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">cd</span> <span class="l-function-call">/srv/guessit</span></span>
+<span class="l-line" data-line="2"></span>
+<span class="l-line" data-line="3">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">git</span> <span class="l-function-call">log</span> <span class="l-variable-parameter">--oneline</span> <span class="l-number">-1</span></span>
+<span class="l-line" data-line="4"><span class="l-function-call">2faf028</span> <span class="l-punctuation-bracket">(</span><span class="l-function-call">HEAD</span> <span class="l-variable-parameter">-</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">main</span><span class="l-punctuation-bracket">)</span> <span class="l-function-call">Change</span> <span class="l-variable-parameter">the</span> <span class="l-variable-parameter">title</span></span>
+<span class="l-line" data-line="5"></span>
+<span class="l-line" data-line="6">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">git</span> <span class="l-function-call">status</span></span>
+<span class="l-line" data-line="7"><span class="l-function-call">On</span> <span class="l-variable-parameter">branch</span> <span class="l-variable-parameter">main</span></span>
+<span class="l-line" data-line="8"><span class="l-function-call">Your</span> <span class="l-variable-parameter">branch</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">ahead</span> <span class="l-variable-parameter">of</span> <span class="l-string">&#39;origin/main&#39;</span> <span class="l-variable-parameter">by</span> <span class="l-number">1</span> <span class="l-variable-parameter">commit.</span></span>
+<span class="l-line" data-line="9">  <span class="l-punctuation-bracket">(</span><span class="l-function-call">use</span> <span class="l-string">&quot;git push&quot;</span> <span class="l-variable-parameter">to</span> <span class="l-variable-parameter">publish</span> <span class="l-variable-parameter">your</span> <span class="l-variable-parameter">local</span> <span class="l-variable-parameter">commits</span><span class="l-punctuation-bracket">)</span></span>
+<span class="l-line" data-line="10"></span>
+<span class="l-line" data-line="11"><span class="l-function-call">nothing</span> <span class="l-variable-parameter">to</span> <span class="l-variable-parameter">commit,</span> <span class="l-variable-parameter">working</span> <span class="l-variable-parameter">tree</span> <span class="l-variable-parameter">clean</span></span></code></pre>
+<p><code>main</code> points to your new commit, and the files match it. What is left to do
+after each push is what you did by hand in previous exercises: install the
+dependencies, and restart the service.</p>
+<p>A Git hook can do it for you. Git runs a <code>post-receive</code> hook on the repository
+that receives a push, after the push has updated its branches. Create it in the
+<code>hooks</code> directory of your deployment’s Git directory:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">nano</span> <span class="l-function-call">/srv/guessit/.git/hooks/post-receive</span></span></code></pre>
+<p>Write this script in it, then exit with <code>Ctrl-X</code> and save when prompted:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-keyword-directive">#!/usr/bin/env bash</span></span>
 <span class="l-line" data-line="2"><span class="l-function-builtin">set</span> <span class="l-variable-parameter">-e</span></span>
 <span class="l-line" data-line="3"></span>
-<span class="l-line" data-line="4"><span class="l-function-builtin">echo</span> <span class="l-variable-parameter">Checking</span> <span class="l-variable-parameter">out</span> <span class="l-variable-parameter">latest</span> <span class="l-variable-parameter">version...</span></span>
-<span class="l-line" data-line="5"><span class="l-keyword-import">export</span> <span class="l-constant">GIT_DIR</span><span class="l-operator">=</span><span class="l-string">/home/jde/todolist-automated-repo</span></span>
-<span class="l-line" data-line="6"><span class="l-keyword-import">export</span> <span class="l-constant">GIT_WORK_TREE</span><span class="l-operator">=</span><span class="l-string">/home/jde/todolist-automated</span></span>
-<span class="l-line" data-line="7"><span class="l-function-call">git</span> <span class="l-variable-parameter">checkout</span> <span class="l-variable-parameter">-f</span> <span class="l-variable-parameter">main</span></span>
-<span class="l-line" data-line="8"><span class="l-function-builtin">cd</span> <span class="l-string">&quot;<span class="l-punctuation-special">$</span><span class="l-constant">GIT_WORK_TREE</span>&quot;</span></span>
+<span class="l-line" data-line="4"><span class="l-comment"># Git runs this hook in the .git directory: go to the deployment first.</span></span>
+<span class="l-line" data-line="5"><span class="l-function-builtin">cd</span> <span class="l-variable-parameter">/srv/guessit</span></span>
+<span class="l-line" data-line="6"></span>
+<span class="l-line" data-line="7"><span class="l-function-builtin">echo</span> <span class="l-variable-parameter">Installing</span> <span class="l-variable-parameter">dependencies...</span></span>
+<span class="l-line" data-line="8"><span class="l-function-call">npm</span> <span class="l-variable-parameter">ci</span></span>
 <span class="l-line" data-line="9"></span>
-<span class="l-line" data-line="10"><span class="l-function-builtin">echo</span> <span class="l-variable-parameter">Deployment</span> <span class="l-variable-parameter">successful</span></span></code></pre>
-<p>This script will take the latest version of the code in the
-<code>todolist-automated-repo</code> repository and checkout a working tree in the
-<code>todolist-automated</code> directory (the one nginx is serving files out of).</p>
-<div class="note note-warning"><div class="title"><svg
-  class="size-6"
-  xmlns="http://www.w3.org/2000/svg"
-  fill="none"
-  viewBox="0 0 24 24"
-  stroke-width="1.5"
-  stroke="currentColor"
->
-  <path
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"
-  />
-</svg><span>Warning</span></div><div class="content"><p>If your repo has a <code>master</code> branch instead of a <code>main</code> branch, replace <code>main</code> by
-<code>master</code> in the <code>git checkout -f main</code> command in your hook.</p></div></div>
-<div class="callout callout-more group/callout" data-callout="602-git-automated-deployment:git-hook-checkout"><div class="icon image"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></div><div class="container"><input id="callout-602-git-automated-deployment:git-hook-checkout" type="checkbox" class="peer hidden" /><div class="content"><p>Normally, when you use the <code>git checkout</code> command in a Git repository, it will
-use the <code>.git</code> directory of the repository as the Git directory, and the
-repository itself as the working tree.</p>
-<p>By setting the <code>GIT_DIR</code> environment variable, you are instructing Git to use a
-different Git directory which could be anywhere (in this case, it is the bare
-repository you created earlier).</p>
-<p>By setting the <code>GIT_WORK_TREE</code> environment variable, you are instructing Git to
-use a different directory as the working tree. The files will be checked out
-there.</p></div><label for="callout-602-git-automated-deployment:git-hook-checkout" class="more tell-me-more">Would you like to know more?</label><div class="controls"><label for="callout-602-git-automated-deployment:git-hook-checkout" class="less join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f44d-08c0a077780263f3df97613e58e71744.svg" alt="👍" width="20" height="20" /></span> Outstanding!</label><button type="button" class="always-tell-me-more join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></span> Always tell me more!</button></div><button type="button" class="stop-telling-me-more"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f635-200d-1f4ab-8a44746659bab9f133830029b166edff.svg" alt="😵‍💫" width="20" height="20" /></span> Stop telling me more...</button></div></div>
-<p>Open the <code>post-receive</code> file in the repository’s <code>hooks</code> directory:</p>
-<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">nano</span> <span class="l-function-call">hooks/post-receive</span></span></code></pre>
-<p>Paste the contents of the script your copied above.</p>
-<div class="note note-tip"><div class="title"><img class="emoji" src="/2026/assets/emoji/1f48e-5a8d9af8b5b3922097b2cccfce844630.svg" alt="💎" width="20" height="20" /><span>Tip</span></div><div class="content"><p>Replace <code>jde</code> with your username in the <code>GIT_DIR</code> and <code>GIT_WORK_TREE</code> variables.</p></div></div>
-<p>Exit with <code>Ctrl-X</code> and save when prompted.</p>
-<p>Make the hook executable:</p>
-<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">chmod</span> <span class="l-function-call">+x</span> <span class="l-variable-parameter">hooks/post-receive</span></span></code></pre>
-<p>Make sure the permissions of the hook are correct:</p>
-<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">ls</span> <span class="l-function-call">-l</span> <span class="l-variable-parameter">hooks/post-receive</span></span>
-<span class="l-line" data-line="2"><span class="l-function-call">-rwxrwxr-x</span> <span class="l-number">1</span> <span class="l-variable-parameter">jde</span> <span class="l-variable-parameter">jde</span> <span class="l-number">239</span> <span class="l-variable-parameter">Jan</span> <span class="l-number">10</span> <span class="l-variable-parameter">20:55</span> <span class="l-variable-parameter">hooks/post-receive</span></span></code></pre>
-<div class="note note-tip"><div class="title"><img class="emoji" src="/2026/assets/emoji/1f48e-5a8d9af8b5b3922097b2cccfce844630.svg" alt="💎" width="20" height="20" /><span>Tip</span></div><div class="content"><p>It should have the <code>x</code> (e<strong>x</strong>ecute) permission for owner, group and others.</p></div></div>
-<h2 id="add-the-servers-git-repository-as-a-remote"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Add the server’s Git repository as a remote<a href="#add-the-servers-git-repository-as-a-remote" aria-label="Link to heading 'Add the server’s Git repository as a remote'" data-heading-content="Add the server’s Git repository as a remote" class="anchor"></a></h2>
-<div class="callout callout-exercise group/callout"><div class="icon image"><img class="emoji" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="🛠️" width="20" height="20" /></div><div class="container"><div class="content"><p>Disconnect from your cloud server or open another terminal. The following steps
-happen on your local machine.</p></div></div></div>
-<p>Go to the PHP todolist repository on your local machine:</p>
-<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">cd</span> <span class="l-function-call">/path/to/projects/php-todo-ex</span></span></code></pre>
-<p>As you have already seen with GitHub, Git can communicate over SSH. This is not
-limited to GitHub: you can define a remote using an SSH URL that points to your
-own server.</p>
-<p>Add an <a href="https://git-scm.com/book/en/v2/Git-on-the-Server-The-Protocols#_the_ssh_protocol" target="_blank" rel="noopener noreferrer">SSH remote</a> to the bare repository you created earlier
-(replace <code>jde</code> with your username and <code>W.X.Y.Z</code> with your server’s IP
-address):</p>
-<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">git</span> <span class="l-function-call">remote</span> <span class="l-variable-parameter">add</span> <span class="l-variable-parameter">archidep</span> <span class="l-variable-parameter">jde@W.X.Y.Z:todolist-automated-repo</span></span></code></pre>
-<div class="note note-tip"><div class="title"><img class="emoji" src="/2026/assets/emoji/1f48e-5a8d9af8b5b3922097b2cccfce844630.svg" alt="💎" width="20" height="20" /><span>Tip</span></div><div class="content"><p>Replace <code>jde</code> with your username and <code>W.X.Y.Z</code> with your server’s public IP
-address.</p></div></div>
-<div class="note note-more"><div class="title"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /><span>More information</span></div><div class="content"><p>The format of the remote URL is <code>&lt;user&gt;@&lt;ip-address&gt;:&lt;relative-path&gt;</code>.
-Git can connect to your server over SSH using public key authentication just
-like when you use the <code>ssh</code> command. It will then look for a repository at the
-path you have specified, relative to your home directory.</p></div></div>
-<h2 id="trigger-an-automated-deployment"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Trigger an automated deployment<a href="#trigger-an-automated-deployment" aria-label="Link to heading 'Trigger an automated deployment'" data-heading-content="Trigger an automated deployment" class="anchor"></a></h2>
-<p>From your local machine, push the latest version of the <code>main</code> branch to the remote on your server:</p>
-<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">git</span> <span class="l-function-call">push</span> <span class="l-variable-parameter">archidep</span> <span class="l-variable-parameter">main</span></span>
-<span class="l-line" data-line="2"><span class="l-function-call">Enumerating</span> <span class="l-variable-parameter">objects:</span> <span class="l-variable-parameter">36,</span> <span class="l-variable-parameter">done.</span></span>
-<span class="l-line" data-line="3"><span class="l-function-call">Counting</span> <span class="l-variable-parameter">objects:</span> <span class="l-variable-parameter">100%</span> <span class="l-punctuation-bracket">(</span><span class="l-function-call">36/36</span><span class="l-punctuation-bracket">)</span>, <span class="l-function-call">done.</span></span>
-<span class="l-line" data-line="4"><span class="l-function-call">Delta</span> <span class="l-variable-parameter">compression</span> <span class="l-variable-parameter">using</span> <span class="l-variable-parameter">up</span> <span class="l-variable-parameter">to</span> <span class="l-number">8</span> <span class="l-variable-parameter">threads</span></span>
-<span class="l-line" data-line="5"><span class="l-function-call">Compressing</span> <span class="l-variable-parameter">objects:</span> <span class="l-variable-parameter">100%</span> <span class="l-punctuation-bracket">(</span><span class="l-function-call">19/19</span><span class="l-punctuation-bracket">)</span>, <span class="l-function-call">done.</span></span>
-<span class="l-line" data-line="6"><span class="l-function-call">Writing</span> <span class="l-variable-parameter">objects:</span> <span class="l-variable-parameter">100%</span> <span class="l-punctuation-bracket">(</span><span class="l-function-call">36/36</span><span class="l-punctuation-bracket">)</span>, <span class="l-function-call">15.09</span> <span class="l-variable-parameter">KiB</span> <span class="l-operator">|</span> <span class="l-function-call">15.09</span> <span class="l-variable-parameter">MiB/s,</span> <span class="l-variable-parameter">done.</span></span>
-<span class="l-line" data-line="7"><span class="l-function-call">Total</span> <span class="l-number">36</span> <span class="l-punctuation-bracket">(</span><span class="l-function-call">delta</span> <span class="l-number">16</span><span class="l-punctuation-bracket">)</span>, reused <span class="l-number">36</span> <span class="l-punctuation-bracket">(</span><span class="l-function-call">delta</span> <span class="l-number">16</span><span class="l-punctuation-bracket">)</span></span>
-<span class="l-line" data-line="8"></span>
-<span class="l-line" data-line="9"><span class="l-function-call">remote:</span> <span class="l-variable-parameter">Checking</span> <span class="l-variable-parameter">out</span> <span class="l-variable-parameter">latest</span> <span class="l-variable-parameter">version...</span></span>
-<span class="l-line" data-line="10"><span class="l-function-call">remote:</span> <span class="l-variable-parameter">Deployment</span> <span class="l-variable-parameter">successful</span></span>
-<span class="l-line" data-line="11"></span>
-<span class="l-line" data-line="12"><span class="l-function-call">To</span> <span class="l-variable-parameter">W.X.Y.Z:todolist-automated-repo</span></span>
-<span class="l-line" data-line="13"> <span class="l-function-call">*</span> <span class="l-variable-parameter">[new</span> <span class="l-variable-parameter">branch]</span>      <span class="l-variable-parameter">main</span> <span class="l-variable-parameter">-</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">main</span></span></code></pre>
-<div class="note note-warning"><div class="title"><svg
-  class="size-6"
-  xmlns="http://www.w3.org/2000/svg"
-  fill="none"
-  viewBox="0 0 24 24"
-  stroke-width="1.5"
-  stroke="currentColor"
->
-  <path
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"
-  />
-</svg><span>Warning</span></div><div class="content"><p>If your repo has a <code>master</code> branch instead of a <code>main</code> branch, replace <code>main</code> by
-<code>master</code> in the <code>git push archidep main</code> command in your hook.</p></div></div>
-<div class="note note-tip"><div class="title"><img class="emoji" src="/2026/assets/emoji/1f48e-5a8d9af8b5b3922097b2cccfce844630.svg" alt="💎" width="20" height="20" /><span>Tip</span></div><div class="content"><p>If you have set up your <code>post-receive</code> hook correctly, you will see the output
-of its <code>echo</code> commands displayed when you run <code>git push</code>. In the above example,
-they are the two lines starting with <code>remote:</code>.</p></div></div>
-<p>The site at http://todolist.jde.archidep.ch should work again.</p>
-<h3 id="check-that-the-automated-deployment-worked-on-the-server"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Check that the automated deployment worked on the server<a href="#check-that-the-automated-deployment-worked-on-the-server" aria-label="Link to heading 'Check that the automated deployment worked on the server'" data-heading-content="Check that the automated deployment worked on the server" class="anchor"></a></h3>
-<div class="callout callout-exercise group/callout"><div class="icon image"><img class="emoji" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="🛠️" width="20" height="20" /></div><div class="container"><div class="content"><p>Reconnect to your cloud server or switch to a terminal where you are still
-connected.</p></div></div></div>
-<p>Additionally, the <code>todolist-automated</code> directory should contain the latest
-version of the project’s files, as checked out by the <code>post-receive</code> hook:</p>
-<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">ls</span> <span class="l-function-call">~/todolist-automated</span></span>
-<span class="l-line" data-line="2"><span class="l-function-call">LICENSE.txt</span>  <span class="l-variable-parameter">README.md</span>  <span class="l-variable-parameter">index.php</span>  <span class="l-variable-parameter">todolist.sql</span></span></code></pre>
-<h2 id="commit-a-change-to-the-project-and-deploy-it"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Commit a change to the project and deploy it<a href="#commit-a-change-to-the-project-and-deploy-it" aria-label="Link to heading 'Commit a change to the project and deploy it'" data-heading-content="Commit a change to the project and deploy it" class="anchor"></a></h2>
-<div class="callout callout-exercise group/callout"><div class="icon image"><img class="emoji" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="🛠️" width="20" height="20" /></div><div class="container"><div class="content"><p>Back to your local machine again.</p></div></div></div>
-<p>Using your favorite editor, make a visible change to the project’s <code>index.php</code>
-file.</p>
-<div class="note note-tip"><div class="title"><img class="emoji" src="/2026/assets/emoji/1f48e-5a8d9af8b5b3922097b2cccfce844630.svg" alt="💎" width="20" height="20" /><span>Tip</span></div><div class="content"><p>For example, look for the <code>&lt;strong&gt;TodoList&lt;/strong&gt;</code> tag in the <code>&lt;header&gt;</code> and
-change the title.</p></div></div>
-<p>Commit and push your changes to the <code>archidep</code> remote (i.e. your server):</p>
-<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">git</span> <span class="l-function-call">add</span> <span class="l-variable-parameter">.</span></span>
+<span class="l-line" data-line="10"><span class="l-function-builtin">echo</span> <span class="l-variable-parameter">Restarting</span> <span class="l-variable-parameter">Guess</span> <span class="l-variable-parameter">It...</span></span>
+<span class="l-line" data-line="11"><span class="l-function-call">sudo</span> <span class="l-variable-parameter">systemctl</span> <span class="l-variable-parameter">restart</span> <span class="l-variable-parameter">guessit</span></span>
+<span class="l-line" data-line="12"></span>
+<span class="l-line" data-line="13"><span class="l-function-builtin">echo</span> <span class="l-variable-parameter">Deployment</span> <span class="l-variable-parameter">successful</span></span></code></pre>
+<p>The script does the same as you would by hand. <code>set -e</code> stops it at the first
+command that fails, so that a version whose dependencies could not be installed
+is not restarted.</p>
+<p>The hook runs as the user who pushed: you. Restarting a service is for <code>root</code>,
+so it uses <code>sudo</code>, which <a href="/2026/course/405-meet-your-server/#ask-sudo-what-you-may-do">does not ask you for a password</a>.
+Guess It itself still runs as the <code>guessit</code> user, which cannot use <code>sudo</code>.</p>
+<p>Git only runs a hook that is executable. Make it executable, and check its
+permissions:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">chmod</span> <span class="l-function-call">+x</span> <span class="l-variable-parameter">/srv/guessit/.git/hooks/post-receive</span></span>
 <span class="l-line" data-line="2"></span>
-<span class="l-line" data-line="3">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">git</span> <span class="l-function-call">commit</span> <span class="l-variable-parameter">-m</span> <span class="l-string">&quot;Change title&quot;</span></span>
+<span class="l-line" data-line="3">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">ls</span> <span class="l-function-call">-l</span> <span class="l-variable-parameter">/srv/guessit/.git/hooks/post-receive</span></span>
+<span class="l-line" data-line="4"><span class="l-function-call">-rwxr-xr-x</span> <span class="l-number">1</span> <span class="l-variable-parameter">jde</span> <span class="l-variable-parameter">jde</span> <span class="l-number">244</span> <span class="l-variable-parameter">Dec</span>  <span class="l-number">3</span> <span class="l-variable-parameter">09:41</span> <span class="l-variable-parameter">/srv/guessit/.git/hooks/post-receive</span></span></code></pre>
+<p>It must have the <code>x</code> (e<strong>x</strong>ecute) permission for its owner, you.</p>
+<h2 id="deploy-with-a-push"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Deploy with a push<a href="#deploy-with-a-push" aria-label="Link to heading 'Deploy with a push'" data-heading-content="Deploy with a push" class="anchor"></a></h2>
+<div class="callout callout-exercise group/callout"><div class="icon image"><img class="emoji" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="🛠️" width="20" height="20" /></div><div class="container"><div class="content"><p>Go back to your terminal on your computer, not on your server, for this part.</p></div></div></div>
+<p>Change the title in <code>server.js</code> again:</p>
+<pre class="lumis"><code class="language-javascript" translate="no" tabindex="0"><span class="l-line" data-line="1">  <span class="l-operator">&lt;</span><span class="l-tag-builtin">body</span><span class="l-operator">&gt;</span></span>
+<span class="l-line" data-line="2">    <span class="l-tag-delimiter">&lt;</span><span class="l-tag-builtin">nav</span> <span class="l-keyword-type">class</span><span class="l-operator">=</span>&quot;<span class="l-tag-attribute">navbar</span> <span class="l-tag-attribute">navbar-dark</span> <span class="l-tag-attribute">mb-4</span>&quot; <span class="l-tag-attribute">style</span><span class="l-operator">=</span><span class="l-string">&quot;background-color: var(--accent);&quot;</span><span class="l-tag-delimiter">&gt;</span></span>
+<span class="l-line" data-line="3">      <span class="l-tag-delimiter">&lt;</span><span class="l-tag-builtin">div</span> <span class="l-keyword-type">class</span><span class="l-operator">=</span>&quot;<span class="l-tag-attribute">container</span>&quot;<span class="l-tag-delimiter">&gt;</span></span>
+<span class="l-line l-highlighted" data-line="4">        <span class="l-tag-delimiter">&lt;</span><span class="l-tag-builtin">a</span> <span class="l-keyword-type">class</span><span class="l-operator">=</span>&quot;<span class="l-tag-attribute">navbar-brand</span>&quot; <span class="l-tag-attribute">href</span><span class="l-operator">=</span><span class="l-string">&quot;<span class="l-string-special-url">/</span>&quot;</span><span class="l-tag-delimiter">&gt;</span><span class="l-markup-link-label">🎯 Guess It, deployed by a hook</span><span class="l-tag-delimiter">&lt;/</span><span class="l-tag-builtin">a</span><span class="l-tag-delimiter">&gt;</span></span>
+<span class="l-line" data-line="5">      <span class="l-tag-delimiter">&lt;/</span><span class="l-tag-builtin">div</span><span class="l-tag-delimiter">&gt;</span></span>
+<span class="l-line" data-line="6">    <span class="l-tag-delimiter">&lt;/</span><span class="l-tag-builtin">nav</span><span class="l-tag-delimiter">&gt;</span></span></code></pre>
+<p>Commit it, and push it to your server:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">git</span> <span class="l-function-call">add</span> <span class="l-variable-parameter">server.js</span></span>
+<span class="l-line" data-line="2"></span>
+<span class="l-line" data-line="3">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">git</span> <span class="l-function-call">commit</span> <span class="l-variable-parameter">-m</span> <span class="l-string">&quot;Change the title again&quot;</span></span>
 <span class="l-line" data-line="4"></span>
 <span class="l-line" data-line="5">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">git</span> <span class="l-function-call">push</span> <span class="l-variable-parameter">archidep</span> <span class="l-variable-parameter">main</span></span>
 <span class="l-line" data-line="6"><span class="l-function-call">...</span></span>
-<span class="l-line" data-line="7"><span class="l-function-call">remote:</span> <span class="l-variable-parameter">Checking</span> <span class="l-variable-parameter">out</span> <span class="l-variable-parameter">latest</span> <span class="l-variable-parameter">version...</span></span>
-<span class="l-line" data-line="8"><span class="l-function-call">remote:</span> <span class="l-variable-parameter">Deployment</span> <span class="l-variable-parameter">successful</span></span>
-<span class="l-line" data-line="9"><span class="l-function-call">To</span> <span class="l-variable-parameter">W.X.Y.Z:todolist-automated-repo</span></span>
-<span class="l-line" data-line="10">   <span class="l-function-call">4ea6994..2faf028</span>  <span class="l-variable-parameter">main</span> <span class="l-variable-parameter">-</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">main</span></span></code></pre>
-<p>Visit http://todolist.jde.archidep.ch again. Your changes should have
-been deployed automatically!</p>
+<span class="l-line" data-line="7"><span class="l-function-call">remote:</span> <span class="l-variable-parameter">Installing</span> <span class="l-variable-parameter">dependencies...</span></span>
+<span class="l-line" data-line="8"><span class="l-function-call">remote:</span></span>
+<span class="l-line" data-line="9"><span class="l-function-call">remote:</span> <span class="l-variable-parameter">added</span> <span class="l-number">83</span> <span class="l-variable-parameter">packages,</span> <span class="l-variable-parameter">and</span> <span class="l-variable-parameter">audited</span> <span class="l-number">84</span> <span class="l-variable-parameter">packages</span> <span class="l-variable-parameter">in</span> <span class="l-variable-parameter">2s</span></span>
+<span class="l-line" data-line="10"><span class="l-function-call">remote:</span> <span class="l-variable-parameter">...</span></span>
+<span class="l-line" data-line="11"><span class="l-function-call">remote:</span> <span class="l-variable-parameter">Restarting</span> <span class="l-variable-parameter">Guess</span> <span class="l-variable-parameter">It...</span></span>
+<span class="l-line" data-line="12"><span class="l-function-call">remote:</span> <span class="l-variable-parameter">Deployment</span> <span class="l-variable-parameter">successful</span></span>
+<span class="l-line" data-line="13"><span class="l-function-call">To</span> <span class="l-variable-parameter">W.X.Y.Z:/srv/guessit</span></span>
+<span class="l-line" data-line="14">   <span class="l-function-call">2faf028..7c3e1d4</span>  <span class="l-variable-parameter">main</span> <span class="l-variable-parameter">-</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">main</span></span></code></pre>
+<p>The lines starting with <code>remote:</code> are what your hook printed, on your server.</p>
+<p>Visit Guess It in your browser. It shows your new title: the push has deployed
+it.</p>
+<div class="callout callout-more group/callout" data-callout="602-git-automated-deployment:git-hook-deployment-limits"><div class="icon image"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></div><div class="container"><input id="callout-602-git-automated-deployment:git-hook-deployment-limits" type="checkbox" class="peer hidden" /><div class="content"><p>This deployment is simple, and has limits:</p>
+<ul>
+<li>The hook is in your server’s Git directory, not in the repository, so it is
+not under version control, and nobody gets it with a clone.</li>
+<li>Every push restarts Guess It, which is down for a short time while it starts
+again.</li>
+<li>A version that does not work stays deployed until you push one that does.</li>
+</ul></div><label for="callout-602-git-automated-deployment:git-hook-deployment-limits" class="more tell-me-more">Would you like to know more?</label><div class="controls"><label for="callout-602-git-automated-deployment:git-hook-deployment-limits" class="less join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f44d-08c0a077780263f3df97613e58e71744.svg" alt="👍" width="20" height="20" /></span> Great!</label><button type="button" class="always-tell-me-more join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></span> Always tell me more!</button></div><button type="button" class="stop-telling-me-more"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f635-200d-1f4ab-8a44746659bab9f133830029b166edff.svg" alt="😵‍💫" width="20" height="20" /></span> Stop telling me more...</button></div></div>
+<h2 id="look-at-what-the-push-changed"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Look at what the push changed<a href="#look-at-what-the-push-changed" aria-label="Link to heading 'Look at what the push changed'" data-heading-content="Look at what the push changed" class="anchor"></a></h2>
+<div class="callout callout-exercise group/callout"><div class="icon image"><img class="emoji" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="🛠️" width="20" height="20" /></div><div class="container"><div class="content"><p>Go back to your terminal that is still connected to your server over SSH for
+this part.</p></div></div></div>
+<p>Check that systemd has just restarted Guess It:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">sudo</span> <span class="l-function-call">systemctl</span> <span class="l-variable-parameter">status</span> <span class="l-variable-parameter">guessit</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">●</span> <span class="l-variable-parameter">guessit.service</span> <span class="l-variable-parameter">-</span> <span class="l-variable-parameter">Guess</span> <span class="l-variable-parameter">It</span></span>
+<span class="l-line" data-line="3">     <span class="l-function-call">Loaded:</span> loaded <span class="l-punctuation-bracket">(</span><span class="l-function-call">/etc/systemd/system/guessit.service</span><span class="l-punctuation-delimiter">;</span> <span class="l-function-call">enabled</span><span class="l-punctuation-delimiter">;</span> <span class="l-function-call">preset:</span> <span class="l-variable-parameter">enabled</span><span class="l-punctuation-bracket">)</span></span>
+<span class="l-line" data-line="4">     <span class="l-function-call">Active:</span> active <span class="l-punctuation-bracket">(</span><span class="l-function-call">running</span><span class="l-punctuation-bracket">)</span> <span class="l-function-call">since</span> <span class="l-variable-parameter">Thu</span> <span class="l-variable-parameter">2026-12-03</span> <span class="l-variable-parameter">09:44:12</span> <span class="l-variable-parameter">UTC</span><span class="l-punctuation-delimiter">;</span> <span class="l-function-call">1min</span> <span class="l-variable-parameter">ago</span></span>
+<span class="l-line" data-line="5"><span class="l-function-call">...</span></span></code></pre>
+<p>Look at the files of your deployment:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">ls</span> <span class="l-function-call">-l</span> <span class="l-variable-parameter">/srv/guessit</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">total</span> <span class="l-number">72</span></span>
+<span class="l-line" data-line="3"><span class="l-function-call">-rw-r--r--</span>  <span class="l-number">1</span> <span class="l-variable-parameter">jde</span> <span class="l-variable-parameter">jde</span>  <span class="l-number">2247</span> <span class="l-variable-parameter">Nov</span> <span class="l-number">12</span> <span class="l-variable-parameter">09:31</span> <span class="l-variable-parameter">README.md</span></span>
+<span class="l-line" data-line="4"><span class="l-function-call">drwxr-xr-x</span> <span class="l-number">83</span> <span class="l-variable-parameter">jde</span> <span class="l-variable-parameter">jde</span>  <span class="l-number">4096</span> <span class="l-variable-parameter">Dec</span>  <span class="l-number">3</span> <span class="l-variable-parameter">09:44</span> <span class="l-variable-parameter">node_modules</span></span>
+<span class="l-line" data-line="5"><span class="l-function-call">-rw-r--r--</span>  <span class="l-number">1</span> <span class="l-variable-parameter">jde</span> <span class="l-variable-parameter">jde</span> <span class="l-number">36900</span> <span class="l-variable-parameter">Nov</span>  <span class="l-number">5</span> <span class="l-variable-parameter">09:15</span> <span class="l-variable-parameter">package-lock.json</span></span>
+<span class="l-line" data-line="6"><span class="l-function-call">-rw-r--r--</span>  <span class="l-number">1</span> <span class="l-variable-parameter">jde</span> <span class="l-variable-parameter">jde</span>   <span class="l-number">484</span> <span class="l-variable-parameter">Nov</span>  <span class="l-number">5</span> <span class="l-variable-parameter">09:15</span> <span class="l-variable-parameter">package.json</span></span>
+<span class="l-line" data-line="7"><span class="l-function-call">-rw-r--r--</span>  <span class="l-number">1</span> <span class="l-variable-parameter">jde</span> <span class="l-variable-parameter">jde</span>  <span class="l-number">1336</span> <span class="l-variable-parameter">Nov</span>  <span class="l-number">5</span> <span class="l-variable-parameter">09:15</span> <span class="l-variable-parameter">schema.sql</span></span>
+<span class="l-line" data-line="8"><span class="l-function-call">-rw-r--r--</span>  <span class="l-number">1</span> <span class="l-variable-parameter">jde</span> <span class="l-variable-parameter">jde</span> <span class="l-number">14270</span> <span class="l-variable-parameter">Dec</span>  <span class="l-number">3</span> <span class="l-variable-parameter">09:44</span> <span class="l-variable-parameter">server.js</span></span></code></pre>
+<p>The push brought a new <code>server.js</code>. Can the <code>guessit</code> user modify it?</p>
+<div class="solution collapse screen:collapse-arrow print:collapse-open border border-neutral"><input type="checkbox" class="peer" /><div class="collapse-title font-semibold peer-hover:bg-primary/25"><div class="flex items-center gap-2"><img class="emoji" src="/2026/assets/emoji/1f914-263a7f4eeb6f69e46d969fa479188592.svg" alt="🤔" width="20" height="20" /><span>Check your answer</span></div></div><div class="collapse-content overflow-x-auto"><p>No. Git wrote the new <code>server.js</code> on your server as you, the user who pushed, so
+the file is yours, as it was when you updated it with <code>git pull</code>. The <code>guessit</code>
+user reaches it as “other”, which may read it (<code>r--</code>) but not modify it, as in
+the <a href="/2026/course/506-systemd-deployment/#let-the-application-read-its-code">systemd exercise</a>.</p></div></div>
+<h2 id="keep-github-up-to-date"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Keep GitHub up to date<a href="#keep-github-up-to-date" aria-label="Link to heading 'Keep GitHub up to date'" data-heading-content="Keep GitHub up to date" class="anchor"></a></h2>
+<div class="callout callout-exercise group/callout"><div class="icon image"><img class="emoji" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="🛠️" width="20" height="20" /></div><div class="container"><div class="content"><p>Go back to your terminal on your computer, not on your server, for this part.</p></div></div></div>
+<p>Open your fork on GitHub. Does it have your new title?</p>
+<div class="solution collapse screen:collapse-arrow print:collapse-open border border-neutral"><input type="checkbox" class="peer" /><div class="collapse-title font-semibold peer-hover:bg-primary/25"><div class="flex items-center gap-2"><img class="emoji" src="/2026/assets/emoji/1f914-263a7f4eeb6f69e46d969fa479188592.svg" alt="🤔" width="20" height="20" /><span>Check your answer</span></div></div><div class="collapse-content overflow-x-auto"><p>No. You pushed your two commits to your server, not to GitHub. Two remotes of
+the same repository know nothing about each other: each has only what you pushed
+to it. <code>git status</code> shows it:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">git</span> <span class="l-function-call">status</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">On</span> <span class="l-variable-parameter">branch</span> <span class="l-variable-parameter">main</span></span>
+<span class="l-line" data-line="3"><span class="l-function-call">Your</span> <span class="l-variable-parameter">branch</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">ahead</span> <span class="l-variable-parameter">of</span> <span class="l-string">&#39;origin/main&#39;</span> <span class="l-variable-parameter">by</span> <span class="l-number">2</span> <span class="l-variable-parameter">commits.</span></span>
+<span class="l-line" data-line="4">  <span class="l-punctuation-bracket">(</span><span class="l-function-call">use</span> <span class="l-string">&quot;git push&quot;</span> <span class="l-variable-parameter">to</span> <span class="l-variable-parameter">publish</span> <span class="l-variable-parameter">your</span> <span class="l-variable-parameter">local</span> <span class="l-variable-parameter">commits</span><span class="l-punctuation-bracket">)</span></span>
+<span class="l-line" data-line="5"><span class="l-function-call">...</span></span></code></pre></div></div>
+<p>Push your commits to GitHub as well:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">git</span> <span class="l-function-call">push</span> <span class="l-variable-parameter">origin</span> <span class="l-variable-parameter">main</span></span></code></pre>
 <h2 id="what-have-i-done"><img class="emoji" src="/2026/assets/emoji/1f3c1-8e9a2d7ef44c1052a246e062e4c3f796.svg" alt="🏁" width="20" height="20" /> What have I done?<a href="#what-have-i-done" aria-label="Link to heading 'What have I done?'" data-heading-content="What have I done?" class="anchor"></a></h2>
-<p>You have created a bare Git repository on your server and pushed the PHP
-todolist to that repository. You have set up a Git hook: a shell script that is
-automatically executed every time a new commit is pushed. This script deploys
-the new version of the todolist by copying the new version to the correct
-directory.</p>
-<p>This allows you to deploy new versions by simply pushing to the repository
-on your server. You could add any command you wanted to your deployment script.</p>
+<p>You have made <code>git push</code> deploy Guess It. A commit you push to your server runs
+there a few seconds later, with nothing typed on the server: the last manual
+step of the deployment is gone. You can now deploy a new version of Guess It
+from your machine without logging in to your server.</p>
+<p>A remote is only a URL. Your deployment is a remote of your repository, as your
+fork on GitHub is, reached over SSH with the same key you use to log in. The
+path after the colon is on the server: absolute with a leading <code>/</code>, relative to
+your home directory without one.</p>
+<p>A push changes files, not processes. Guess It read its code when it started, and
+runs in production mode, so it kept running the old version until something
+restarted it.</p>
+<p>A <strong>hook</strong> is a program Git runs at a given moment. <code>post-receive</code> runs on the
+server, after a push, as the user who pushed. Your hook does what you did by
+hand: it installs the dependencies, then restarts the service. What it prints
+comes back to your terminal, as the lines starting with <code>remote:</code>.</p>
+<p>The files a push brings are yours, as they were with <code>git pull</code>. Guess It runs
+as <code>guessit</code>, so it can still read its code but not change it. Restarting the
+service needs <code>sudo</code>, which you have and the application does not.</p>
+<p>Your server runs only what you have committed and pushed to it. Pushing to your
+server does not push to GitHub: each remote is only as up to date as your last
+push to it.</p>
 <h3 id="architecture"><img class="emoji" src="/2026/assets/emoji/1f3db-dbe34f53028e0d3a38ebb7d3c1af041e.svg" alt="🏛️" width="20" height="20" /> Architecture<a href="#architecture" aria-label="Link to heading 'Architecture'" data-heading-content="Architecture" class="anchor"></a></h3>
 <p>This is a simplified architecture of the main running processes and
-communication flow at the end of this exercise. Note that it has not changed
-compared to <a href="/2026/course/511-nginx-reverse-proxy-deployment/#architecture">the previous exercises</a> since we have neither created any new
-processes nor changed how they communicate:</p>
-<p><img src="./images/architecture-152358f857a0da7eb5d088b64021aea7.png" alt="Diagram" /></p>
-<div class="flex items-center gap-2">
-  <a href="./images/architecture-518f6e3e009de0e89128a78e323f69b5.pdf" download="Git Automated Deployment Architecture" class="tooltip" data-tip="Download PDF"><svg
-  class="size-12 opacity-50 hover:opacity-100"
-  xmlns="http://www.w3.org/2000/svg"
-  fill="none"
-  viewBox="0 0 24 24"
-  stroke-width="1.5"
-  stroke="currentColor"
->
-  <path
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m.75 12 3 3m0 0 3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"
-  />
-</svg>
-  </a>
-  <a href="./images/architecture-152358f857a0da7eb5d088b64021aea7.png" download="Git Automated Deployment Architecture" class="tooltip" data-tip="Download PNG"><svg
-  class="size-12 opacity-50 hover:opacity-100"
-  xmlns="http://www.w3.org/2000/svg"
-  fill="none"
-  viewBox="0 0 24 24"
-  stroke-width="1.5"
-  stroke="currentColor"
->
-  <path
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
-  />
-</svg>
-  </a>
+communication flow at the end of this exercise. It has not changed since the
+<a href="/2026/course/514-certbot-deployment/#architecture">TLS exercise</a>: a push replaces Guess It’s process with a
+new one, but the processes and how they communicate are the same.</p>
+<!-- Generated from diagrams/514-certbot.svg and 514-certbot.ts by "npm run diagrams": edit those instead. -->
+<div class="diagram-figure" data-diagram="514-certbot">
+<div class="diagram-canvas">
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 1380 620" role="img" aria-labelledby="diagram-514-certbot-title" data-diagram="514-certbot">
+<title id="diagram-514-certbot-title">Guess It served over HTTPS by nginx</title>
+<style id="diagram-514-certbot-diagram-styles">
+svg.diagram { font-family: 'PT Sans', Helvetica, Arial, sans-serif; }
+svg.diagram .lane-heading { font-size: 24px; font-weight: 700; fill: #000; text-anchor: middle; }
+svg.diagram .boundary line { stroke: #000; stroke-width: 5; stroke-dasharray: 14 12; }
+svg.diagram .cloud path { fill: #fff; stroke: #aaa; stroke-width: 2; }
+svg.diagram .cloud text { font-size: 15px; fill: #666; text-anchor: middle; }
+svg.diagram .process rect { fill: #f9505a; stroke: #c93a43; stroke-width: 1; }
+svg.diagram .process text { fill: #fff; text-anchor: middle; }
+svg.diagram .process .label { font-size: 16px; font-weight: 700; }
+svg.diagram .process .subtitle { font-size: 12px; font-style: italic; }
+svg.diagram .process .command { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; font-size: 12px; font-weight: 700; }
+svg.diagram .edge path { fill: none; stroke: #000; stroke-width: 1.25; }
+svg.diagram .edge.control path { stroke-dasharray: 3 4; }
+svg.diagram .edge text { font-size: 14px; fill: #000; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 8px; stroke-linejoin: round; }
+svg.diagram .edge text.beside { text-anchor: end; }
+svg.diagram .socket path { fill: none; stroke: #000; stroke-width: 1.5; stroke-linecap: round; }
+svg.diagram .process .socket text, svg.diagram .socket text { font-size: 14px; fill: #000; text-anchor: end; }
+svg.diagram .marker-comm { fill: #000; }
+svg.diagram .marker-control { fill: #fff; stroke: #000; stroke-width: 1.25; }
+svg.diagram .legend .frame { fill: none; stroke: #999; stroke-dasharray: 2 2; }
+svg.diagram .legend .title { font-size: 18px; font-style: italic; text-anchor: middle; }
+svg.diagram .legend .entry { font-size: 12px; text-anchor: end; }
+</style><style class="diagram-motion">/* The steps of a diagram: what they hide, show and move, in a deck and in a
+page alike. The generator copies this file into every diagram it generates,
+after the diagram's own look, so that an included diagram needs no stylesheet
+of the site's. The motion script and the page stepper only change classes.
+A diagram is "fully drawn" when no step is reached: what was drawn in the
+file, without what only a step shows. That is the state a page opens with,
+the one a deck prints, and the one shown without JavaScript. */
+/* --- At rest ------------------------------------------------------------- */
+svg.diagram .prompt,
+svg.diagram .process .cog {
+display: none;
+}
+svg.diagram .process rect.glow {
+fill: #fff;
+stroke: none;
+opacity: 0;
+}
+svg.diagram .process .cog path {
+fill: #fff;
+fill-rule: evenodd;
+stroke: none;
+}
+/* Waiting for an answer: a still clock, where the cog turns while working. */
+svg.diagram .process .clock :is(circle, path) {
+fill: none;
+stroke: #fff;
+stroke-width: 1.5;
+stroke-linecap: round;
+stroke-linejoin: round;
+}
+/* Travelling data exists only while it travels. */
+svg.diagram .overlay:not(.visible) {
+display: none;
+}
+/* Transient: shown from its step until it is torn down, but not when fully
+drawn, such as a command that has finished by the end of the story. */
+svg.diagram .transient:not(.visible) {
+display: none;
+}
+/* A detail: shown while the diagram is explained, in a page stepping through it
+or in a deck, but left out of the fully drawn diagram, at rest and in print,
+since students are not expected to draw it. */
+svg.diagram .detail {
+display: none;
+}
+.diagram-figure:is(.stepping, .in-deck:not(.printed)) svg.diagram .detail {
+display: inline;
+}
+/* The other way round: only in the fully drawn diagram, and hidden while
+stepping through it, such as what no step of the story shows. */
+.diagram-figure:is(.stepping, .in-deck:not(.printed)) svg.diagram .at-rest {
+display: none;
+}
+/* A short-lived process, and the control edge that started it, only while
+their step is the current one. */
+svg.diagram .passing:not(.current-fragment) {
+opacity: 0;
+visibility: hidden;
+}
+/* --- Typing -------------------------------------------------------------- */
+/* The typed text and the cursor are placed after the prompt in characters of
+the monospace font, whichever one shows them. */
+svg.diagram .prompt text,
+svg.diagram .process .prompt text,
+svg.diagram .prompt-line text {
+font-family:
+ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+'Courier New', monospace;
+font-size: 12px;
+font-weight: 700;
+fill: #000;
+text-anchor: start;
+}
+svg.diagram .prompt .typed,
+svg.diagram .prompt .cursor {
+transform: translateX(calc(var(--at, 0) * 1ch));
+}
+svg.diagram .prompt .cursor {
+display: none;
+}
+/* --- Folding ------------------------------------------------------------- */
+/* Until the fold, each folded process shows its own label, and the edges
+between them are drawn; after it, the stack's label. The motion script moves
+the processes and sets `unfolded`. */
+svg.diagram .process .own {
+opacity: 0;
+transition: opacity 0.4s;
+}
+svg.diagram.unfolded .process .own {
+opacity: 1;
+}
+svg.diagram .process .stack-label {
+transition: opacity 0.4s;
+}
+svg.diagram.unfolded .process .stack-label {
+opacity: 0;
+}
+svg.diagram .folds-away path {
+opacity: 0;
+transition: opacity 0.4s;
+}
+svg.diagram.unfolded .folds-away path {
+opacity: 1;
+}
+/* --- Data ---------------------------------------------------------------- */
+/* A trip in two clicks: to the middle, where it waits, then the rest of the
+way. Along the edge from --from to --to, which run backwards when it travels
+against the arrow. */
+svg.diagram .packet path {
+fill: #1f6feb;
+stroke: #1f6feb;
+stroke-width: 3;
+stroke-linejoin: round;
+}
+svg.diagram .packet text {
+fill: #fff;
+font-size: 13px;
+font-weight: 700;
+text-anchor: middle;
+}
+svg.diagram .packet .leg {
+offset-rotate: 0deg;
+offset-distance: 50%;
+}
+/* The second click must not hide the data before it is reached. */
+svg.diagram .packet .leg.fragment {
+opacity: 1;
+visibility: inherit;
+}
+svg.diagram .packet .leg.fragment.visible {
+offset-distance: var(--to);
+opacity: 0;
+}
+/* In one click: gone once the next step is reached. */
+svg.diagram .packet.whole.visible:not(.current-fragment) .leg:not(.visible) {
+animation: none;
+opacity: 0;
+}
+/* Nor does the second half of a trip outlive its step, such as a slow one cut
+short by a click. */
+svg.diagram .packet .leg.fragment.visible:not(.current-fragment) {
+animation: none;
+opacity: 0;
+}
+/* A part of the drawing a diagram becomes, arrived: drawn as that drawing
+draws it, which reveal.js's `will-change` on its steps would not, keeping it
+on a layer of its own. */
+svg.diagram .arrive.visible {
+/* Important: reveal.js's rules for fragments are more specific. */
+will-change: auto !important;
+}
+/* --- Torn down ----------------------------------------------------------- */
+/* Gone from a step on, such as a session closing; the fully drawn diagram still
+shows it. The motion script sets `gone`. */
+svg.diagram .gone {
+/* Important: reveal.js's rules for visible fragments are more specific. */
+opacity: 0 !important;
+visibility: hidden !important;
+transition:
+opacity 0.6s,
+visibility 0s 0.6s !important;
+}
+/* --- Motion -------------------------------------------------------------- */
+@media screen and (prefers-reduced-motion: no-preference) {
+/* A connection draws itself from the side that opened it: the path's length
+is 1 (`pathLength`), whatever its shape. */
+svg.diagram .draw-on.visible path {
+stroke-dasharray: 1 1;
+animation: diagram-draw 0.7s ease-out var(--delay, 0s) both;
+}
+/* Its label arrives with the line, not before. */
+svg.diagram .draw-on.visible text {
+animation: diagram-fade-in 0.3s ease-out calc(var(--delay, 0s) + 0.5s) both;
+}
+/* A control edge appears, then the process it starts. */
+svg.diagram .fade-on.visible {
+animation: diagram-fade-in 0.4s ease-out var(--delay, 0s) both;
+}
+/* A part of the drawing a diagram becomes, once the rest is in place. The
+animation lets go of it once over, so that it is then drawn exactly as in
+that drawing. */
+svg.diagram .arrive.visible {
+animation: diagram-fade-in 0.4s ease-out var(--delay, 0s) backwards;
+}
+/* The cursor types, then disappears on Enter. */
+svg.diagram :is(.spawn, .input).visible .prompt .cursor {
+display: inline;
+animation:
+diagram-cursor-move var(--type) steps(var(--chars), end) var(--t0) both,
+diagram-cursor-blink 0.5s step-end infinite,
+diagram-cursor-off 0.01s var(--enter) both;
+}
+/* Typed at a shell's prompt or into an application, which clears on Enter. */
+svg.diagram :is(.spawn, .input).visible .prompt {
+display: inline;
+animation: diagram-cursor-off 0.01s var(--enter) both;
+}
+svg.diagram :is(.spawn, .input).visible .prompt .typed {
+animation: diagram-type var(--type) steps(var(--chars), end) var(--t0) both;
+}
+/* The process starts: its box, its text, then its listening port. */
+svg.diagram :is(.spawn, .child).visible &gt; rect:not(.glow) {
+transform-box: fill-box;
+transform-origin: center;
+animation: diagram-box-in 0.35s ease-out var(--launch) both;
+}
+svg.diagram :is(.spawn, .child).visible &gt; text {
+animation: diagram-fade-in 0.3s ease-out var(--launch) both;
+}
+svg.diagram :is(.spawn, .child).visible .socket {
+animation: diagram-fade-in 0.3s ease-out calc(var(--launch) + 0.4s) both;
+}
+/* A process working while its step is the current one: its box brightens
+three times while a cog turns in its top right corner, then both settle,
+the cog slowing to a stop as the last pulse ends. A still cog means
+settings, so it fades out as it stops. */
+svg.diagram .process:has(&gt; .pulse.current-fragment) &gt; .glow {
+animation: diagram-glow 0.8s ease-in-out 3;
+}
+svg.diagram .process:has(&gt; .pulse.current-fragment) .cog {
+display: inline;
+animation: diagram-fade-out 0.3s ease-in 2.3s both;
+}
+svg.diagram .process:has(&gt; .pulse.current-fragment) .cog path {
+transform-box: fill-box;
+transform-origin: center;
+animation: diagram-spin 2.4s cubic-bezier(0.3, 0.5, 0.5, 1) both;
+}
+/* In the step that starts it, once it has appeared. */
+svg.diagram .process:has(&gt; .pulse.starting.current-fragment) &gt; .glow,
+svg.diagram .process:has(&gt; .pulse.starting.current-fragment) .cog path {
+animation-delay: var(--launch);
+}
+svg.diagram .process:has(&gt; .pulse.starting.current-fragment) .cog {
+animation:
+diagram-fade-in 0.3s ease-out var(--launch) both,
+diagram-fade-out 0.3s ease-in calc(var(--launch) + 2.3s) forwards;
+}
+svg.diagram .packet.visible .leg:not(.visible) {
+animation: diagram-leg-1 0.9s ease-in-out both;
+}
+svg.diagram .packet.whole.visible .leg:not(.visible) {
+animation: diagram-trip 1.8s ease-in-out both;
+}
+svg.diagram .packet.visible .leg.visible {
+animation: diagram-leg-2 1.6s ease-in-out both;
+}
+/* Heavy data, such as the hundreds of files of node_modules, is slower. */
+svg.diagram .packet.heavy.visible .leg:not(.visible) {
+animation-duration: 2.7s;
+}
+svg.diagram .packet.heavy.visible .leg.visible {
+animation-duration: 4.8s;
+}
+svg.diagram .packet.heavy.whole.visible .leg:not(.visible) {
+animation-duration: 6s;
+}
+/* A short-lived process works once started, then exits after a moment to
+read it: its box and its edge fade out. No transition into its step:
+Firefox would hold the box at the start of the transition, transparent,
+while its exit animation waits to begin. */
+svg.diagram .process.passing.current-fragment,
+svg.diagram .edge.passing.current-fragment {
+transition: none;
+}
+svg.diagram .passing.current-fragment &gt; .glow {
+animation: diagram-glow 0.8s ease-in-out var(--work) 3;
+}
+svg.diagram .passing.current-fragment .cog {
+display: inline;
+animation: diagram-fade-out 0.3s ease-in calc(var(--work) + 2.3s) both;
+}
+svg.diagram .passing.current-fragment .cog path {
+transform-box: fill-box;
+transform-origin: center;
+animation: diagram-spin 2.4s cubic-bezier(0.3, 0.5, 0.5, 1) var(--work) both;
+}
+svg.diagram .process.passing.current-fragment {
+animation: diagram-exit 0.8s ease-in calc(var(--work) + 3.9s) forwards;
+}
+svg.diagram .edge.passing.current-fragment {
+animation:
+diagram-fade-in 0.4s ease-out var(--delay, 0s) both,
+diagram-exit 0.8s ease-in calc(var(--work) + 3.9s) forwards;
+}
+/* A process starts waiting as its request sets off. */
+svg.diagram .clock.visible {
+animation: diagram-fade-in 0.4s ease-out 0.2s both;
+}
+/* Shown once the data that brings it has arrived. */
+svg.diagram .arrives.visible {
+animation: diagram-fade-in 0.2s ease-out 1.1s both;
+}
+}
+@keyframes diagram-draw {
+/* The arrowhead waits for the line to reach it. */
+from {
+stroke-dashoffset: 1;
+marker-end: none;
+}
+99% {
+marker-end: none;
+}
+to {
+stroke-dashoffset: 0;
+}
+}
+@keyframes diagram-leg-1 {
+from {
+offset-distance: var(--from);
+opacity: 0;
+}
+20% {
+opacity: 1;
+}
+to {
+offset-distance: 50%;
+opacity: 1;
+}
+}
+/* Delivered: it sits on the box a moment, then fades. */
+@keyframes diagram-leg-2 {
+from {
+offset-distance: 50%;
+opacity: 1;
+}
+55% {
+offset-distance: var(--to);
+opacity: 1;
+}
+80% {
+opacity: 1;
+}
+to {
+offset-distance: var(--to);
+opacity: 0;
+}
+}
+@keyframes diagram-trip {
+from {
+offset-distance: var(--from);
+opacity: 0;
+}
+10% {
+opacity: 1;
+}
+60% {
+offset-distance: var(--to);
+opacity: 1;
+}
+85% {
+opacity: 1;
+}
+to {
+offset-distance: var(--to);
+opacity: 0;
+}
+}
+@keyframes diagram-cursor-move {
+from {
+transform: translateX(calc(var(--at, 0) * 1ch));
+}
+to {
+transform: translateX(calc((var(--at, 0) + var(--chars)) * 1ch));
+}
+}
+@keyframes diagram-cursor-blink {
+50% {
+opacity: 0;
+}
+}
+@keyframes diagram-cursor-off {
+to {
+visibility: hidden;
+}
+}
+@keyframes diagram-type {
+from {
+clip-path: inset(0 100% 0 0);
+}
+to {
+clip-path: inset(0);
+}
+}
+@keyframes diagram-box-in {
+from {
+opacity: 0;
+transform: scale(0.8, 0.5);
+}
+to {
+opacity: 1;
+transform: none;
+}
+}
+@keyframes diagram-fade-in {
+from {
+opacity: 0;
+}
+}
+@keyframes diagram-glow {
+50% {
+opacity: 0.3;
+}
+}
+@keyframes diagram-spin {
+to {
+transform: rotate(1turn);
+}
+}
+@keyframes diagram-fade-out {
+to {
+opacity: 0;
+}
+}
+@keyframes diagram-exit {
+from {
+opacity: 1;
+}
+to {
+opacity: 0;
+}
+}
+/* --- Around the diagram -------------------------------------------------- */
+/* Drawn for a white background, in a dark page and on a slide alike. */
+.diagram-figure .diagram-canvas {
+background: #fff;
+border-radius: 8px;
+padding: 8px;
+}
+.diagram-figure svg.diagram {
+display: block;
+width: 100%;
+height: auto;
+}
+/* A deck hides the legend, the teacher being there to explain, except in
+print, which shows the diagram fully drawn. */
+.diagram-figure.in-deck:not(.printed) .legend {
+display: none;
+}
+.diagram-figure.in-deck svg.diagram {
+max-height: 520px;
+}
+/* A slide of its own, marked `full-diagram`, makes the figure the whole window
+but for the strip of the logos and controls: the card is as large as the
+drawing's proportions allow in it, which the deck gives as --diagram-aspect,
+since CSS cannot read a view box. The drawing's own margin is the card's
+padding. */
+section.full-diagram .diagram-figure.in-deck {
+container-type: size;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+section.full-diagram .diagram-figure.in-deck .diagram-canvas {
+padding: 0;
+width: min(100cqw, 100cqh * var(--diagram-aspect, 2));
+}
+section.full-diagram .diagram-figure.in-deck svg.diagram {
+max-height: none;
+}
+/* A page stepping through the diagram does what reveal.js does in a deck:
+hides the steps not reached yet. The captions say what the legend would. */
+.diagram-figure.stepping svg.diagram .fragment {
+transition: opacity 0.2s;
+}
+.diagram-figure.stepping svg.diagram .fragment:not(.visible):not(.leg) {
+opacity: 0;
+visibility: hidden;
+}
+.diagram-figure.stepping .legend {
+display: none;
+}
+/* The page's controls, in whatever colours the page is in. */
+.diagram-figure .diagram-caption {
+margin: 0.5em 0.25em 0;
+}
+.diagram-figure .diagram-controls {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 0.5em;
+margin-top: 0.5em;
+}
+.diagram-figure .diagram-controls button {
+font: inherit;
+font-size: 0.9em;
+color: inherit;
+background: color-mix(in srgb, currentColor 8%, transparent);
+border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+border-radius: 6px;
+padding: 0.2em 0.75em;
+cursor: pointer;
+}
+.diagram-figure .diagram-controls button:hover:not(:disabled) {
+background: color-mix(in srgb, currentColor 16%, transparent);
+border-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+.diagram-figure .diagram-controls button.primary:hover:not(:disabled) {
+background: #1a5fcc;
+border-color: #1a5fcc;
+}
+.diagram-figure .diagram-controls button:disabled {
+opacity: 0.4;
+cursor: default;
+}
+.diagram-figure .diagram-controls button.primary {
+background: #1f6feb;
+border-color: #1f6feb;
+color: #fff;
+}
+.diagram-figure .diagram-controls .counter {
+min-width: 7em;
+text-align: center;
+font-size: 0.9em;
+opacity: 0.7;
+}
+/* Printed fully drawn, with the caption that goes with it. */
+@media print {
+.diagram-figure .diagram-controls {
+display: none;
+}
+.diagram-figure .diagram-canvas {
+break-inside: avoid;
+}
+}
+</style>
+<defs id="diagram-514-certbot-diagram-defs">
+<marker id="diagram-514-certbot-arrow-comm" viewBox="0 0 12 8" refX="12" refY="4" markerWidth="12" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path class="marker-comm" d="M0,0 L12,4 L0,8 z"/>
+</marker>
+<marker id="diagram-514-certbot-arrow-control" viewBox="-1 -1 14 10" refX="12" refY="4" markerWidth="14" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+<path class="marker-control" d="M0,0 L12,4 L0,8 z"/>
+</marker>
+</defs><g class="fragment teardown" data-fragment-index="14"/><g class="fragment teardown" data-fragment-index="13"/><g class="fragment teardown" data-fragment-index="11"/>
+<g id="diagram-514-certbot-lane-computer" class="lane"><text class="lane-heading" x="200" y="58">Your Computer</text></g>
+<g id="diagram-514-certbot-lane-server" class="lane"><text class="lane-heading" x="960" y="58">Server</text></g>
+<g id="diagram-514-certbot-boundary-internet" class="boundary">
+<line x1="400" y1="48" x2="400" y2="600"/>
+<line x1="540" y1="48" x2="540" y2="600"/>
+</g>
+<g id="diagram-514-certbot-cloud-internet" class="cloud">
+<path d="M438,96 a14,14 0 0 1 -2,-28 a20,20 0 0 1 34,-14 a18,18 0 0 1 32,8 a14,14 0 0 1 4,34 z"/>
+<text x="470" y="80">Internet</text>
+</g>
+<g id="diagram-514-certbot-node-systemd" class="process">
+<rect x="1160" y="120" width="160" height="46" rx="8"/>
+<text class="label" x="1240" y="140">systemd</text>
+<text class="subtitle" x="1240" y="156">Init process, PID 1</text>
+</g>
+<g id="diagram-514-certbot-node-browser" class="fragment process" data-fragment-index="0">
+<rect x="160" y="240" width="180" height="46" rx="8"/><rect x="160" y="240" width="180" height="46" rx="8" class="glow"/><g class="cog"><path d="M332.35,251.72 L334.45,252.18 L334.45,253.82 L332.35,254.28 L331.69,255.87 L332.85,257.69 L331.69,258.85 L329.87,257.69 L328.28,258.35 L327.82,260.45 L326.18,260.45 L325.72,258.35 L324.13,257.69 L322.31,258.85 L321.15,257.69 L322.31,255.87 L321.65,254.28 L319.55,253.82 L319.55,252.18 L321.65,251.72 L322.31,250.13 L321.15,248.31 L322.31,247.15 L324.13,248.31 L325.72,247.65 L326.18,245.55 L327.82,245.55 L328.28,247.65 L329.87,248.31 L331.69,247.15 L332.85,248.31 L331.69,250.13 Z M329.3,253 A2.3,2.3 0 1 0 324.7,253 A2.3,2.3 0 1 0 329.3,253 Z"/></g>
+<text class="label" x="250" y="268">Browser</text>
+<g class="fragment input" data-fragment-index="1" style="--chars: 32; --t0: 0.3s; --type: 2s; --enter: 2.7s; --launch: 2.7s"><g class="prompt" style="--at: 0"><text class="typed" x="166" y="304">https://guessit.jde.archidep2.ch</text><text class="cursor" x="166" y="304">█</text></g></g><g class="fragment transient clock" data-fragment-index="3" data-gone-from="14" style="--gone-delay: 1.1s"><circle cx="327" cy="253" r="6.5"/><path d="M327,249 V253 H330"/></g><g class="fragment pulse" data-fragment-index="15"/></g>
+<g id="diagram-514-certbot-node-nginx" class="process">
+<rect x="600" y="240" width="180" height="46" rx="8"/><rect x="600" y="240" width="180" height="46" rx="8" class="glow"/><g class="cog"><path d="M772.35,251.72 L774.45,252.18 L774.45,253.82 L772.35,254.28 L771.69,255.87 L772.85,257.69 L771.69,258.85 L769.87,257.69 L768.28,258.35 L767.82,260.45 L766.18,260.45 L765.72,258.35 L764.13,257.69 L762.31,258.85 L761.15,257.69 L762.31,255.87 L761.65,254.28 L759.55,253.82 L759.55,252.18 L761.65,251.72 L762.31,250.13 L761.15,248.31 L762.31,247.15 L764.13,248.31 L765.72,247.65 L766.18,245.55 L767.82,245.55 L768.28,247.65 L769.87,248.31 L771.69,247.15 L772.85,248.31 L771.69,250.13 Z M769.3,253 A2.3,2.3 0 1 0 764.7,253 A2.3,2.3 0 1 0 769.3,253 Z"/></g>
+<text class="label" x="690" y="260">nginx</text>
+<text class="subtitle" x="690" y="276">Reverse proxy</text>
+<g id="diagram-514-certbot-socket-nginx-443" class="socket">
+<path d="M600,256 L582,240 M600,270 L582,286"/>
+<text x="586" y="234">443</text>
+</g>
+<g class="fragment pulse" data-fragment-index="4"/><g class="fragment transient clock" data-fragment-index="6" data-gone-from="13" style="--gone-delay: 1.1s"><circle cx="767" cy="253" r="6.5"/><path d="M767,249 V253 H770"/></g></g>
+<g id="diagram-514-certbot-node-guessit" class="process">
+<rect x="880" y="380" width="180" height="46" rx="8"/><rect x="880" y="380" width="180" height="46" rx="8" class="glow"/><g class="cog"><path d="M1052.35,391.72 L1054.45,392.18 L1054.45,393.82 L1052.35,394.28 L1051.69,395.87 L1052.85,397.69 L1051.69,398.85 L1049.87,397.69 L1048.28,398.35 L1047.82,400.45 L1046.18,400.45 L1045.72,398.35 L1044.13,397.69 L1042.31,398.85 L1041.15,397.69 L1042.31,395.87 L1041.65,394.28 L1039.55,393.82 L1039.55,392.18 L1041.65,391.72 L1042.31,390.13 L1041.15,388.31 L1042.31,387.15 L1044.13,388.31 L1045.72,387.65 L1046.18,385.55 L1047.82,385.55 L1048.28,387.65 L1049.87,388.31 L1051.69,387.15 L1052.85,388.31 L1051.69,390.13 Z M1049.3,393 A2.3,2.3 0 1 0 1044.7,393 A2.3,2.3 0 1 0 1049.3,393 Z"/></g>
+<text class="label" x="970" y="400">Guess It</text>
+<text class="command" x="970" y="416">node server.js</text>
+<g id="diagram-514-certbot-socket-guessit-3000" class="socket">
+<path d="M880,396 L862,380 M880,410 L862,426"/>
+<text x="866" y="374">3000</text>
+</g>
+<g class="fragment pulse" data-fragment-index="7"/><g class="fragment transient clock" data-fragment-index="9" data-gone-from="11" style="--gone-delay: 1.1s"><circle cx="1047" cy="393" r="6.5"/><path d="M1047,389 V393 H1050"/></g><g class="fragment pulse" data-fragment-index="12"/></g>
+<g id="diagram-514-certbot-node-postgresql" class="process">
+<rect x="1160" y="520" width="180" height="46" rx="8"/><rect x="1160" y="520" width="180" height="46" rx="8" class="glow"/><g class="cog"><path d="M1332.35,531.72 L1334.45,532.18 L1334.45,533.82 L1332.35,534.28 L1331.69,535.87 L1332.85,537.69 L1331.69,538.85 L1329.87,537.69 L1328.28,538.35 L1327.82,540.45 L1326.18,540.45 L1325.72,538.35 L1324.13,537.69 L1322.31,538.85 L1321.15,537.69 L1322.31,535.87 L1321.65,534.28 L1319.55,533.82 L1319.55,532.18 L1321.65,531.72 L1322.31,530.13 L1321.15,528.31 L1322.31,527.15 L1324.13,528.31 L1325.72,527.65 L1326.18,525.55 L1327.82,525.55 L1328.28,527.65 L1329.87,528.31 L1331.69,527.15 L1332.85,528.31 L1331.69,530.13 Z M1329.3,533 A2.3,2.3 0 1 0 1324.7,533 A2.3,2.3 0 1 0 1329.3,533 Z"/></g>
+<text class="label" x="1250" y="548">PostgreSQL</text>
+<g id="diagram-514-certbot-socket-postgresql-5432" class="socket">
+<path d="M1160,536 L1142,520 M1160,550 L1142,566"/>
+<text x="1146" y="514">5432</text>
+</g>
+<g class="fragment pulse" data-fragment-index="10"/></g>
+<g id="diagram-514-certbot-edge-systemd-nginx" class="edge control">
+<path d="M1160,143 H700 Q690,143 690,153 V240" marker-end="url(#diagram-514-certbot-arrow-control)"/>
+</g>
+<g id="diagram-514-certbot-edge-systemd-guessit" class="edge control">
+<path d="M1200,166 V393 Q1200,403 1190,403 H1060" marker-end="url(#diagram-514-certbot-arrow-control)"/>
+</g>
+<g id="diagram-514-certbot-edge-systemd-postgresql" class="edge control">
+<path d="M1290,166 V520" marker-end="url(#diagram-514-certbot-arrow-control)"/>
+</g>
+<g id="diagram-514-certbot-edge-browser-nginx" class="fragment draw-on edge comm" data-fragment-index="2" style="--delay: 0s">
+<path d="M340,263 H600" marker-end="url(#diagram-514-certbot-arrow-comm)" pathLength="1"/>
+<text x="464" y="268">https://guessit.jde.archidep2.ch</text>
+</g>
+<g id="diagram-514-certbot-edge-nginx-guessit" class="fragment draw-on edge comm" data-fragment-index="5" style="--delay: 0s">
+<path d="M690,286 V393 Q690,403 700,403 H880" marker-end="url(#diagram-514-certbot-arrow-comm)" pathLength="1"/>
+<text x="780" y="444">http://127.0.0.1:3000</text>
+</g>
+<g id="diagram-514-certbot-edge-guessit-postgresql" class="fragment draw-on edge comm" data-fragment-index="8" style="--delay: 0s">
+<path d="M970,426 V533 Q970,543 980,543 H1160" marker-end="url(#diagram-514-certbot-arrow-comm)" pathLength="1"/>
+<text x="1070" y="590">postgresql://guessit:pw@localhost:5432/guessit</text>
+</g>
+<g id="diagram-514-certbot-legend" class="legend" transform="translate(0,98)">
+<rect class="frame" x="32" y="292" width="308" height="190"/>
+<text class="title" x="186" y="318">Legend</text>
+<g class="process">
+<rect x="94" y="337" width="182" height="31" rx="6"/>
+<text class="label" x="185" y="358">Process</text>
+</g>
+<text class="entry" x="147" y="397">Communication</text>
+<g class="edge comm"><path d="M157,393 H320" marker-end="url(#diagram-514-certbot-arrow-comm)"/></g>
+<text class="entry" x="147" y="419">Control</text>
+<g class="edge control"><path d="M157,415 H320" marker-end="url(#diagram-514-certbot-arrow-control)"/></g>
+<text class="entry" x="147" y="441">Network Boundary</text>
+<g class="boundary"><line x1="157" y1="437" x2="322" y2="437"/></g>
+<text class="entry" x="147" y="465">Listening Port</text>
+<g class="process"><rect x="304" y="452" width="22" height="18" rx="3"/></g>
+<g class="socket"><path d="M304,457 L291,448 M304,465 L291,474"/></g>
+</g>
+<g class="overlay packet fragment whole" data-fragment-index="3"><g class="leg" style="offset-path: path('M340,263 H600'); --from: 0%; --to: 100%"><path d="M-31,-12 H21 L31,0 L21,12 H-31 Z"/><text x="-5" y="5">GET /</text></g></g><g class="overlay packet fragment whole" data-fragment-index="6"><g class="leg" style="offset-path: path('M690,286 V393 Q690,403 700,403 H880'); --from: 0%; --to: 100%"><path d="M-31,-12 H21 L31,0 L21,12 H-31 Z"/><text x="-5" y="5">GET /</text></g></g><g class="overlay packet fragment whole" data-fragment-index="9"><g class="leg" style="offset-path: path('M970,426 V533 Q970,543 980,543 H1160'); --from: 0%; --to: 100%"><path d="M-43,-12 H33 L43,0 L33,12 H-43 Z"/><text x="-5" y="5">SELECT …</text></g></g><g class="overlay packet fragment whole" data-fragment-index="11"><g class="leg" style="offset-path: path('M970,426 V533 Q970,543 980,543 H1160'); --from: 100%; --to: 0%"><path d="M-22,-12 H22 V12 H8 L0,20 L-8,12 H-22 Z" transform="scale(1,-1)"/><text x="0" y="5">rows</text></g></g><g class="overlay packet fragment whole" data-fragment-index="13"><g class="leg" style="offset-path: path('M690,286 V393 Q690,403 700,403 H880'); --from: 100%; --to: 0%"><path d="M-22,-12 H22 V12 H8 L0,20 L-8,12 H-22 Z" transform="scale(1,-1)"/><text x="0" y="5">HTML</text></g></g><g class="overlay packet fragment whole" data-fragment-index="14"><g class="leg" style="offset-path: path('M340,263 H600'); --from: 100%; --to: 0%"><path d="M-27,-12 H17 L27,0 L17,12 H-27 Z" transform="scale(-1,1)"/><text x="5" y="5">HTML</text></g></g></svg>
 </div>
+<template class="diagram-captions"><p data-caption="rest">In this diagram, a browser reaches Guess It over HTTPS, at <code>https://guessit.jde.archidep2.ch</code>. nginx listens on port 443, holds the certificate and its private key, and decrypts the request before forwarding it to Guess It on port 3000 over plain HTTP. systemd, the init process, started all three when the server booted.</p><p data-caption="0">systemd, the init process, started PostgreSQL, Guess It and nginx when the server booted. nginx listens on port 443 for HTTPS, and on port 80 to redirect to HTTPS. Guess It listens on port 3000.</p><p data-caption="1">Someone opens a browser on their computer.</p><p data-caption="2">They type Guess It’s address into the browser, starting with <code>https://</code>. The browser looks up <code>guessit.jde.archidep2.ch</code> in the DNS, which answers with your server’s public IP address.</p><p data-caption="3">The browser connects to port 443, the default port of HTTPS, where nginx listens. nginx sends its certificate, which the browser checks, and they agree on a key to encrypt the connection.</p><p data-caption="4">The browser sends an HTTP request for the home page over the connection, encrypted, and waits for the answer. Nobody between your computer and the server can read it.</p><p data-caption="5">nginx works: it decrypts the request, and picks the configuration whose <code>server_name</code> is the name in the <code>Host</code> header. That configuration says to proxy the request to <code>http://127.0.0.1:3000</code>, as before.</p><p data-caption="6">nginx connects to Guess It on port 3000, at <code>127.0.0.1</code>, the server’s own loopback address. This connection is not encrypted, but it never leaves the server.</p><p data-caption="7">nginx sends the request on to Guess It, in plain HTTP, and waits for the answer. Guess It does not know that the browser used HTTPS.</p><p data-caption="8">Guess It works: Node.js runs its JavaScript code, which needs the leaderboard from the database.</p><p data-caption="9">Guess It connects to PostgreSQL on port 5432, with the database URL systemd gave it from its configuration file.</p><p data-caption="10">Guess It sends its query over the connection.</p><p data-caption="11">PostgreSQL works, running the query, while Guess It waits for the answer.</p><p data-caption="12">The rows of the leaderboard travel back to Guess It.</p><p data-caption="13">Guess It works again, building the HTML page from the rows.</p><p data-caption="14">The page travels back to nginx, in plain HTTP, over the connection nginx opened.</p><p data-caption="15">nginx encrypts the page and sends it on to the browser, over the browser’s connection.</p><p data-caption="16">The browser works, decrypting and displaying the page.</p></template>
+</div>
+<h2 id="where-is-everything"><img class="emoji" src="/2026/assets/emoji/1f4c1-ecf869302151b7838aff2f2125920206.svg" alt="📁" width="20" height="20" /> Where is everything?<a href="#where-is-everything" aria-label="Link to heading 'Where is everything?'" data-heading-content="Where is everything?" class="anchor"></a></h2>
+<p>These are the files and directories of your server that matter for this
+deployment.</p>
+<div class="file-map">
+<table>
+<thead>
+<tr>
+<th align="left">Path</th>
+<th align="left">What it is</th>
+<th align="left">What you did</th>
+<th align="left">Who uses it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><img class="emoji" src="/2026/assets/emoji/1f4c1-ecf869302151b7838aff2f2125920206.svg" alt="📁" width="20" height="20" /> <code>/srv/guessit</code> <span class="changed">changed</span></td>
+<td align="left">Your deployment: a clone of your repository, which now also receives your pushes</td>
+<td align="left">Pushed to it from your computer, with <code>git push archidep main</code></td>
+<td align="left">You, to deploy. The <code>guessit</code> user reads it</td>
+</tr>
+<tr>
+<td align="left"><img class="emoji" src="/2026/assets/emoji/1f4c4-eedd4bd948a0da6d75bf5304bff4e17f.svg" alt="📄" width="20" height="20" /> <code>/srv/guessit/.git/config</code> <span class="changed">changed</span></td>
+<td align="left">The configuration of your deployment’s repository, which now lets a push update it</td>
+<td align="left">Set <code>receive.denyCurrentBranch</code> to <code>updateInstead</code> with <code>git config</code></td>
+<td align="left">Git, when it receives a push</td>
+</tr>
+<tr>
+<td align="left"><img class="emoji" src="/2026/assets/emoji/1f4c4-eedd4bd948a0da6d75bf5304bff4e17f.svg" alt="📄" width="20" height="20" /> <code>/srv/guessit/.git/hooks/post-receive</code> <span class="new">new</span></td>
+<td align="left">The hook: what to do after each push</td>
+<td align="left">Wrote it with <code>nano</code>, and made it executable with <code>chmod +x</code></td>
+<td align="left">Git, which runs it as you after each push</td>
+</tr>
+<tr>
+<td align="left"><img class="emoji" src="/2026/assets/emoji/1f4c1-ecf869302151b7838aff2f2125920206.svg" alt="📁" width="20" height="20" /> <code>/srv/guessit/node_modules</code> <span class="changed">changed</span></td>
+<td align="left">The dependencies of the application</td>
+<td align="left">Nothing directly: the hook installs them again with <code>npm ci</code> on each push</td>
+<td align="left"><code>node</code>, when the code loads a dependency</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>You can explore all of this yourself: <code>ls -l</code> shows what a directory contains,
+with its permissions, and <code>cat</code>, <code>head</code> and <code>tail</code> what a file contains, as in
+the <a href="/2026/cheatsheets/command-line/#whats-in-this-file-cat-head-tail-less">command line cheatsheet</a>. For example:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-comment"># The configuration of your deployment&#39;s repository,</span></span>
+<span class="l-line" data-line="2"><span class="l-comment"># with the setting you added.</span></span>
+<span class="l-line" data-line="3">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">cat</span> <span class="l-function-call">/srv/guessit/.git/config</span></span>
+<span class="l-line" data-line="4"></span>
+<span class="l-line" data-line="5"><span class="l-comment"># The hooks of the repository: Git only runs the</span></span>
+<span class="l-line" data-line="6"><span class="l-comment"># executable ones without the .sample extension.</span></span>
+<span class="l-line" data-line="7">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">ls</span> <span class="l-function-call">-l</span> <span class="l-variable-parameter">/srv/guessit/.git/hooks</span></span></code></pre>
+<h2 id="troubleshooting"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> Troubleshooting<a href="#troubleshooting" aria-label="Link to heading 'Troubleshooting'" data-heading-content="Troubleshooting" class="anchor"></a></h2>
+<p>Here’s a few tips about some problems you may encounter during this exercise.</p>
+<h3 id="-remote-rejected-main---main-branch-is-currently-checked-out"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> <code>! [remote rejected] main -&gt; main (branch is currently checked out)</code><a href="#-remote-rejected-main---main-branch-is-currently-checked-out" aria-label="Link to heading '! [remote rejected] main -&gt; main (branch is currently checked out)'" data-heading-content="! [remote rejected] main -&gt; main (branch is currently checked out)" class="anchor"></a></h3>
+<p>Git on your server still refuses to update the branch checked out in
+<code>/srv/guessit</code>. Check the setting on your server:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">cd</span> <span class="l-function-call">/srv/guessit</span></span>
+<span class="l-line" data-line="2">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">git</span> <span class="l-function-call">config</span> <span class="l-variable-parameter">receive.denyCurrentBranch</span></span>
+<span class="l-line" data-line="3"><span class="l-function-call">updateInstead</span></span></code></pre>
+<p>If it prints nothing, or something else, set it again as in <a href="#let-a-push-update-your-deployment">Let a push update
+your deployment</a>, from inside
+<code>/srv/guessit</code>. Run elsewhere, <code>git config</code> changes another repository, or fails
+with <code>fatal: not in a git directory</code>.</p>
+<h3 id="-remote-rejected-main---main-working-directory-has-unstaged-changes"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> <code>! [remote rejected] main -&gt; main (Working directory has unstaged changes)</code><a href="#-remote-rejected-main---main-working-directory-has-unstaged-changes" aria-label="Link to heading '! [remote rejected] main -&gt; main (Working directory has unstaged changes)'" data-heading-content="! [remote rejected] main -&gt; main (Working directory has unstaged changes)" class="anchor"></a></h3>
+<p>A file of <code>/srv/guessit</code> has a change that is not committed, which the push
+would have lost. On your server, see which one:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">cd</span> <span class="l-function-call">/srv/guessit</span></span>
+<span class="l-line" data-line="2">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">git</span> <span class="l-function-call">status</span></span></code></pre>
+<p>If it is a change you do not need, such as the database password you once put in
+<code>server.js</code>, discard it with <code>git restore</code>, as in <a href="/2026/course/504-config-through-environment/#pull-the-latest-version-on-the-server">the configuration
+exercise</a>, then push again. Do not commit on your server: your
+code changes are made on your computer.</p>
+<h3 id="does-not-appear-to-be-a-git-repository"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> <code>does not appear to be a git repository</code><a href="#does-not-appear-to-be-a-git-repository" aria-label="Link to heading 'does not appear to be a git repository'" data-heading-content="does not appear to be a git repository" class="anchor"></a></h3>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">git</span> <span class="l-function-call">push</span> <span class="l-variable-parameter">archidep</span> <span class="l-variable-parameter">main</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">fatal:</span> <span class="l-string">&#39;srv/guessit&#39;</span> <span class="l-variable-parameter">does</span> <span class="l-variable-parameter">not</span> <span class="l-variable-parameter">appear</span> <span class="l-variable-parameter">to</span> <span class="l-variable-parameter">be</span> <span class="l-variable-parameter">a</span> <span class="l-variable-parameter">git</span> <span class="l-variable-parameter">repository</span></span>
+<span class="l-line" data-line="3"><span class="l-function-call">fatal:</span> <span class="l-variable-parameter">Could</span> <span class="l-variable-parameter">not</span> <span class="l-variable-parameter">read</span> <span class="l-variable-parameter">from</span> <span class="l-variable-parameter">remote</span> <span class="l-variable-parameter">repository.</span></span></code></pre>
+<p>There is no repository at the path of your remote’s URL, on your server. Check
+the URL with <code>git remote -v</code>. The path must be <code>/srv/guessit</code>, with the leading
+<code>/</code>: without it, Git looks for <code>srv/guessit</code> in your home directory. Fix the
+URL, replacing <code>jde</code> and <code>W.X.Y.Z</code> with your username and your server’s IP
+address:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">git</span> <span class="l-function-call">remote</span> <span class="l-variable-parameter">set-url</span> <span class="l-variable-parameter">archidep</span> <span class="l-variable-parameter">jde@W.X.Y.Z:/srv/guessit</span></span></code></pre>
+<h3 id="everything-up-to-date"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> <code>Everything up-to-date</code><a href="#everything-up-to-date" aria-label="Link to heading 'Everything up-to-date'" data-heading-content="Everything up-to-date" class="anchor"></a></h3>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">git</span> <span class="l-function-call">push</span> <span class="l-variable-parameter">archidep</span> <span class="l-variable-parameter">main</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">Everything</span> <span class="l-variable-parameter">up-to-date</span></span></code></pre>
+<p>Your server already has every commit of your <code>main</code> branch, so there is nothing
+to push, and the hook does not run. Commit your change, or make a new change and
+commit it, before pushing. <code>git status</code> shows whether you have changes that are
+not committed yet.</p>
+<h3 id="hint-the-hookspost-receive-hook-was-ignored-because-its-not-set-as-executable"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> <code>hint: The 'hooks/post-receive' hook was ignored because it's not set as executable.</code><a href="#hint-the-hookspost-receive-hook-was-ignored-because-its-not-set-as-executable" aria-label="Link to heading 'hint: The 'hooks/post-receive' hook was ignored because it's not set as executable.'" data-heading-content="hint: The 'hooks/post-receive' hook was ignored because it's not set as executable." class="anchor"></a></h3>
+<p>Git found your hook but did not run it. Make it executable on your server, as in
+<a href="#add-a-post-receive-hook">Add a <code>post-receive</code> hook</a>:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">chmod</span> <span class="l-function-call">+x</span> <span class="l-variable-parameter">/srv/guessit/.git/hooks/post-receive</span></span></code></pre>
+<p>The push itself went through, so pushing again prints <code>Everything up-to-date</code>
+and still does not run the hook. Commit another change to deploy it.</p>
+<h3 id="my-push-works-but-no-line-starts-with-remote"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> My push works, but no line starts with <code>remote:</code><a href="#my-push-works-but-no-line-starts-with-remote" aria-label="Link to heading 'My push works, but no line starts with remote:'" data-heading-content="My push works, but no line starts with remote:" class="anchor"></a></h3>
+<p>Git did not find your hook. It must be named exactly <code>post-receive</code>, with no
+extension, in <code>/srv/guessit/.git/hooks</code>. Check with <code>ls -l /srv/guessit/.git/hooks</code>.</p>
+<h3 id="the-hook-stops-before-deployment-successful"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> The hook stops before <code>Deployment successful</code><a href="#the-hook-stops-before-deployment-successful" aria-label="Link to heading 'The hook stops before Deployment successful'" data-heading-content="The hook stops before Deployment successful" class="anchor"></a></h3>
+<p>A command of the hook failed, and <code>set -e</code> stopped the hook there, without
+restarting Guess It. The <code>remote:</code> lines just above the end show which command
+failed, and why: a misspelled path after <code>cd</code>, for example. Fix the hook on your
+server, then commit another change and push it to run the hook again.</p>
+<h3 id="the-site-still-shows-the-old-version"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> The site still shows the old version<a href="#the-site-still-shows-the-old-version" aria-label="Link to heading 'The site still shows the old version'" data-heading-content="The site still shows the old version" class="anchor"></a></h3>
+<p>Check that the push printed <code>remote: Deployment successful</code>. If it did, check
+that systemd restarted Guess It, with <code>sudo systemctl status guessit</code>: the time
+after <code>since</code> must be the time of your push. Then reload the page in your
+browser.</p>
+<h3 id="502-bad-gateway-after-a-push"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> 502 Bad Gateway after a push<a href="#502-bad-gateway-after-a-push" aria-label="Link to heading '502 Bad Gateway after a push'" data-heading-content="502 Bad Gateway after a push" class="anchor"></a></h3>
+<p>nginx could not reach Guess It: the version you pushed does not start. See why
+in its logs:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">sudo</span> <span class="l-function-call">journalctl</span> <span class="l-variable-parameter">-u</span> <span class="l-variable-parameter">guessit</span></span></code></pre>
+<p>Fix the problem on your computer, then commit and push again.</p>
 
       <div class="@toc:hidden w-full flex justify-center items-center">
         <a href="#top" id="back-to-top-bottom" class="btn btn-ghost btn-sm">
@@ -441,38 +1289,75 @@ processes nor changed how they communicate:</p>
     <a href="#legend"><img class="emoji" src="/2026/assets/emoji/1f4dc-5f8aee4f266854e41de9778beaf7abca.svg" alt="📜" width="20" height="20" /> Legend</a>
     
   </li><li class="toc-entry toc-h2">
-    <a href="#set-up-directories"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Set up directories</a>
+    <a href="#requirements"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Requirements</a>
     
   </li><li class="toc-entry toc-h2">
-    <a href="#update-the-todolist-nginx-configuration"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Update the todolist nginx configuration</a>
+    <a href="#make-a-change-to-deploy"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Make a change to deploy</a>
     
   </li><li class="toc-entry toc-h2">
-    <a href="#create-a-bare-git-repository-on-the-server"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Create a bare Git repository on the server</a>
-    <ul class="section-nav">
-  <li class="toc-entry toc-h3">
-    <a href="#add-a-post-receive-hook-to-the-git-repository"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Add a <code>post-receive</code> hook to the Git repository</a>
-    
-  </li>
-</ul>
-  </li><li class="toc-entry toc-h2">
-    <a href="#add-the-servers-git-repository-as-a-remote"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Add the server’s Git repository as a remote</a>
+    <a href="#add-your-server-as-a-remote"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Add your server as a remote</a>
     
   </li><li class="toc-entry toc-h2">
-    <a href="#trigger-an-automated-deployment"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Trigger an automated deployment</a>
-    <ul class="section-nav">
-  <li class="toc-entry toc-h3">
-    <a href="#check-that-the-automated-deployment-worked-on-the-server"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Check that the automated deployment worked on the server</a>
+    <a href="#push-to-your-server"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Push to your server</a>
     
-  </li>
-</ul>
   </li><li class="toc-entry toc-h2">
-    <a href="#commit-a-change-to-the-project-and-deploy-it"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Commit a change to the project and deploy it</a>
+    <a href="#let-a-push-update-your-deployment"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Let a push update your deployment</a>
+    
+  </li><li class="toc-entry toc-h2">
+    <a href="#push-again"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Push again</a>
+    
+  </li><li class="toc-entry toc-h2">
+    <a href="#add-a-post-receive-hook"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Add a <code>post-receive</code> hook</a>
+    
+  </li><li class="toc-entry toc-h2">
+    <a href="#deploy-with-a-push"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Deploy with a push</a>
+    
+  </li><li class="toc-entry toc-h2">
+    <a href="#look-at-what-the-push-changed"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Look at what the push changed</a>
+    
+  </li><li class="toc-entry toc-h2">
+    <a href="#keep-github-up-to-date"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Keep GitHub up to date</a>
     
   </li><li class="toc-entry toc-h2">
     <a href="#what-have-i-done"><img class="emoji" src="/2026/assets/emoji/1f3c1-8e9a2d7ef44c1052a246e062e4c3f796.svg" alt="🏁" width="20" height="20" /> What have I done?</a>
     <ul class="section-nav">
   <li class="toc-entry toc-h3">
     <a href="#architecture"><img class="emoji" src="/2026/assets/emoji/1f3db-dbe34f53028e0d3a38ebb7d3c1af041e.svg" alt="🏛️" width="20" height="20" /> Architecture</a>
+    
+  </li>
+</ul>
+  </li><li class="toc-entry toc-h2">
+    <a href="#where-is-everything"><img class="emoji" src="/2026/assets/emoji/1f4c1-ecf869302151b7838aff2f2125920206.svg" alt="📁" width="20" height="20" /> Where is everything?</a>
+    
+  </li><li class="toc-entry toc-h2">
+    <a href="#troubleshooting"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> Troubleshooting</a>
+    <ul class="section-nav">
+  <li class="toc-entry toc-h3">
+    <a href="#-remote-rejected-main---main-branch-is-currently-checked-out"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> <code>! [remote rejected] main -&gt; main (branch is currently checked out)</code></a>
+    
+  </li><li class="toc-entry toc-h3">
+    <a href="#-remote-rejected-main---main-working-directory-has-unstaged-changes"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> <code>! [remote rejected] main -&gt; main (Working directory has unstaged changes)</code></a>
+    
+  </li><li class="toc-entry toc-h3">
+    <a href="#does-not-appear-to-be-a-git-repository"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> <code>does not appear to be a git repository</code></a>
+    
+  </li><li class="toc-entry toc-h3">
+    <a href="#everything-up-to-date"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> <code>Everything up-to-date</code></a>
+    
+  </li><li class="toc-entry toc-h3">
+    <a href="#hint-the-hookspost-receive-hook-was-ignored-because-its-not-set-as-executable"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> <code>hint: The 'hooks/post-receive' hook was ignored because it's not set as executable.</code></a>
+    
+  </li><li class="toc-entry toc-h3">
+    <a href="#my-push-works-but-no-line-starts-with-remote"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> My push works, but no line starts with <code>remote:</code></a>
+    
+  </li><li class="toc-entry toc-h3">
+    <a href="#the-hook-stops-before-deployment-successful"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> The hook stops before <code>Deployment successful</code></a>
+    
+  </li><li class="toc-entry toc-h3">
+    <a href="#the-site-still-shows-the-old-version"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> The site still shows the old version</a>
+    
+  </li><li class="toc-entry toc-h3">
+    <a href="#502-bad-gateway-after-a-push"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> 502 Bad Gateway after a push</a>
     
   </li>
 </ul>
@@ -486,7 +1371,7 @@ processes nor changed how they communicate:</p>
 </svg>
         </a>
         
-        <a href="https://github.com/ArchiDep/website/blob/bccb2928ed888db1ef5b6e904337db42073bbb46/course/chapters/602-git-automated-deployment/exercise.md" class="tooltip" data-tip="Source code" target="_blank" rel="noopener noreferrer">
+        <a href="https://github.com/ArchiDep/website/blob/d8f743028a9d08fd4094532fae53e2bb6729c86b/course/chapters/602-git-automated-deployment/exercise.md" class="tooltip" data-tip="Source code" target="_blank" rel="noopener noreferrer">
           <svg class="size-6 opacity-50 hover:opacity-100" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <title>GitHub</title>
   <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path>
@@ -887,7 +1772,7 @@ processes nor changed how they communicate:</p>
           <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-4:flex course-item-due">
+      </li><li class="group hidden peer-has-checked/section-4:flex course-item-done">
         <a href="/2026/course/508-dns-config/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
@@ -905,7 +1790,7 @@ processes nor changed how they communicate:</p>
           <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-4:flex course-item-due">
+      </li><li class="group hidden peer-has-checked/section-4:flex course-item-done">
         <a href="/2026/course/510-nginx-static-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
@@ -914,7 +1799,7 @@ processes nor changed how they communicate:</p>
           
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-4:flex course-item-due">
+      </li><li class="group hidden peer-has-checked/section-4:flex course-item-done">
         <a href="/2026/course/511-nginx-reverse-proxy-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
@@ -923,7 +1808,7 @@ processes nor changed how they communicate:</p>
           
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-4:flex course-item-due">
+      </li><li class="group hidden peer-has-checked/section-4:flex course-item-done">
         <a href="/2026/course/512-brewscale-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
@@ -932,7 +1817,7 @@ processes nor changed how they communicate:</p>
           
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-4:flex course-item-next">
+      </li><li class="group hidden peer-has-checked/section-4:flex course-item-done">
         <a href="/2026/course/513-tls/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
@@ -941,7 +1826,7 @@ processes nor changed how they communicate:</p>
           <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-4:flex course-item-next">
+      </li><li class="group hidden peer-has-checked/section-4:flex course-item-due">
         <a href="/2026/course/514-certbot-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
@@ -950,7 +1835,7 @@ processes nor changed how they communicate:</p>
           
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-4:flex course-item-next">
+      </li><li class="group hidden peer-has-checked/section-4:flex course-item-due">
         <a href="/2026/course/515-revprod-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
@@ -961,32 +1846,24 @@ processes nor changed how they communicate:</p>
         </a>
       </li>
     
-      <li class="peer/section-5 group/section-5 course-section-future">
+      <li class="peer/section-5 group/section-5 course-section-next">
         <label for="section-automated-deployment-toggle" class="flex justify-between items-center">
           <span class="text-base-content/50 cursor-default">Automated Deployment</span>
-          <span class="group-has-checked/section-5:hidden">
-            <svg xmlns="http://www.w3.org/2000/svg" class="size-4 text-base-content/50" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
-</svg>
-          </span>
-          <span class="hidden group-has-checked/section-5:inline">
-            <svg xmlns="http://www.w3.org/2000/svg" class="size-4 text-base-content/50" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5"/>
-</svg>
-          </span>
-          <input type="checkbox" id="section-automated-deployment-toggle" class="hidden" checked>
+          
+          
+          <input type="checkbox" id="section-automated-deployment-toggle" class="hidden" checked disabled>
         </label>
       </li>
-      <li class="group hidden peer-has-checked/section-5:flex course-item-future">
+      <li class="group hidden peer-has-checked/section-5:flex course-item-next">
         <a href="/2026/course/601-git-hooks/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
   <span>Git Hooks</span>
 </span>
-          
+          <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-5:flex course-item-future course-item-current">
+      </li><li class="group hidden peer-has-checked/section-5:flex course-item-next course-item-current">
         <a href="/2026/course/602-git-automated-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
@@ -995,7 +1872,7 @@ processes nor changed how they communicate:</p>
           
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-5:flex course-item-future">
+      </li><li class="group hidden peer-has-checked/section-5:flex course-item-next">
         <a href="/2026/course/603-graded-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f3c6-0a00e865c445d42dfb9f64bedfab8cf8.svg" alt="Graded exercise" width="20" height="20" /></span>
@@ -1187,7 +2064,7 @@ processes nor changed how they communicate:</p>
         <span class="font-title">ArchiDep</span>
       </a>
       <span class="tooltip tooltip-left">
-        <span class="tooltip-content">main@bccb292</span>
+        <span class="tooltip-content">main@d8f7430</span>
         <span class="font-title">0.1.0</span>
       </span>
       
