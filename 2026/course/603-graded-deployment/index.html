@@ -5,13 +5,13 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Deploy Minesweeper, a Phoenix (Elixir) web application with a PostgreSQL database · ArchiDep</title>
-<meta name="description" content="The goal of this exercise is to put in practice the knowledge acquired during previous exercises to deploy a new application from scratch on your server. The application you must deploy is a small web game, a minesweeper. Its code is available on GitHub. It has two parts: The backend is an Elixir web application, built with the Phoenix web framework. It renders the home page in HTML, and provides a JSON API to start games and play moves. It stores the games in a PostgreSQL database. The frontend is the code of the page, written in Elm and compiled to JavaScript. It runs in the browser, and makes AJAX requests to the backend’s API as you play. You do not need to know the specifics of these technologies. Your goal is only to deploy the application as indicated by the instructions. You will not need to modify it except for a very small change at the end to test your automated deployment. You must deploy the provided application in the same way as Guess It in previous exercises: Install the language necessary to build the application, which is different from Guess It’s. Clone your fork of the application into…" />
+<meta name="description" content="The goal of this exercise is to put in practice the knowledge acquired during previous exercises to deploy a new application from scratch on your server. The application you must deploy is a small web game, a minesweeper. Its code is available on GitHub, and you can play it at https://minesweeper.archidep.ch to see what you will deploy. It has two parts: The backend is an Elixir web application, built with the Phoenix web framework. It renders the home page in HTML, and provides a JSON API to start games and play moves. It stores the games in a PostgreSQL database. The frontend is the code of the page, written in Elm and compiled to JavaScript. It runs in the browser, and makes AJAX requests to the backend’s API as you play. You do not need to know the specifics of these technologies. Your goal is only to deploy the application as indicated by the instructions. You will not need to modify it except for a very small change at the end to test your automated deployment. You must deploy the provided application in the same way as Guess It in previous exercises: Install the language necessary to build the application,…" />
 <link rel="canonical" href="https://archidep.ch/2026/course/603-graded-deployment/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="ArchiDep" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:title" content="Deploy Minesweeper, a Phoenix (Elixir) web application with a PostgreSQL database" />
-<meta property="og:description" content="The goal of this exercise is to put in practice the knowledge acquired during previous exercises to deploy a new application from scratch on your server. The application you must deploy is a small web game, a minesweeper. Its code is available on GitHub. It has two parts: The backend is an Elixir web application, built with the Phoenix web framework. It renders the home page in HTML, and provides a JSON API to start games and play moves. It stores the games in a PostgreSQL database. The frontend is the code of the page, written in Elm and compiled to JavaScript. It runs in the browser, and makes AJAX requests to the backend’s API as you play. You do not need to know the specifics of these technologies. Your goal is only to deploy the application as indicated by the instructions. You will not need to modify it except for a very small change at the end to test your automated deployment. You must deploy the provided application in the same way as Guess It in previous exercises: Install the language necessary to build the application, which is different from Guess It’s. Clone your fork of the application into…" />
+<meta property="og:description" content="The goal of this exercise is to put in practice the knowledge acquired during previous exercises to deploy a new application from scratch on your server. The application you must deploy is a small web game, a minesweeper. Its code is available on GitHub, and you can play it at https://minesweeper.archidep.ch to see what you will deploy. It has two parts: The backend is an Elixir web application, built with the Phoenix web framework. It renders the home page in HTML, and provides a JSON API to start games and play moves. It stores the games in a PostgreSQL database. The frontend is the code of the page, written in Elm and compiled to JavaScript. It runs in the browser, and makes AJAX requests to the backend’s API as you play. You do not need to know the specifics of these technologies. Your goal is only to deploy the application as indicated by the instructions. You will not need to modify it except for a very small change at the end to test your automated deployment. You must deploy the provided application in the same way as Guess It in previous exercises: Install the language necessary to build the application,…" />
 <meta property="og:url" content="https://archidep.ch/2026/course/603-graded-deployment/" />
 <meta name="twitter:card" content="summary" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -97,7 +97,7 @@
       </span>
     </li>
     <li>
-      <a href="https://github.com/ArchiDep/website/blob/be37967a9a596d031d4e3458a53dbfcd31eaaefe/course/chapters/603-graded-deployment/exercise.md">Rev: be37967a9a596d031d4e3458a53dbfcd31eaaefe</a>
+      <a href="https://github.com/ArchiDep/website/blob/992ba246b10596e7e44500f72635a388afacac13/course/chapters/603-graded-deployment/exercise.md">Rev: 992ba246b10596e7e44500f72635a388afacac13</a>
     </li>
   </ul>
 </div>
@@ -123,7 +123,8 @@
       <div class="my-4"><p>The goal of this exercise is to put in practice the knowledge acquired during
 previous exercises to deploy a new application from scratch on your server. The
 application you must deploy is a small web game, a <a href="https://en.wikipedia.org/wiki/Minesweeper_(video_game)" target="_blank" rel="noopener noreferrer">minesweeper</a>.
-Its code is <a href="https://github.com/ArchiDep/minesweeper" target="_blank" rel="noopener noreferrer">available on GitHub</a>.</p>
+Its code is <a href="https://github.com/ArchiDep/minesweeper" target="_blank" rel="noopener noreferrer">available on GitHub</a>, and you can play it at
+<a href="https://minesweeper.archidep.ch" target="_blank" rel="noopener noreferrer">https://minesweeper.archidep.ch</a> to see what you will deploy.</p>
 <p>It has two parts:</p>
 <ul>
 <li>The backend is an <a href="https://elixir-lang.org" target="_blank" rel="noopener noreferrer">Elixir</a> web application, built with the
@@ -195,33 +196,35 @@ restart it.</li>
     
   </li><li class="toc-entry toc-h2">
     <a href="#getting-started"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Getting started</a>
-    <ul class="section-nav">
-  <li class="toc-entry toc-h3">
+    
+  </li><li class="toc-entry toc-h2">
     <a href="#fork-the-repository"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Fork the repository</a>
     
-  </li><li class="toc-entry toc-h3">
+  </li><li class="toc-entry toc-h2">
     <a href="#install-the-requirements"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Install the requirements</a>
-    
-  </li><li class="toc-entry toc-h3">
+    <ul class="section-nav">
+  <li class="toc-entry toc-h3">
     <a href="#optional-check-that-everything-has-been-correctly-installed"><img class="emoji" src="/2026/assets/emoji/2753-3e531d8e171629e9433db0bb431b2e12.svg" alt="❓" width="20" height="20" /> Optional: check that everything has been correctly installed</a>
     
-  </li><li class="toc-entry toc-h3">
+  </li>
+</ul>
+  </li><li class="toc-entry toc-h2">
     <a href="#create-the-deployment-directory"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Create the deployment directory</a>
     
-  </li><li class="toc-entry toc-h3">
+  </li><li class="toc-entry toc-h2">
     <a href="#perform-the-initial-setup"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Perform the initial setup</a>
-    
-  </li><li class="toc-entry toc-h3">
+    <ul class="section-nav">
+  <li class="toc-entry toc-h3">
     <a href="#optional-run-the-automated-tests"><img class="emoji" src="/2026/assets/emoji/2753-3e531d8e171629e9433db0bb431b2e12.svg" alt="❓" width="20" height="20" /> Optional: run the automated tests</a>
     
   </li><li class="toc-entry toc-h3">
     <a href="#optional-run-the-application-in-development-mode"><img class="emoji" src="/2026/assets/emoji/2753-3e531d8e171629e9433db0bb431b2e12.svg" alt="❓" width="20" height="20" /> Optional: run the application in development mode</a>
     
-  </li><li class="toc-entry toc-h3">
-    <a href="#run-the-application-in-production-mode"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Run the application in production mode</a>
-    
   </li>
 </ul>
+  </li><li class="toc-entry toc-h2">
+    <a href="#run-the-application-in-production-mode"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Run the application in production mode</a>
+    
   </li><li class="toc-entry toc-h2">
     <a href="#create-a-dedicated-user"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Create a dedicated user</a>
     
@@ -397,7 +400,7 @@ with the frontend’s other dependencies.</li>
 <li><a href="https://www.postgresql.org" target="_blank" rel="noopener noreferrer">PostgreSQL</a> is a powerful, open source object-relational database
 system, the same one Guess It uses.</li>
 </ul></div><label for="callout-603-graded-deployment:minesweeper-technologies" class="more tell-me-more">Would you like to know more?</label><div class="controls"><label for="callout-603-graded-deployment:minesweeper-technologies" class="less join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/2728-e820a306c732b90515989dada9995a97.svg" alt="✨" width="20" height="20" /></span> Fabulous!</label><button type="button" class="always-tell-me-more join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></span> Always tell me more!</button></div><button type="button" class="stop-telling-me-more"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f635-200d-1f4ab-8a44746659bab9f133830029b166edff.svg" alt="😵‍💫" width="20" height="20" /></span> Stop telling me more...</button></div></div>
-<h3 id="fork-the-repository"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Fork the repository<a href="#fork-the-repository" aria-label="Link to heading 'Fork the repository'" data-heading-content="Fork the repository" class="anchor"></a></h3>
+<h2 id="fork-the-repository"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Fork the repository<a href="#fork-the-repository" aria-label="Link to heading 'Fork the repository'" data-heading-content="Fork the repository" class="anchor"></a></h2>
 <p>You must <a href="https://docs.github.com/en/get-started/quickstart/fork-a-repo" target="_blank" rel="noopener noreferrer">fork</a> the <a href="https://github.com/ArchiDep/minesweeper" target="_blank" rel="noopener noreferrer">application’s repository</a> to your own GitHub
 account, because this exercise requires that you make changes to the application
 later, after setting up the automated deployment with a Git hook.</p>
@@ -420,7 +423,7 @@ will have push access to your repository.</p>
 <a href="/2026/course/501-git-clone-deployment/">Git clone exercise</a>. Since the repository is public, you
 will be able to clone it without authentication. You will not need push access
 on your server.</p></div></div>
-<h3 id="install-the-requirements"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Install the requirements<a href="#install-the-requirements" aria-label="Link to heading 'Install the requirements'" data-heading-content="Install the requirements" class="anchor"></a></h3>
+<h2 id="install-the-requirements"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Install the requirements<a href="#install-the-requirements" aria-label="Link to heading 'Install the requirements'" data-heading-content="Install the requirements" class="anchor"></a></h2>
 <div class="callout callout-exercise group/callout"><div class="icon image"><img class="emoji" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="🛠️" width="20" height="20" /></div><div class="container"><div class="content"><p>Connect to your cloud server with SSH for this part.</p></div></div></div>
 <p>The <a href="https://github.com/ArchiDep/minesweeper#readme" target="_blank" rel="noopener noreferrer">project’s README</a> lists the requirements of the application. You
 already have two of them on your server:</p>
@@ -499,7 +502,7 @@ later, cannot get into your home directory to use them.</p>
 do as yourself, by hand and later in your Git hook. Once built, a Mix release of
 the application contains a copy of the Erlang virtual machine, and runs without
 Elixir being installed at all.</p></div><label for="callout-603-graded-deployment:minesweeper-elixir-install" class="more tell-me-more">Would you like to know more?</label><div class="controls"><label for="callout-603-graded-deployment:minesweeper-elixir-install" class="less join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f31f-030fc6691abd2ab36c1d90407e02505e.svg" alt="🌟" width="20" height="20" /></span> Wonderful!</label><button type="button" class="always-tell-me-more join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></span> Always tell me more!</button></div><button type="button" class="stop-telling-me-more"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f635-200d-1f4ab-8a44746659bab9f133830029b166edff.svg" alt="😵‍💫" width="20" height="20" /></span> Stop telling me more...</button></div></div>
-<h3 id="create-the-deployment-directory"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Create the deployment directory<a href="#create-the-deployment-directory" aria-label="Link to heading 'Create the deployment directory'" data-heading-content="Create the deployment directory" class="anchor"></a></h3>
+<h2 id="create-the-deployment-directory"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Create the deployment directory<a href="#create-the-deployment-directory" aria-label="Link to heading 'Create the deployment directory'" data-heading-content="Create the deployment directory" class="anchor"></a></h2>
 <p>Create the <code>/srv/minesweeper</code> directory and give it to yourself, as you did for
 Guess It in the <a href="/2026/course/501-git-clone-deployment/#create-the-deployment-directory">Git clone exercise</a>. Then clone your fork
 into it.</p>
@@ -522,7 +525,7 @@ suggested in the README. That repository belongs to the course. <strong>Use your
 fork’s HTTPS clone URL</strong>.</p>
 <p>Do not run <code>git clone</code>, <code>mix</code> or <code>npm</code> with <code>sudo</code> in this exercise. The files
 they create would belong to <code>root</code>.</p></div></div>
-<h3 id="perform-the-initial-setup"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Perform the initial setup<a href="#perform-the-initial-setup" aria-label="Link to heading 'Perform the initial setup'" data-heading-content="Perform the initial setup" class="anchor"></a></h3>
+<h2 id="perform-the-initial-setup"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Perform the initial setup<a href="#perform-the-initial-setup" aria-label="Link to heading 'Perform the initial setup'" data-heading-content="Perform the initial setup" class="anchor"></a></h2>
 <p>You must perform the <strong>initial setup</strong> instructions indicated in the <a href="https://github.com/ArchiDep/minesweeper#readme" target="_blank" rel="noopener noreferrer">project’s
 README</a>, in <code>/srv/minesweeper</code>.</p>
 <div class="note note-tip"><div class="title"><img class="emoji" src="/2026/assets/emoji/1f48e-5a8d9af8b5b3922097b2cccfce844630.svg" alt="💎" width="20" height="20" /><span>Tip</span></div><div class="content"><p>You can stop when you reach the step where you need to
@@ -1288,7 +1291,7 @@ break-inside: avoid;
 </svg><span>Warning</span></div><div class="content"><p>This is <strong>NOT</strong> the final architecture of this exercise. This is a temporary
 development version that you can launch by hand to make sure that Minesweeper
 works correctly. At this stage, systemd and nginx do not run it yet.</p></div></div>
-<h3 id="run-the-application-in-production-mode"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Run the application in production mode<a href="#run-the-application-in-production-mode" aria-label="Link to heading 'Run the application in production mode'" data-heading-content="Run the application in production mode" class="anchor"></a></h3>
+<h2 id="run-the-application-in-production-mode"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Run the application in production mode<a href="#run-the-application-in-production-mode" aria-label="Link to heading 'Run the application in production mode'" data-heading-content="Run the application in production mode" class="anchor"></a></h2>
 <p>Follow the instructions in the <a href="https://github.com/ArchiDep/minesweeper#readme" target="_blank" rel="noopener noreferrer">project’s README</a> to build the
 application in production mode, and assemble a Mix release.</p>
 <div class="note note-tip"><div class="title"><img class="emoji" src="/2026/assets/emoji/1f48e-5a8d9af8b5b3922097b2cccfce844630.svg" alt="💎" width="20" height="20" /><span>Tip</span></div><div class="content"><p>If you want, you can run the release by hand on port <code>3001</code> to check that it
@@ -2290,33 +2293,35 @@ if you run into this issue, and do not run Certbot again.</p>
     
   </li><li class="toc-entry toc-h2">
     <a href="#getting-started"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Getting started</a>
-    <ul class="section-nav">
-  <li class="toc-entry toc-h3">
+    
+  </li><li class="toc-entry toc-h2">
     <a href="#fork-the-repository"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Fork the repository</a>
     
-  </li><li class="toc-entry toc-h3">
+  </li><li class="toc-entry toc-h2">
     <a href="#install-the-requirements"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Install the requirements</a>
-    
-  </li><li class="toc-entry toc-h3">
+    <ul class="section-nav">
+  <li class="toc-entry toc-h3">
     <a href="#optional-check-that-everything-has-been-correctly-installed"><img class="emoji" src="/2026/assets/emoji/2753-3e531d8e171629e9433db0bb431b2e12.svg" alt="❓" width="20" height="20" /> Optional: check that everything has been correctly installed</a>
     
-  </li><li class="toc-entry toc-h3">
+  </li>
+</ul>
+  </li><li class="toc-entry toc-h2">
     <a href="#create-the-deployment-directory"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Create the deployment directory</a>
     
-  </li><li class="toc-entry toc-h3">
+  </li><li class="toc-entry toc-h2">
     <a href="#perform-the-initial-setup"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Perform the initial setup</a>
-    
-  </li><li class="toc-entry toc-h3">
+    <ul class="section-nav">
+  <li class="toc-entry toc-h3">
     <a href="#optional-run-the-automated-tests"><img class="emoji" src="/2026/assets/emoji/2753-3e531d8e171629e9433db0bb431b2e12.svg" alt="❓" width="20" height="20" /> Optional: run the automated tests</a>
     
   </li><li class="toc-entry toc-h3">
     <a href="#optional-run-the-application-in-development-mode"><img class="emoji" src="/2026/assets/emoji/2753-3e531d8e171629e9433db0bb431b2e12.svg" alt="❓" width="20" height="20" /> Optional: run the application in development mode</a>
     
-  </li><li class="toc-entry toc-h3">
-    <a href="#run-the-application-in-production-mode"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Run the application in production mode</a>
-    
   </li>
 </ul>
+  </li><li class="toc-entry toc-h2">
+    <a href="#run-the-application-in-production-mode"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Run the application in production mode</a>
+    
   </li><li class="toc-entry toc-h2">
     <a href="#create-a-dedicated-user"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Create a dedicated user</a>
     
@@ -2417,7 +2422,7 @@ if you run into this issue, and do not run Certbot again.</p>
 </svg>
         </a>
         
-        <a href="https://github.com/ArchiDep/website/blob/be37967a9a596d031d4e3458a53dbfcd31eaaefe/course/chapters/603-graded-deployment/exercise.md" class="tooltip" data-tip="Source code" target="_blank" rel="noopener noreferrer">
+        <a href="https://github.com/ArchiDep/website/blob/992ba246b10596e7e44500f72635a388afacac13/course/chapters/603-graded-deployment/exercise.md" class="tooltip" data-tip="Source code" target="_blank" rel="noopener noreferrer">
           <svg class="size-6 opacity-50 hover:opacity-100" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <title>GitHub</title>
   <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path>
@@ -3110,7 +3115,7 @@ if you run into this issue, and do not run Certbot again.</p>
         <span class="font-title">ArchiDep</span>
       </a>
       <span class="tooltip tooltip-left">
-        <span class="tooltip-content">main@be37967</span>
+        <span class="tooltip-content">main@992ba24</span>
         <span class="font-title">0.1.0</span>
       </span>
       
