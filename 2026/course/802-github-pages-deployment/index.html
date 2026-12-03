@@ -4,15 +4,15 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Platform-as-a-Service (PaaS) · ArchiDep</title>
-<meta name="description" content="Learn to deploy web applications on Platform-as-a-Service (PaaS) cloud application platforms such as GitHub Pages, Netlify and Render." />
-<link rel="canonical" href="https://archidep.ch/2026/course/701-paas/" />
+    <title>Deploy static sites to GitHub Pages · ArchiDep</title>
+<meta name="description" content="The goal of this exercise is to deploy a static website (only HTML, JavaScript and CSS) on GitHub Pages, a static site hosting service, instead of your own server in the Infrastructure-as-a-Service (IaaS) Microsoft Azure Web Services cloud." />
+<link rel="canonical" href="https://archidep.ch/2026/course/802-github-pages-deployment/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="ArchiDep" />
 <meta property="og:locale" content="en_US" />
-<meta property="og:title" content="Platform-as-a-Service (PaaS)" />
-<meta property="og:description" content="Learn to deploy web applications on Platform-as-a-Service (PaaS) cloud application platforms such as GitHub Pages, Netlify and Render." />
-<meta property="og:url" content="https://archidep.ch/2026/course/701-paas/" />
+<meta property="og:title" content="Deploy static sites to GitHub Pages" />
+<meta property="og:description" content="The goal of this exercise is to deploy a static website (only HTML, JavaScript and CSS) on GitHub Pages, a static site hosting service, instead of your own server in the Infrastructure-as-a-Service (IaaS) Microsoft Azure Web Services cloud." />
+<meta property="og:url" content="https://archidep.ch/2026/course/802-github-pages-deployment/" />
 <meta name="twitter:card" content="summary" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -97,14 +97,14 @@
       </span>
     </li>
     <li>
-      <a href="https://github.com/ArchiDep/website/blob/992ba246b10596e7e44500f72635a388afacac13/course/chapters/701-paas/subject.md">Rev: 992ba246b10596e7e44500f72635a388afacac13</a>
+      <a href="https://github.com/ArchiDep/website/blob/f8dc9d84094446617b7f18b355c685ea3198339a/course/chapters/802-github-pages-deployment/exercise.md">Rev: f8dc9d84094446617b7f18b355c685ea3198339a</a>
     </li>
   </ul>
 </div>
 
     <div role="alert" class="alert alert-warning alert-soft rounded-none flex flex-wrap justify-center text-center gap-x-2 print:hidden">
   <span>You are reading the backup copy of the ArchiDep website.</span>
-  <a href="https://archidep.ch/2026/course/701-paas/" class="link font-semibold transition-colors hover:text-base-content">
+  <a href="https://archidep.ch/2026/course/802-github-pages-deployment/" class="link font-semibold transition-colors hover:text-base-content">
     Go to the live site.
   </a>
 </div>
@@ -115,14 +115,15 @@
         <div class="md:p-4">
           <div class="@container flex justify-center-safe gap-4">
   <div class="[--content-pad:--spacing(4)] @3xl:[--content-pad:--spacing(6)] @prose-xl:[--content-pad:--spacing(8)] p-(--content-pad) min-w-0 rounded md:rounded-lg lg:rounded-xl xl:rounded-2xl w-full bg-linear-to-br from-transparent to-zinc-200 dark:from-transparent dark:to-zinc-800/40 @3xl:w-auto">
-    <main class="prose prose-lg @prose-xl:prose-xl @prose-2xl:prose-2xl @max-3xl:max-w-none course-subject">
+    <main class="prose prose-lg @prose-xl:prose-xl @prose-2xl:prose-2xl @max-3xl:max-w-none course-exercise">
       <h1 class="text-2xl @2xl:text-3xl @3xl:text-4xl @prose-xl:text-5xl !mb-0">
-  Platform-as-a-Service (PaaS)
+  Deploy static sites to GitHub Pages
 </h1>
 
-      <div class="my-4"><p>Learn to deploy web applications on Platform-as-a-Service (PaaS) cloud
-application platforms such as <a href="https://pages.github.com" target="_blank" rel="noopener noreferrer">GitHub Pages</a>, <a href="https://www.netlify.com" target="_blank" rel="noopener noreferrer">Netlify</a>
-and <a href="https://render.com" target="_blank" rel="noopener noreferrer">Render</a>.</p></div>
+      <div class="my-4"><p>The goal of this exercise is to deploy a <strong>static website</strong> (only HTML,
+JavaScript and CSS) on <a href="https://pages.github.com" target="_blank" rel="noopener noreferrer">GitHub Pages</a>, a static site hosting
+service, instead of your own server in the Infrastructure-as-a-Service (IaaS)
+Microsoft Azure Web Services cloud.</p></div>
 
       <div class="my-4 toc collapse screen:collapse-arrow print:collapse-open bg-neutral/25 dark:bg-neutral border-base-300 border @toc:hidden">
         <input type="checkbox">
@@ -133,28 +134,25 @@ and <a href="https://render.com" target="_blank" rel="noopener noreferrer">Rende
         <nav class="toc collapse-content text-sm" aria-labelledby="on-this-page-inline-title">
           <ul class="section-nav">
   <li class="toc-entry toc-h2">
-    <a href="#what-is-paas">What is PaaS?</a>
+    <a href="#legend"><img class="emoji" src="/2026/assets/emoji/1f4dc-5f8aee4f266854e41de9778beaf7abca.svg" alt="📜" width="20" height="20" /> Legend</a>
+    
+  </li><li class="toc-entry toc-h2">
+    <a href="#fork-the-clock-project"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Fork the clock project</a>
+    
+  </li><li class="toc-entry toc-h2">
+    <a href="#configure-github-pages"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Configure GitHub Pages</a>
     <ul class="section-nav">
   <li class="toc-entry toc-h3">
-    <a href="#cloud-service-models">Cloud service models</a>
-    
-  </li><li class="toc-entry toc-h3">
-    <a href="#infrastructure-as-a-service-iaas">Infrastructure as a Service (IaaS)</a>
-    
-  </li><li class="toc-entry toc-h3">
-    <a href="#platform-as-a-service-paas">Platform as a Service (PaaS)</a>
-    
-  </li><li class="toc-entry toc-h3">
-    <a href="#how-does-a-paas-platform-work">How does a PaaS platform work?</a>
-    
-  </li><li class="toc-entry toc-h3">
-    <a href="#is-it-magic">Is it magic?</a>
-    
-  </li><li class="toc-entry toc-h3">
-    <a href="#how-do-i-use-a-paas-platform">How do I use a PaaS platform?</a>
+    <a href="#what-else"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> What else?</a>
     
   </li>
 </ul>
+  </li><li class="toc-entry toc-h2">
+    <a href="#make-a-change-to-test-the-automated-deployment"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Make a change to test the automated deployment</a>
+    
+  </li><li class="toc-entry toc-h2">
+    <a href="#what-have-i-done"><img class="emoji" src="/2026/assets/emoji/1f3c1-8e9a2d7ef44c1052a246e062e4c3f796.svg" alt="🏁" width="20" height="20" /> What have I done?</a>
+    
   </li>
 </ul>
         </nav>
@@ -164,117 +162,71 @@ and <a href="https://render.com" target="_blank" rel="noopener noreferrer">Rende
 
       
 
-      <p><strong>You will need</strong></p>
-<ul>
-<li><a href="https://git-scm.com" target="_blank" rel="noopener noreferrer">Git</a></li>
-<li>A free <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a> account</li>
+<h2 id="legend">
+  <img class="emoji" src="/2026/assets/emoji/1f4dc-5f8aee4f266854e41de9778beaf7abca.svg" alt="📜" width="20" height="20" /> Legend
+</h2>
+
+<p>Parts of this exercise are annotated with the following icons:</p>
+
+<ul class="legend">
+  <li>
+    <img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> A task you MUST perform to complete the exercise
+  </li>
+  <li>
+    <img class="emoji" src="/2026/assets/emoji/2753-3e531d8e171629e9433db0bb431b2e12.svg" alt="❓" width="20" height="20" /> Optional step that you may perform to make sure that
+    everything is working correctly, or to set up additional tools that are not required but can
+    help you, or optional extra exercises to explore the topic further
+  </li>
+  <li>
+    <img class="emoji" src="/2026/assets/emoji/1f47e-f061fbca366aace47d711c09ee19d26b.svg" alt="👾" width="20" height="20" /> Advanced tips on how to go further (or
+    challenges!)
+  </li>
+  <li><img class="emoji" src="/2026/assets/emoji/1f3c1-8e9a2d7ef44c1052a246e062e4c3f796.svg" alt="🏁" width="20" height="20" /> The end of the exercise</li>
+  <li>
+    <img class="emoji" src="/2026/assets/emoji/1f3db-dbe34f53028e0d3a38ebb7d3c1af041e.svg" alt="🏛️" width="20" height="20" /> The architecture of the software you ran or
+    deployed during this exercise
+  </li>
+  <li>
+    <img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> Troubleshooting tips: how to fix common problems you might
+    encounter
+  </li>
 </ul>
-<p><strong>Recommended reading</strong></p>
+
+      <h2 id="fork-the-clock-project"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Fork the clock project<a href="#fork-the-clock-project" aria-label="Link to heading 'Fork the clock project'" data-heading-content="Fork the clock project" class="anchor"></a></h2>
+<p>Fork the <a href="https://github.com/ArchiDep/static-clock-website" target="_blank" rel="noopener noreferrer">static clock website repository</a>:</p>
+<p><img src="./images/github-pages-fork-8f22622b0543546b316dbb5d35d4352f.png" alt="Fork the static clock repository" /></p>
+<p><img src="./images/github-pages-fork-2-54af6421f94a0e9be5bd3b0b280b89f3.png" alt="Fork the static clock repository" /></p>
+<p>Once that is done, you should have your own copy of the clock repository under
+your GitHub username:</p>
+<p><img src="./images/github-pages-forked-69aa5647081b14f2d9926168ffbf87c3.png" alt="Your fork of the static clock repository" /></p>
+<h2 id="configure-github-pages"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Configure GitHub Pages<a href="#configure-github-pages" aria-label="Link to heading 'Configure GitHub Pages'" data-heading-content="Configure GitHub Pages" class="anchor"></a></h2>
+<p>Go to the <strong>Pages Settings</strong> and configure GitHub Pages to deploy the <strong>root of
+the <code>main</code> branch</strong>:</p>
+<p><img src="./images/github-pages-configure-3e1c5056a34c1de209838ef799671c1c.png" alt="Configure GitHub Pages" /></p>
+<p>Save the changes.</p>
+<h3 id="what-else"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> What else?<a href="#what-else" aria-label="Link to heading 'What else?'" data-heading-content="What else?" class="anchor"></a></h3>
+<p>You’re done! It’s as simple as that.</p>
+<p>You should be able to access your deployed static website at
+https://JohnDoe.github.io/static-clock-website (replacing <code>JohnDoe</code> with your
+GitHub username).</p>
+<div class="note note-tip"><div class="title"><img class="emoji" src="/2026/assets/emoji/1f48e-5a8d9af8b5b3922097b2cccfce844630.svg" alt="💎" width="20" height="20" /><span>Tip</span></div><div class="content"><p>It may take a couple of minutes for the site to become available.</p></div></div>
+<h2 id="make-a-change-to-test-the-automated-deployment"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Make a change to test the automated deployment<a href="#make-a-change-to-test-the-automated-deployment" aria-label="Link to heading 'Make a change to test the automated deployment'" data-heading-content="Make a change to test the automated deployment" class="anchor"></a></h2>
+<p>If you push a new commit to your repository (or make one on GitHub), you
+can see that the new version will be automatically deployed!</p>
+<div class="note note-tip"><div class="title"><img class="emoji" src="/2026/assets/emoji/1f48e-5a8d9af8b5b3922097b2cccfce844630.svg" alt="💎" width="20" height="20" /><span>Tip</span></div><div class="content"><p>It can take a couple of minutes for new commits to be deployed by GitHub Pages.</p></div></div>
+<h2 id="what-have-i-done"><img class="emoji" src="/2026/assets/emoji/1f3c1-8e9a2d7ef44c1052a246e062e4c3f796.svg" alt="🏁" width="20" height="20" /> What have I done?<a href="#what-have-i-done" aria-label="Link to heading 'What have I done?'" data-heading-content="What have I done?" class="anchor"></a></h2>
+<p>In this exercise, you have deployed a static website to GitHub Pages, a static
+site hosting service and a type of PaaS platform, using nothing but the web
+interface provided by GitHub. You did not have to do any of the following:</p>
 <ul>
-<li><a href="/2026/course/101-command-line/">Command line</a></li>
-<li><a href="/2026/course/201-git/">Git</a>, <a href="/2026/course/201-git/slides/">Git branching</a>, <a href="/2026/course/203-git-collaborating/">Collaborating with Git</a>, <a href="/2026/course/601-git-hooks/">Git hooks</a></li>
+<li>Hosting</li>
+<li>Reverse proxying</li>
+<li>TLS encryption</li>
+<li>Automated deployments</li>
+<li>Domain name</li>
 </ul>
-<h2 id="what-is-paas">What is PaaS?<a href="#what-is-paas" aria-label="Link to heading 'What is PaaS?'" data-heading-content="What is PaaS?" class="anchor"></a></h2>
-<p><strong>Platform-as-a-Service (PaaS)</strong> is a <strong>cloud deployment</strong> service model where
-the developer deploys applications without the complexity of building and
-maintaing the infrastructure.</p>
-<p><a href="https://www.heroku.com/home" target="_blank" rel="noopener noreferrer">Heroku</a>, one of the first cloud platforms, has been in development
-since June 2007, when it supported only the Ruby programming language, but now
-supports Java, <strong>Node.js</strong>, Scala, Clojure, Python, PHP, and Go. Today there are
-many alternatives such as <a href="https://www.netlify.com" target="_blank" rel="noopener noreferrer">Netlify</a>, <a href="https://fly.io" target="_blank" rel="noopener noreferrer">Fly</a> or <a href="https://render.com" target="_blank" rel="noopener noreferrer">Render</a>.</p>
-<h3 id="cloud-service-models">Cloud service models<a href="#cloud-service-models" aria-label="Link to heading 'Cloud service models'" data-heading-content="Cloud service models" class="anchor"></a></h3>
-<p>Cloud-computing providers offer their services according to <strong>different
-models</strong>, some of which are listed below:</p>
-<table>
-<thead>
-<tr>
-<th align="left">Service models</th>
-<th align="left">What they provide</th>
-<th align="left">Examples</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td align="left"><a href="https://en.wikipedia.org/wiki/Cloud_computing" target="_blank" rel="noopener noreferrer">Infrastructure as a Service</a></td>
-<td align="left">Servers, virtual machines</td>
-<td align="left">Amazon EC2, Azure (Microsoft), Rackspace</td>
-</tr>
-<tr>
-<td align="left"><a href="https://en.wikipedia.org/wiki/Platform_as_a_service" target="_blank" rel="noopener noreferrer"><em>Platform as a Service</em></a></td>
-<td align="left"><em>Runtime environments</em></td>
-<td align="left">Heroku, OpenShift, Netlify, Fly, Render</td>
-</tr>
-<tr>
-<td align="left"><a href="https://en.wikipedia.org/wiki/Software_as_a_service" target="_blank" rel="noopener noreferrer">Software as a Service</a></td>
-<td align="left">Online services</td>
-<td align="left">Gmail</td>
-</tr>
-<tr>
-<td align="left"><a href="https://en.wikipedia.org/wiki/Function_as_a_Service" target="_blank" rel="noopener noreferrer">Functions as a Service</a></td>
-<td align="left">Serverless environments</td>
-<td align="left">Amazon Lambda, OpenWhisk (IBM)</td>
-</tr>
-</tbody>
-</table>
-<h3 id="infrastructure-as-a-service-iaas">Infrastructure as a Service (IaaS)<a href="#infrastructure-as-a-service-iaas" aria-label="Link to heading 'Infrastructure as a Service (IaaS)'" data-heading-content="Infrastructure as a Service (IaaS)" class="anchor"></a></h3>
-<p>With traditional cloud providers, you have to <strong>set up, maintain and operate</strong>
-the <strong>infrastructure</strong> on which your applications are run:</p>
-<p><img src="./images/iaas-11272bc70b4278d90cf8719d066d7337.png" alt="Infrastructure-as-a-Service (IaaS)" /></p>
-<p>You’ll often need a professional <strong>system administrator</strong> to do that for sizable
-projects.</p>
-<h3 id="platform-as-a-service-paas">Platform as a Service (PaaS)<a href="#platform-as-a-service-paas" aria-label="Link to heading 'Platform as a Service (PaaS)'" data-heading-content="Platform as a Service (PaaS)" class="anchor"></a></h3>
-<p>The goal of PaaS platforms is to get <strong>straight to building applications</strong>.</p>
-<p><img src="./images/paas-c66f3a544ca9fa01067a4d2911454f05.png" alt="Platform-as-a-Service (PaaS)" /></p>
-<ul>
-<li>Higher-level programming</li>
-<li>Reduced complexity</li>
-<li>Effective deployment with built-in infrastructure</li>
-<li>Easier maintenance</li>
-<li>Scaling</li>
-</ul>
-<p>It’s also a part of the <a href="https://en.wikipedia.org/wiki/DevOps" target="_blank" rel="noopener noreferrer">DevOps</a> movement where software <strong>dev</strong>elopers
-increasingly step into the world of <strong>op</strong>eration<strong>s</strong> and vice-versa.</p>
-<h3 id="how-does-a-paas-platform-work">How does a PaaS platform work?<a href="#how-does-a-paas-platform-work" aria-label="Link to heading 'How does a PaaS platform work?'" data-heading-content="How does a PaaS platform work?" class="anchor"></a></h3>
-<p>PaaS platforms usually run your applications inside <strong>containers</strong> on a fully
-<strong>managed runtime environment</strong>.</p>
-<p>As a developer, you will deploy your <strong>code</strong> written with your favorite
-programming language and framework to a <strong>build system</strong> which automatically
-performs the necessary steps to build and deploy your application.</p>
-<p>The various other components required to run and deploy your applications, such
-as the <strong>database</strong> and <strong>reverse proxy</strong> are installed and configured for you.
-The <strong>system and language</strong> stacks are <strong>monitored, patched, and upgraded</strong>, so
-it’s always ready and up-to-date.</p>
-<h3 id="is-it-magic">Is it magic?<a href="#is-it-magic" aria-label="Link to heading 'Is it magic?'" data-heading-content="Is it magic?" class="anchor"></a></h3>
-<p>A PaaS platform will often assume you are following the <strong>conventions</strong> of the
-language or framework you’re using. For example, when deploying a Node.js
-application, many PaaS platforms assume:</p>
-<ul>
-<li>You are using npm, the Node.js Package Manager, and have a <code>package.json</code>
-file.</li>
-<li>The dependencies for your application can be installed by executing <code>npm install</code>.</li>
-<li>Your application can be run by executing <code>npm start</code>.</li>
-</ul>
-<p>Similar conventions exist for each language supported by Heroku (e.g. using
-Maven for Java, Composer for PHP, Bundler for Ruby).</p>
-<p>As for automation, new versions of your application will be <strong>automatically
-deployed every time you push your latest commits</strong>: either to a Git remote on
-the platform itself, or to GitHub, which notifies the platform with a webhook.
-These are the <a href="/2026/course/601-git-hooks/#deploying-with-a-push">two ways of deploying with a push</a> that
-you have already seen.</p>
-<h3 id="how-do-i-use-a-paas-platform">How do I use a PaaS platform?<a href="#how-do-i-use-a-paas-platform" aria-label="Link to heading 'How do I use a PaaS platform?'" data-heading-content="How do I use a PaaS platform?" class="anchor"></a></h3>
-<p>You will usually <strong>deploy by pushing your commits to a remote Git repository</strong>,
-hosted either directly on the PaaS platform you are using, or on GitHub (or your
-favorite hosting service) if the PaaS platform supports it.</p>
-<p>Many PaaS platforms offer <strong>free plans with restrictions</strong>. For example, Render
-lets you use one free PostgreSQL database for 90 days. You can of course whip
-out your credit card and pay to use it longer, or to have more
-storage/power/etc.</p>
-<p>When you need to <strong>configure your application</strong>, PaaS platforms will usually
-allow you to define <a href="https://en.wikipedia.org/wiki/Environment_variable" target="_blank" rel="noopener noreferrer">environment variables</a> through a web interface.
-These variables will be provided to your application when it is deployed.</p>
-<p>Some PaaS platforms provide <strong>command line tools</strong> to help make and manage your
-deployments. For example, there is the <a href="https://devcenter.heroku.com/articles/heroku-cli" target="_blank" rel="noopener noreferrer">Heroku CLI</a> and the <a href="https://docs.netlify.com/cli/get-started/" target="_blank" rel="noopener noreferrer">Netlify
-CLI</a>.</p>
+<p>GitHub Pages is <strong>free</strong> for public repositories. Read <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages" target="_blank" rel="noopener noreferrer">their
+documentation</a> for more information.</p>
 
       <div class="@toc:hidden w-full flex justify-center items-center">
         <a href="#top" id="back-to-top-bottom" class="btn btn-ghost btn-sm">
@@ -291,39 +243,36 @@ CLI</a>.</p>
       <nav class="toc min-h-0 overflow-y-auto overscroll-contain" aria-labelledby="on-this-page-title">
         <ul class="section-nav">
   <li class="toc-entry toc-h2">
-    <a href="#what-is-paas">What is PaaS?</a>
+    <a href="#legend"><img class="emoji" src="/2026/assets/emoji/1f4dc-5f8aee4f266854e41de9778beaf7abca.svg" alt="📜" width="20" height="20" /> Legend</a>
+    
+  </li><li class="toc-entry toc-h2">
+    <a href="#fork-the-clock-project"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Fork the clock project</a>
+    
+  </li><li class="toc-entry toc-h2">
+    <a href="#configure-github-pages"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Configure GitHub Pages</a>
     <ul class="section-nav">
   <li class="toc-entry toc-h3">
-    <a href="#cloud-service-models">Cloud service models</a>
-    
-  </li><li class="toc-entry toc-h3">
-    <a href="#infrastructure-as-a-service-iaas">Infrastructure as a Service (IaaS)</a>
-    
-  </li><li class="toc-entry toc-h3">
-    <a href="#platform-as-a-service-paas">Platform as a Service (PaaS)</a>
-    
-  </li><li class="toc-entry toc-h3">
-    <a href="#how-does-a-paas-platform-work">How does a PaaS platform work?</a>
-    
-  </li><li class="toc-entry toc-h3">
-    <a href="#is-it-magic">Is it magic?</a>
-    
-  </li><li class="toc-entry toc-h3">
-    <a href="#how-do-i-use-a-paas-platform">How do I use a PaaS platform?</a>
+    <a href="#what-else"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> What else?</a>
     
   </li>
 </ul>
+  </li><li class="toc-entry toc-h2">
+    <a href="#make-a-change-to-test-the-automated-deployment"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Make a change to test the automated deployment</a>
+    
+  </li><li class="toc-entry toc-h2">
+    <a href="#what-have-i-done"><img class="emoji" src="/2026/assets/emoji/1f3c1-8e9a2d7ef44c1052a246e062e4c3f796.svg" alt="🏁" width="20" height="20" /> What have I done?</a>
+    
   </li>
 </ul>
       </nav>
       <div class="shrink-0 my-4 pl-4 flex items-center gap-4">
-        <a href="https://github.com/ArchiDep/archidep.github.io/releases/download/pdf/2026/archidep-701-paas-subject.pdf" class="tooltip" data-tip="Subject PDF" download>
+        <a href="https://github.com/ArchiDep/archidep.github.io/releases/download/pdf/2026/archidep-802-github-pages-deployment-exercise.pdf" class="tooltip" data-tip="Exercise PDF" download>
           <svg xmlns="http://www.w3.org/2000/svg" class="size-6 opacity-50 hover:opacity-100" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
   <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m.75 12 3 3m0 0 3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/>
 </svg>
         </a>
         
-        <a href="https://github.com/ArchiDep/website/blob/992ba246b10596e7e44500f72635a388afacac13/course/chapters/701-paas/subject.md" class="tooltip" data-tip="Source code" target="_blank" rel="noopener noreferrer">
+        <a href="https://github.com/ArchiDep/website/blob/f8dc9d84094446617b7f18b355c685ea3198339a/course/chapters/802-github-pages-deployment/exercise.md" class="tooltip" data-tip="Source code" target="_blank" rel="noopener noreferrer">
           <svg class="size-6 opacity-50 hover:opacity-100" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <title>GitHub</title>
   <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path>
@@ -655,9 +604,17 @@ CLI</a>.</p>
       <li class="peer/section-4 group/section-4 course-section-done">
         <label for="section-advanced-deployment-toggle" class="flex justify-between items-center">
           <span class="text-base-content/50 cursor-default">Advanced Deployment</span>
-          
-          
-          <input type="checkbox" id="section-advanced-deployment-toggle" class="hidden" checked disabled>
+          <span class="group-has-checked/section-4:hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" class="size-4 text-base-content/50" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
+</svg>
+          </span>
+          <span class="hidden group-has-checked/section-4:inline">
+            <svg xmlns="http://www.w3.org/2000/svg" class="size-4 text-base-content/50" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5"/>
+</svg>
+          </span>
+          <input type="checkbox" id="section-advanced-deployment-toggle" class="hidden">
         </label>
       </li>
       <li class="group hidden peer-has-checked/section-4:flex course-item-done">
@@ -777,7 +734,7 @@ CLI</a>.</p>
           <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-4:flex course-item-due">
+      </li><li class="group hidden peer-has-checked/section-4:flex course-item-done">
         <a href="/2026/course/514-certbot-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
@@ -786,7 +743,7 @@ CLI</a>.</p>
           
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-4:flex course-item-due">
+      </li><li class="group hidden peer-has-checked/section-4:flex course-item-done">
         <a href="/2026/course/515-revprod-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
@@ -797,7 +754,7 @@ CLI</a>.</p>
         </a>
       </li>
     
-      <li class="peer/section-5 group/section-5 course-section-next">
+      <li class="peer/section-5 group/section-5 course-section-done">
         <label for="section-automated-deployment-toggle" class="flex justify-between items-center">
           <span class="text-base-content/50 cursor-default">Automated Deployment</span>
           
@@ -805,7 +762,7 @@ CLI</a>.</p>
           <input type="checkbox" id="section-automated-deployment-toggle" class="hidden" checked disabled>
         </label>
       </li>
-      <li class="group hidden peer-has-checked/section-5:flex course-item-next">
+      <li class="group hidden peer-has-checked/section-5:flex course-item-done">
         <a href="/2026/course/601-git-hooks/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
@@ -814,7 +771,7 @@ CLI</a>.</p>
           <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-5:flex course-item-next">
+      </li><li class="group hidden peer-has-checked/section-5:flex course-item-due">
         <a href="/2026/course/602-git-automated-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
@@ -823,7 +780,7 @@ CLI</a>.</p>
           
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-5:flex course-item-next">
+      </li><li class="group hidden peer-has-checked/section-5:flex course-item-due">
         <a href="/2026/course/603-graded-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f3c6-0a00e865c445d42dfb9f64bedfab8cf8.svg" alt="Graded exercise" width="20" height="20" /></span>
@@ -835,8 +792,8 @@ CLI</a>.</p>
       </li>
     
       <li class="peer/section-6 group/section-6 course-section-future">
-        <label for="section-managed-deployment-toggle" class="flex justify-between items-center">
-          <span class="text-base-content/50 cursor-default">Managed Deployment</span>
+        <label for="section-docker-deployment-toggle" class="flex justify-between items-center">
+          <span class="text-base-content/50 cursor-default">Docker Deployment</span>
           <span class="group-has-checked/section-6:hidden">
             <svg xmlns="http://www.w3.org/2000/svg" class="size-4 text-base-content/50" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
   <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
@@ -847,41 +804,50 @@ CLI</a>.</p>
   <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5"/>
 </svg>
           </span>
-          <input type="checkbox" id="section-managed-deployment-toggle" class="hidden" checked>
+          <input type="checkbox" id="section-docker-deployment-toggle" class="hidden">
         </label>
       </li>
-      <li class="group hidden peer-has-checked/section-6:flex course-item-future course-item-current">
-        <a href="/2026/course/701-paas/" target="_self" class="flex items-center gap-2">
+      <li class="group hidden peer-has-checked/section-6:flex course-item-future">
+        <a href="/2026/course/701-docker/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
-  <span>Platform-as-a-Service (PaaS)</span>
+  <span>Docker</span>
+</span>
+          <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
+          
+        </a>
+      </li><li class="group hidden peer-has-checked/section-6:flex course-item-future">
+        <a href="/2026/course/702-docker-fibscale/" target="_self" class="flex items-center gap-2">
+          <span class="flex items-center gap-x-2">
+  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
+  <span>Containerize a web application using Docker</span>
 </span>
           
           
         </a>
       </li><li class="group hidden peer-has-checked/section-6:flex course-item-future">
-        <a href="/2026/course/702-github-pages-deployment/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/703-docker-isolation/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
-  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
-  <span>Deploy static sites to GitHub Pages</span>
+  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
+  <span>Docker Isolation</span>
 </span>
           
           
         </a>
       </li><li class="group hidden peer-has-checked/section-6:flex course-item-future">
-        <a href="/2026/course/703-netlify-static-deployment/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/704-docker-compose/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
-  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
-  <span>Deploy static sites to Netlify</span>
+  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
+  <span>Docker Compose</span>
 </span>
-          
+          <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
           
         </a>
       </li><li class="group hidden peer-has-checked/section-6:flex course-item-future">
-        <a href="/2026/course/704-render-deployment/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/705-docker-compose-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
-  <span>Deploy web applications with a database to Render</span>
+  <span>Deploy a PHP application with Docker Compose</span>
 </span>
           
           
@@ -889,8 +855,8 @@ CLI</a>.</p>
       </li>
     
       <li class="peer/section-7 group/section-7 course-section-future">
-        <label for="section-docker-deployment-toggle" class="flex justify-between items-center">
-          <span class="text-base-content/50 cursor-default">Docker Deployment</span>
+        <label for="section-managed-deployment-toggle" class="flex justify-between items-center">
+          <span class="text-base-content/50 cursor-default">Managed Deployment</span>
           <span class="group-has-checked/section-7:hidden">
             <svg xmlns="http://www.w3.org/2000/svg" class="size-4 text-base-content/50" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
   <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
@@ -901,50 +867,41 @@ CLI</a>.</p>
   <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5"/>
 </svg>
           </span>
-          <input type="checkbox" id="section-docker-deployment-toggle" class="hidden">
+          <input type="checkbox" id="section-managed-deployment-toggle" class="hidden" checked>
         </label>
       </li>
       <li class="group hidden peer-has-checked/section-7:flex course-item-future">
-        <a href="/2026/course/801-docker/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/801-paas/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
-  <span>Docker</span>
+  <span>Platform-as-a-Service (PaaS)</span>
 </span>
-          <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
+          
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-7:flex course-item-future">
-        <a href="/2026/course/802-docker-fibscale/" target="_self" class="flex items-center gap-2">
+      </li><li class="group hidden peer-has-checked/section-7:flex course-item-future course-item-current">
+        <a href="/2026/course/802-github-pages-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
-  <span>Containerize a web application using Docker</span>
+  <span>Deploy static sites to GitHub Pages</span>
 </span>
           
           
         </a>
       </li><li class="group hidden peer-has-checked/section-7:flex course-item-future">
-        <a href="/2026/course/803-docker-isolation/" target="_self" class="flex items-center gap-2">
-          <span class="flex items-center gap-x-2">
-  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
-  <span>Docker Isolation</span>
-</span>
-          
-          
-        </a>
-      </li><li class="group hidden peer-has-checked/section-7:flex course-item-future">
-        <a href="/2026/course/804-docker-compose/" target="_self" class="flex items-center gap-2">
-          <span class="flex items-center gap-x-2">
-  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
-  <span>Docker Compose</span>
-</span>
-          <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
-          
-        </a>
-      </li><li class="group hidden peer-has-checked/section-7:flex course-item-future">
-        <a href="/2026/course/805-docker-compose-deployment/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/803-netlify-static-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
-  <span>Deploy a PHP application with Docker Compose</span>
+  <span>Deploy static sites to Netlify</span>
+</span>
+          
+          
+        </a>
+      </li><li class="group hidden peer-has-checked/section-7:flex course-item-future">
+        <a href="/2026/course/804-render-deployment/" target="_self" class="flex items-center gap-2">
+          <span class="flex items-center gap-x-2">
+  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
+  <span>Deploy web applications with a database to Render</span>
 </span>
           
           
@@ -1015,7 +972,7 @@ CLI</a>.</p>
         <span class="font-title">ArchiDep</span>
       </a>
       <span class="tooltip tooltip-left">
-        <span class="tooltip-content">main@992ba24</span>
+        <span class="tooltip-content">main@f8dc9d8</span>
         <span class="font-title">0.1.0</span>
       </span>
       

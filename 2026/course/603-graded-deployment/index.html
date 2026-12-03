@@ -97,7 +97,7 @@
       </span>
     </li>
     <li>
-      <a href="https://github.com/ArchiDep/website/blob/992ba246b10596e7e44500f72635a388afacac13/course/chapters/603-graded-deployment/exercise.md">Rev: 992ba246b10596e7e44500f72635a388afacac13</a>
+      <a href="https://github.com/ArchiDep/website/blob/f8dc9d84094446617b7f18b355c685ea3198339a/course/chapters/603-graded-deployment/exercise.md">Rev: f8dc9d84094446617b7f18b355c685ea3198339a</a>
     </li>
   </ul>
 </div>
@@ -284,6 +284,9 @@ restart it.</li>
     <a href="#secret-key-base-is-not-set"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> <code>Secret key base is not set</code></a>
     
   </li><li class="toc-entry toc-h3">
+    <a href="#eaddrinuse-port-3000-is-already-in-use"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> <code>eaddrinuse</code>: port 3000 is already in use</a>
+    
+  </li><li class="toc-entry toc-h3">
     <a href="#eaddrinuse-port-3001-is-already-in-use"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> <code>eaddrinuse</code>: port 3001 is already in use</a>
     
   </li><li class="toc-entry toc-h3">
@@ -303,6 +306,9 @@ restart it.</li>
     
   </li><li class="toc-entry toc-h3">
     <a href="#i-dont-remember-the-password-i-used-for-the-minesweeper-postgresql-user"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> I don’t remember the password I used for the <code>minesweeper</code> PostgreSQL user</a>
+    
+  </li><li class="toc-entry toc-h3">
+    <a href="#i-made-the-minesweeper-postgresql-user-a-superuser"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> I made the <code>minesweeper</code> PostgreSQL user a superuser</a>
     
   </li><li class="toc-entry toc-h3">
     <a href="#postgresql-debugging"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> PostgreSQL debugging</a>
@@ -2169,6 +2175,25 @@ useful when you develop the application. You do not need to install
 <p>APT may open a purple full-screen dialog to prompt you to restart some services.
 See the <a href="/2026/course/410-sftp-deployment/#daemons-using-outdated-libraries">same problem in the SFTP exercise</a>.</p>
 <h3 id="password-authentication-failed-for-user-minesweeper"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> <code>password authentication failed for user &quot;minesweeper&quot;</code><a href="#password-authentication-failed-for-user-minesweeper" aria-label="Link to heading 'password authentication failed for user &quot;minesweeper&quot;'" data-heading-content="password authentication failed for user &quot;minesweeper&quot;" class="anchor"></a></h3>
+<p>If you see errors that look like this:</p>
+<pre class="lumis"><code class="language-plaintext" translate="no" tabindex="0"><span class="l-line" data-line="1">10:13:52.200 [info] Limits: at most 100 ongoing games, games expire after 3600 seconds, 20 completed games kept</span>
+<span class="l-line l-highlighted" data-line="2">10:13:52.234 [error] Postgrex.Protocol (#PID&lt;0.1548.0&gt; (&quot;db_conn_5&quot;)) failed to connect: ** (Postgrex.Error) FATAL 28P01 (invalid_password) password authentication failed for user &quot;minesweeper&quot;</span>
+<span class="l-line l-highlighted" data-line="3">10:13:52.235 [error] Postgrex.Protocol (#PID&lt;0.1550.0&gt; (&quot;db_conn_7&quot;)) failed to connect: ** (Postgrex.Error) FATAL 28P01 (invalid_password) password authentication failed for user &quot;minesweeper&quot;</span>
+<span class="l-line" data-line="4">...</span>
+<span class="l-line" data-line="5">10:13:58.200 [error] Could not create schema migrations table. This error usually happens due to the following:</span>
+<span class="l-line" data-line="6"></span>
+<span class="l-line" data-line="7">...</span>
+<span class="l-line" data-line="8"></span>
+<span class="l-line" data-line="9">The full error report is shown below.</span>
+<span class="l-line" data-line="10"></span>
+<span class="l-line" data-line="11">{exit,terminating,[{application_controller,call,2,[{file,&quot;application_controller.erl&quot;},{line,521}]},10:13:58.201 [notice] Application minesweeper exited: Minesweeper.Application.start(:normal, []) returned an error: shutdown: failed to start child: Ecto.Migrator</span>
+<span class="l-line" data-line="12">    ** (EXIT) an exception was raised:</span>
+<span class="l-line" data-line="13">        ** (DBConnection.ConnectionError) [Elixir.Minesweeper.Repo] connection not available and request was dropped from queue after 5999ms. This means requests are coming in and your connection pool cannot serve them fast enough. You can address this by:</span>
+<span class="l-line" data-line="14"></span>
+<span class="l-line" data-line="15">  1. Ensuring your database is available and that you can connect to it</span>
+<span class="l-line" data-line="16">  2. Tracking down slow queries and making sure they are running fast enough</span>
+<span class="l-line" data-line="17">  3. Increasing the pool_size (although this increases resource consumption)</span>
+<span class="l-line" data-line="18">  4. Allowing requests to wait longer by increasing :queue_target and :queue_interval</span></code></pre>
 <p>The application or its automated tests cannot connect to the database:</p>
 <ul>
 <li>Did you properly create the <code>minesweeper</code> PostgreSQL user and database?</li>
@@ -2184,6 +2209,28 @@ needs it, such as <code>mix ecto.migrate</code>, <code>mix phx.server</code> and
 Put the <code>MINESWEEPER_SECRET_KEY_BASE</code> variable in front of the command, as well
 as the database connection URL, like in <a href="#optional-run-the-automated-tests">Optional: run the automated
 tests</a>.</p>
+<h3 id="eaddrinuse-port-3000-is-already-in-use"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> <code>eaddrinuse</code>: port 3000 is already in use<a href="#eaddrinuse-port-3000-is-already-in-use" aria-label="Link to heading 'eaddrinuse: port 3000 is already in use'" data-heading-content="eaddrinuse: port 3000 is already in use" class="anchor"></a></h3>
+<p>The application does not start, and its logs say <code>eaddrinuse</code> (<strong>e</strong>rror,
+<strong>addr</strong>ess <strong>in use</strong>):</p>
+<pre class="lumis"><code class="language-plaintext" translate="no" tabindex="0"><span class="l-line" data-line="1">10:08:00.160 [info] Limits: at most 100 ongoing games, games expire after 3600 seconds, 20 completed games kept</span>
+<span class="l-line" data-line="2">10:08:00.209 [info] Migrations already up</span>
+<span class="l-line" data-line="3">10:08:00.210 [error] Running MinesweeperWeb.Endpoint with Bandit 1.15.0 at http failed, port 3000 already in use</span>
+<span class="l-line" data-line="4">{exit,terminating,[{application_controller,call,2,[{file,&quot;application_controller.erl&quot;},{line,521}]},{application,enqueue_or_start,6,[{file,&quot;application.erl&quot;},{line,376}]},{application,ensure_all_started,3,[{file,&quot;application.erl&quot;},{line,355}]},{elixir,start_cli,0,[{file,&quot;src/elixir.erl&quot;},{line,182}]},{init,start_it,1,[]},{init,start_em,1,[]},{init,do_boot,3,[]}]}</span>
+<span class="l-line" data-line="5">10:08:00.255 [notice] Application minesweeper exited: Minesweeper.Application.start(:normal, []) returned an error: shutdown: failed to start child: MinesweeperWeb.Endpoint</span>
+<span class="l-line" data-line="6">    ** (EXIT) shutdown: failed to start child: {MinesweeperWeb.Endpoint, :http}</span>
+<span class="l-line" data-line="7">        ** (EXIT) shutdown: failed to start child: :listener</span>
+<span class="l-line l-highlighted" data-line="8">            ** (EXIT) :eaddrinuse</span>
+<span class="l-line" data-line="9">Kernel pid terminated (application_controller) (&quot;{application_start_failure,minesweeper,{{shutdown,{failed_to_start_child,&#39;Elixir.MinesweeperWeb.Endpoint&#39;,{shutdown,{failed_to_start_child,{&#39;Elixir.MinesweeperWeb.Endpoint&#39;,http},{shutdown,{failed_to_start_child,listener,eaddrinuse}}}}}},{&#39;Elixir.Minesweeper.Application&#39;,start,[normal,[]]}}}&quot;)</span></code></pre>
+<p>This means that another process is already listening on port 3000. Only one
+process at a time can listen on a given port, so Minesweeper cannot listen on it
+too.</p>
+<p>Why does Minesweeper try to use port 3000? Look at the default value of
+<code>MINESWEEPER_HTTP_PORT</code> in the <a href="https://github.com/ArchiDep/minesweeper#configuration" target="_blank" rel="noopener noreferrer">configuration section of the
+README</a>. Have you deployed another application earlier in
+the course that may already be listening on that port?</p>
+<p>If you did choose another port, check that the configuration actually reaches
+the application: in front of the command you are running, or in the
+configuration file your systemd service reads.</p>
 <h3 id="eaddrinuse-port-3001-is-already-in-use"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> <code>eaddrinuse</code>: port 3001 is already in use<a href="#eaddrinuse-port-3001-is-already-in-use" aria-label="Link to heading 'eaddrinuse: port 3001 is already in use'" data-heading-content="eaddrinuse: port 3001 is already in use" class="anchor"></a></h3>
 <p>The application does not start, and its logs say <code>eaddrinuse</code> (<strong>e</strong>rror,
 <strong>addr</strong>ess <strong>in use</strong>): another process already listens on its port. Find which
@@ -2231,6 +2278,26 @@ your GitHub username):</p>
 <h3 id="i-dont-remember-the-password-i-used-for-the-minesweeper-postgresql-user"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> I don’t remember the password I used for the <code>minesweeper</code> PostgreSQL user<a href="#i-dont-remember-the-password-i-used-for-the-minesweeper-postgresql-user" aria-label="Link to heading 'I don’t remember the password I used for the minesweeper PostgreSQL user'" data-heading-content="I don’t remember the password I used for the minesweeper PostgreSQL user" class="anchor"></a></h3>
 <p>You can change it with the following command:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">sudo</span> <span class="l-function-call">-u</span> <span class="l-variable-parameter">postgres</span> <span class="l-variable-parameter">psql</span> <span class="l-variable-parameter">-c</span> <span class="l-string">&#39;\password minesweeper&#39;</span></span></code></pre>
+<h3 id="i-made-the-minesweeper-postgresql-user-a-superuser"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> I made the <code>minesweeper</code> PostgreSQL user a superuser<a href="#i-made-the-minesweeper-postgresql-user-a-superuser" aria-label="Link to heading 'I made the minesweeper PostgreSQL user a superuser'" data-heading-content="I made the minesweeper PostgreSQL user a superuser" class="anchor"></a></h3>
+<p>You answered <code>y</code> when <code>createuser</code> asked <code>Shall the new role be a superuser?</code>. A
+superuser can do anything on your PostgreSQL server, including reading and
+deleting the databases of your other applications, such as Guess It’s.
+Minesweeper does not need this. Delete the user and create it again.</p>
+<p>Delete the user with the <code>dropuser</code> command, which comes with PostgreSQL like
+<code>createuser</code>:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">sudo</span> <span class="l-function-call">-u</span> <span class="l-variable-parameter">postgres</span> <span class="l-variable-parameter">dropuser</span> <span class="l-variable-parameter">minesweeper</span></span></code></pre>
+<p>If this fails with <code>role &quot;minesweeper&quot; cannot be dropped because some objects depend on it</code>, you have already created the <code>minesweeper</code> database, and maybe
+the <code>minesweeper-test</code> database. They belong to the user, so you must delete
+them before the user. Any games stored in them are lost:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">sudo</span> <span class="l-function-call">-u</span> <span class="l-variable-parameter">postgres</span> <span class="l-variable-parameter">dropdb</span> <span class="l-variable-parameter">minesweeper</span></span>
+<span class="l-line" data-line="2">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">sudo</span> <span class="l-function-call">-u</span> <span class="l-variable-parameter">postgres</span> <span class="l-variable-parameter">dropdb</span> <span class="l-variable-parameter">minesweeper-test</span></span>
+<span class="l-line" data-line="3">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">sudo</span> <span class="l-function-call">-u</span> <span class="l-variable-parameter">postgres</span> <span class="l-variable-parameter">dropuser</span> <span class="l-variable-parameter">minesweeper</span></span></code></pre>
+<p>Run the second command only if you created the <code>minesweeper-test</code> database.</p>
+<p>Then run the <code>createuser</code> command of the <a href="#perform-the-initial-setup">initial
+setup</a> again, and answer <code>n</code> to all questions this
+time. If you deleted the databases, create them again with <code>createdb</code>, as in
+the README. Use the same password as before, or update the database connection
+URL wherever you have used it.</p>
 <h3 id="postgresql-debugging"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> PostgreSQL debugging<a href="#postgresql-debugging" aria-label="Link to heading 'PostgreSQL debugging'" data-heading-content="PostgreSQL debugging" class="anchor"></a></h3>
 <p>You can list available databases with the following command:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">sudo</span> <span class="l-function-call">-u</span> <span class="l-variable-parameter">postgres</span> <span class="l-variable-parameter">psql</span> <span class="l-variable-parameter">-l</span></span></code></pre>
@@ -2381,6 +2448,9 @@ if you run into this issue, and do not run Certbot again.</p>
     <a href="#secret-key-base-is-not-set"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> <code>Secret key base is not set</code></a>
     
   </li><li class="toc-entry toc-h3">
+    <a href="#eaddrinuse-port-3000-is-already-in-use"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> <code>eaddrinuse</code>: port 3000 is already in use</a>
+    
+  </li><li class="toc-entry toc-h3">
     <a href="#eaddrinuse-port-3001-is-already-in-use"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> <code>eaddrinuse</code>: port 3001 is already in use</a>
     
   </li><li class="toc-entry toc-h3">
@@ -2400,6 +2470,9 @@ if you run into this issue, and do not run Certbot again.</p>
     
   </li><li class="toc-entry toc-h3">
     <a href="#i-dont-remember-the-password-i-used-for-the-minesweeper-postgresql-user"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> I don’t remember the password I used for the <code>minesweeper</code> PostgreSQL user</a>
+    
+  </li><li class="toc-entry toc-h3">
+    <a href="#i-made-the-minesweeper-postgresql-user-a-superuser"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> I made the <code>minesweeper</code> PostgreSQL user a superuser</a>
     
   </li><li class="toc-entry toc-h3">
     <a href="#postgresql-debugging"><img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> PostgreSQL debugging</a>
@@ -2422,7 +2495,7 @@ if you run into this issue, and do not run Certbot again.</p>
 </svg>
         </a>
         
-        <a href="https://github.com/ArchiDep/website/blob/992ba246b10596e7e44500f72635a388afacac13/course/chapters/603-graded-deployment/exercise.md" class="tooltip" data-tip="Source code" target="_blank" rel="noopener noreferrer">
+        <a href="https://github.com/ArchiDep/website/blob/f8dc9d84094446617b7f18b355c685ea3198339a/course/chapters/603-graded-deployment/exercise.md" class="tooltip" data-tip="Source code" target="_blank" rel="noopener noreferrer">
           <svg class="size-6 opacity-50 hover:opacity-100" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <title>GitHub</title>
   <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path>
@@ -2755,9 +2828,17 @@ if you run into this issue, and do not run Certbot again.</p>
       <li class="peer/section-4 group/section-4 course-section-done">
         <label for="section-advanced-deployment-toggle" class="flex justify-between items-center">
           <span class="text-base-content/50 cursor-default">Advanced Deployment</span>
-          
-          
-          <input type="checkbox" id="section-advanced-deployment-toggle" class="hidden" checked disabled>
+          <span class="group-has-checked/section-4:hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" class="size-4 text-base-content/50" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
+</svg>
+          </span>
+          <span class="hidden group-has-checked/section-4:inline">
+            <svg xmlns="http://www.w3.org/2000/svg" class="size-4 text-base-content/50" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5"/>
+</svg>
+          </span>
+          <input type="checkbox" id="section-advanced-deployment-toggle" class="hidden">
         </label>
       </li>
       <li class="group hidden peer-has-checked/section-4:flex course-item-done">
@@ -2877,7 +2958,7 @@ if you run into this issue, and do not run Certbot again.</p>
           <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-4:flex course-item-due">
+      </li><li class="group hidden peer-has-checked/section-4:flex course-item-done">
         <a href="/2026/course/514-certbot-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
@@ -2886,7 +2967,7 @@ if you run into this issue, and do not run Certbot again.</p>
           
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-4:flex course-item-due">
+      </li><li class="group hidden peer-has-checked/section-4:flex course-item-done">
         <a href="/2026/course/515-revprod-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
@@ -2897,7 +2978,7 @@ if you run into this issue, and do not run Certbot again.</p>
         </a>
       </li>
     
-      <li class="peer/section-5 group/section-5 course-section-next">
+      <li class="peer/section-5 group/section-5 course-section-done">
         <label for="section-automated-deployment-toggle" class="flex justify-between items-center">
           <span class="text-base-content/50 cursor-default">Automated Deployment</span>
           
@@ -2905,7 +2986,7 @@ if you run into this issue, and do not run Certbot again.</p>
           <input type="checkbox" id="section-automated-deployment-toggle" class="hidden" checked disabled>
         </label>
       </li>
-      <li class="group hidden peer-has-checked/section-5:flex course-item-next">
+      <li class="group hidden peer-has-checked/section-5:flex course-item-done">
         <a href="/2026/course/601-git-hooks/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
@@ -2914,7 +2995,7 @@ if you run into this issue, and do not run Certbot again.</p>
           <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-5:flex course-item-next">
+      </li><li class="group hidden peer-has-checked/section-5:flex course-item-due">
         <a href="/2026/course/602-git-automated-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
@@ -2923,7 +3004,7 @@ if you run into this issue, and do not run Certbot again.</p>
           
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-5:flex course-item-next course-item-current">
+      </li><li class="group hidden peer-has-checked/section-5:flex course-item-due course-item-current">
         <a href="/2026/course/603-graded-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f3c6-0a00e865c445d42dfb9f64bedfab8cf8.svg" alt="Graded exercise" width="20" height="20" /></span>
@@ -2935,8 +3016,8 @@ if you run into this issue, and do not run Certbot again.</p>
       </li>
     
       <li class="peer/section-6 group/section-6 course-section-future">
-        <label for="section-managed-deployment-toggle" class="flex justify-between items-center">
-          <span class="text-base-content/50 cursor-default">Managed Deployment</span>
+        <label for="section-docker-deployment-toggle" class="flex justify-between items-center">
+          <span class="text-base-content/50 cursor-default">Docker Deployment</span>
           <span class="group-has-checked/section-6:hidden">
             <svg xmlns="http://www.w3.org/2000/svg" class="size-4 text-base-content/50" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
   <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
@@ -2947,41 +3028,50 @@ if you run into this issue, and do not run Certbot again.</p>
   <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5"/>
 </svg>
           </span>
-          <input type="checkbox" id="section-managed-deployment-toggle" class="hidden">
+          <input type="checkbox" id="section-docker-deployment-toggle" class="hidden">
         </label>
       </li>
       <li class="group hidden peer-has-checked/section-6:flex course-item-future">
-        <a href="/2026/course/701-paas/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/701-docker/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
-  <span>Platform-as-a-Service (PaaS)</span>
+  <span>Docker</span>
+</span>
+          <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
+          
+        </a>
+      </li><li class="group hidden peer-has-checked/section-6:flex course-item-future">
+        <a href="/2026/course/702-docker-fibscale/" target="_self" class="flex items-center gap-2">
+          <span class="flex items-center gap-x-2">
+  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
+  <span>Containerize a web application using Docker</span>
 </span>
           
           
         </a>
       </li><li class="group hidden peer-has-checked/section-6:flex course-item-future">
-        <a href="/2026/course/702-github-pages-deployment/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/703-docker-isolation/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
-  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
-  <span>Deploy static sites to GitHub Pages</span>
+  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
+  <span>Docker Isolation</span>
 </span>
           
           
         </a>
       </li><li class="group hidden peer-has-checked/section-6:flex course-item-future">
-        <a href="/2026/course/703-netlify-static-deployment/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/704-docker-compose/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
-  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
-  <span>Deploy static sites to Netlify</span>
+  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
+  <span>Docker Compose</span>
 </span>
-          
+          <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
           
         </a>
       </li><li class="group hidden peer-has-checked/section-6:flex course-item-future">
-        <a href="/2026/course/704-render-deployment/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/705-docker-compose-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
-  <span>Deploy web applications with a database to Render</span>
+  <span>Deploy a PHP application with Docker Compose</span>
 </span>
           
           
@@ -2989,8 +3079,8 @@ if you run into this issue, and do not run Certbot again.</p>
       </li>
     
       <li class="peer/section-7 group/section-7 course-section-future">
-        <label for="section-docker-deployment-toggle" class="flex justify-between items-center">
-          <span class="text-base-content/50 cursor-default">Docker Deployment</span>
+        <label for="section-managed-deployment-toggle" class="flex justify-between items-center">
+          <span class="text-base-content/50 cursor-default">Managed Deployment</span>
           <span class="group-has-checked/section-7:hidden">
             <svg xmlns="http://www.w3.org/2000/svg" class="size-4 text-base-content/50" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
   <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
@@ -3001,50 +3091,41 @@ if you run into this issue, and do not run Certbot again.</p>
   <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5"/>
 </svg>
           </span>
-          <input type="checkbox" id="section-docker-deployment-toggle" class="hidden">
+          <input type="checkbox" id="section-managed-deployment-toggle" class="hidden">
         </label>
       </li>
       <li class="group hidden peer-has-checked/section-7:flex course-item-future">
-        <a href="/2026/course/801-docker/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/801-paas/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
-  <span>Docker</span>
+  <span>Platform-as-a-Service (PaaS)</span>
 </span>
-          <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
+          
           
         </a>
       </li><li class="group hidden peer-has-checked/section-7:flex course-item-future">
-        <a href="/2026/course/802-docker-fibscale/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/802-github-pages-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
-  <span>Containerize a web application using Docker</span>
+  <span>Deploy static sites to GitHub Pages</span>
 </span>
           
           
         </a>
       </li><li class="group hidden peer-has-checked/section-7:flex course-item-future">
-        <a href="/2026/course/803-docker-isolation/" target="_self" class="flex items-center gap-2">
-          <span class="flex items-center gap-x-2">
-  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
-  <span>Docker Isolation</span>
-</span>
-          
-          
-        </a>
-      </li><li class="group hidden peer-has-checked/section-7:flex course-item-future">
-        <a href="/2026/course/804-docker-compose/" target="_self" class="flex items-center gap-2">
-          <span class="flex items-center gap-x-2">
-  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
-  <span>Docker Compose</span>
-</span>
-          <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
-          
-        </a>
-      </li><li class="group hidden peer-has-checked/section-7:flex course-item-future">
-        <a href="/2026/course/805-docker-compose-deployment/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/803-netlify-static-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
-  <span>Deploy a PHP application with Docker Compose</span>
+  <span>Deploy static sites to Netlify</span>
+</span>
+          
+          
+        </a>
+      </li><li class="group hidden peer-has-checked/section-7:flex course-item-future">
+        <a href="/2026/course/804-render-deployment/" target="_self" class="flex items-center gap-2">
+          <span class="flex items-center gap-x-2">
+  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
+  <span>Deploy web applications with a database to Render</span>
 </span>
           
           
@@ -3115,7 +3196,7 @@ if you run into this issue, and do not run Certbot again.</p>
         <span class="font-title">ArchiDep</span>
       </a>
       <span class="tooltip tooltip-left">
-        <span class="tooltip-content">main@992ba24</span>
+        <span class="tooltip-content">main@f8dc9d8</span>
         <span class="font-title">0.1.0</span>
       </span>
       

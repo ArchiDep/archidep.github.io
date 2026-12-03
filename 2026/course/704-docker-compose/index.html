@@ -4,15 +4,15 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Deploy static sites to GitHub Pages · ArchiDep</title>
-<meta name="description" content="The goal of this exercise is to deploy a static website (only HTML, JavaScript and CSS) on GitHub Pages, a static site hosting service, instead of your own server in the Infrastructure-as-a-Service (IaaS) Microsoft Azure Web Services cloud." />
-<link rel="canonical" href="https://archidep.ch/2026/course/702-github-pages-deployment/" />
+    <title>Docker Compose · ArchiDep</title>
+<meta name="description" content="Learn the basics of Docker Compose, a tool for defining and running multi-container applications. Recommended reading Docker" />
+<link rel="canonical" href="https://archidep.ch/2026/course/704-docker-compose/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="ArchiDep" />
 <meta property="og:locale" content="en_US" />
-<meta property="og:title" content="Deploy static sites to GitHub Pages" />
-<meta property="og:description" content="The goal of this exercise is to deploy a static website (only HTML, JavaScript and CSS) on GitHub Pages, a static site hosting service, instead of your own server in the Infrastructure-as-a-Service (IaaS) Microsoft Azure Web Services cloud." />
-<meta property="og:url" content="https://archidep.ch/2026/course/702-github-pages-deployment/" />
+<meta property="og:title" content="Docker Compose" />
+<meta property="og:description" content="Learn the basics of Docker Compose, a tool for defining and running multi-container applications. Recommended reading Docker" />
+<meta property="og:url" content="https://archidep.ch/2026/course/704-docker-compose/" />
 <meta name="twitter:card" content="summary" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -97,14 +97,14 @@
       </span>
     </li>
     <li>
-      <a href="https://github.com/ArchiDep/website/blob/992ba246b10596e7e44500f72635a388afacac13/course/chapters/702-github-pages-deployment/exercise.md">Rev: 992ba246b10596e7e44500f72635a388afacac13</a>
+      <a href="https://github.com/ArchiDep/website/blob/f8dc9d84094446617b7f18b355c685ea3198339a/course/chapters/704-docker-compose/subject.md">Rev: f8dc9d84094446617b7f18b355c685ea3198339a</a>
     </li>
   </ul>
 </div>
 
     <div role="alert" class="alert alert-warning alert-soft rounded-none flex flex-wrap justify-center text-center gap-x-2 print:hidden">
   <span>You are reading the backup copy of the ArchiDep website.</span>
-  <a href="https://archidep.ch/2026/course/702-github-pages-deployment/" class="link font-semibold transition-colors hover:text-base-content">
+  <a href="https://archidep.ch/2026/course/704-docker-compose/" class="link font-semibold transition-colors hover:text-base-content">
     Go to the live site.
   </a>
 </div>
@@ -115,15 +115,17 @@
         <div class="md:p-4">
           <div class="@container flex justify-center-safe gap-4">
   <div class="[--content-pad:--spacing(4)] @3xl:[--content-pad:--spacing(6)] @prose-xl:[--content-pad:--spacing(8)] p-(--content-pad) min-w-0 rounded md:rounded-lg lg:rounded-xl xl:rounded-2xl w-full bg-linear-to-br from-transparent to-zinc-200 dark:from-transparent dark:to-zinc-800/40 @3xl:w-auto">
-    <main class="prose prose-lg @prose-xl:prose-xl @prose-2xl:prose-2xl @max-3xl:max-w-none course-exercise">
+    <main class="prose prose-lg @prose-xl:prose-xl @prose-2xl:prose-2xl @max-3xl:max-w-none course-subject">
       <h1 class="text-2xl @2xl:text-3xl @3xl:text-4xl @prose-xl:text-5xl !mb-0">
-  Deploy static sites to GitHub Pages
+  Docker Compose
 </h1>
 
-      <div class="my-4"><p>The goal of this exercise is to deploy a <strong>static website</strong> (only HTML,
-JavaScript and CSS) on <a href="https://pages.github.com" target="_blank" rel="noopener noreferrer">GitHub Pages</a>, a static site hosting
-service, instead of your own server in the Infrastructure-as-a-Service (IaaS)
-Microsoft Azure Web Services cloud.</p></div>
+      <div class="my-4"><p>Learn the basics of <a href="https://docs.docker.com/compose/" target="_blank" rel="noopener noreferrer">Docker Compose</a>, a tool for defining and
+running <strong>multi-container applications</strong>.</p>
+<p><strong>Recommended reading</strong></p>
+<ul>
+<li><a href="/2026/course/701-docker/">Docker</a></li>
+</ul></div>
 
       <div class="my-4 toc collapse screen:collapse-arrow print:collapse-open bg-neutral/25 dark:bg-neutral border-base-300 border @toc:hidden">
         <input type="checkbox">
@@ -134,24 +136,19 @@ Microsoft Azure Web Services cloud.</p></div>
         <nav class="toc collapse-content text-sm" aria-labelledby="on-this-page-inline-title">
           <ul class="section-nav">
   <li class="toc-entry toc-h2">
-    <a href="#legend"><img class="emoji" src="/2026/assets/emoji/1f4dc-5f8aee4f266854e41de9778beaf7abca.svg" alt="📜" width="20" height="20" /> Legend</a>
+    <a href="#presentation">Presentation</a>
     
   </li><li class="toc-entry toc-h2">
-    <a href="#fork-the-clock-project"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Fork the clock project</a>
+    <a href="#the-docker-compose-command-line">The Docker Compose command line</a>
     
   </li><li class="toc-entry toc-h2">
-    <a href="#configure-github-pages"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Configure GitHub Pages</a>
-    <ul class="section-nav">
-  <li class="toc-entry toc-h3">
-    <a href="#what-else"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> What else?</a>
-    
-  </li>
-</ul>
-  </li><li class="toc-entry toc-h2">
-    <a href="#make-a-change-to-test-the-automated-deployment"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Make a change to test the automated deployment</a>
+    <a href="#other-compose-concepts">Other Compose concepts</a>
     
   </li><li class="toc-entry toc-h2">
-    <a href="#what-have-i-done"><img class="emoji" src="/2026/assets/emoji/1f3c1-8e9a2d7ef44c1052a246e062e4c3f796.svg" alt="🏁" width="20" height="20" /> What have I done?</a>
+    <a href="#going-further">Going further</a>
+    
+  </li><li class="toc-entry toc-h2">
+    <a href="#references">References</a>
     
   </li>
 </ul>
@@ -160,73 +157,99 @@ Microsoft Azure Web Services cloud.</p></div>
 
       
 
-      
+      <div class="not-prose print:hidden">
+  <div class="mt-4 mb-2 flex justify-between items-end gap-x-2">
+    <h2 id="presentation" class="text-4xl font-bold">Presentation</h2>
+    <div class="flex items-center gap-2">
+      <a href="/2026/course/704-docker-compose/slides/?show-notes=true" target="_blank" rel="noopener noreferrer" class="flex items-center gap-x-2 opacity-75 hover:opacity-100 tooltip" data-tip="Open with speaker notes">
+        <svg xmlns="http://www.w3.org/2000/svg" class="size-8" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/>
+</svg>
+      </a>
+      <a href="/2026/course/704-docker-compose/slides/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-x-2 opacity-75 hover:opacity-100 tooltip" data-tip="Open">
+        <svg xmlns="http://www.w3.org/2000/svg" class="size-8" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5m.75-9 3-3 2.148 2.148A12.061 12.061 0 0 1 16.5 7.605"/>
+</svg>
+      </a>
+    </div>
+  </div>
 
-<h2 id="legend">
-  <img class="emoji" src="/2026/assets/emoji/1f4dc-5f8aee4f266854e41de9778beaf7abca.svg" alt="📜" width="20" height="20" /> Legend
-</h2>
+  <iframe class="w-full aspect-video dark:opacity-85" src="/2026/course/704-docker-compose/slides/?view=scroll" title="Slides"></iframe>
+</div>
 
-<p>Parts of this exercise are annotated with the following icons:</p>
-
-<ul class="legend">
-  <li>
-    <img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> A task you MUST perform to complete the exercise
-  </li>
-  <li>
-    <img class="emoji" src="/2026/assets/emoji/2753-3e531d8e171629e9433db0bb431b2e12.svg" alt="❓" width="20" height="20" /> Optional step that you may perform to make sure that
-    everything is working correctly, or to set up additional tools that are not required but can
-    help you, or optional extra exercises to explore the topic further
-  </li>
-  <li>
-    <img class="emoji" src="/2026/assets/emoji/1f47e-f061fbca366aace47d711c09ee19d26b.svg" alt="👾" width="20" height="20" /> Advanced tips on how to go further (or
-    challenges!)
-  </li>
-  <li><img class="emoji" src="/2026/assets/emoji/1f3c1-8e9a2d7ef44c1052a246e062e4c3f796.svg" alt="🏁" width="20" height="20" /> The end of the exercise</li>
-  <li>
-    <img class="emoji" src="/2026/assets/emoji/1f3db-dbe34f53028e0d3a38ebb7d3c1af041e.svg" alt="🏛️" width="20" height="20" /> The architecture of the software you ran or
-    deployed during this exercise
-  </li>
-  <li>
-    <img class="emoji" src="/2026/assets/emoji/1f4a5-d198f92b9911c7fdbb12baa694a819a2.svg" alt="💥" width="20" height="20" /> Troubleshooting tips: how to fix common problems you might
-    encounter
-  </li>
-</ul>
-
-      <h2 id="fork-the-clock-project"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Fork the clock project<a href="#fork-the-clock-project" aria-label="Link to heading 'Fork the clock project'" data-heading-content="Fork the clock project" class="anchor"></a></h2>
-<p>Fork the <a href="https://github.com/ArchiDep/static-clock-website" target="_blank" rel="noopener noreferrer">static clock website repository</a>:</p>
-<p><img src="./images/github-pages-fork-8f22622b0543546b316dbb5d35d4352f.png" alt="Fork the static clock repository" /></p>
-<p><img src="./images/github-pages-fork-2-54af6421f94a0e9be5bd3b0b280b89f3.png" alt="Fork the static clock repository" /></p>
-<p>Once that is done, you should have your own copy of the clock repository under
-your GitHub username:</p>
-<p><img src="./images/github-pages-forked-69aa5647081b14f2d9926168ffbf87c3.png" alt="Your fork of the static clock repository" /></p>
-<h2 id="configure-github-pages"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Configure GitHub Pages<a href="#configure-github-pages" aria-label="Link to heading 'Configure GitHub Pages'" data-heading-content="Configure GitHub Pages" class="anchor"></a></h2>
-<p>Go to the <strong>Pages Settings</strong> and configure GitHub Pages to deploy the <strong>root of
-the <code>main</code> branch</strong>:</p>
-<p><img src="./images/github-pages-configure-3e1c5056a34c1de209838ef799671c1c.png" alt="Configure GitHub Pages" /></p>
-<p>Save the changes.</p>
-<h3 id="what-else"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> What else?<a href="#what-else" aria-label="Link to heading 'What else?'" data-heading-content="What else?" class="anchor"></a></h3>
-<p>You’re done! It’s as simple as that.</p>
-<p>You should be able to access your deployed static website at
-https://JohnDoe.github.io/static-clock-website (replacing <code>JohnDoe</code> with your
-GitHub username).</p>
-<div class="note note-tip"><div class="title"><img class="emoji" src="/2026/assets/emoji/1f48e-5a8d9af8b5b3922097b2cccfce844630.svg" alt="💎" width="20" height="20" /><span>Tip</span></div><div class="content"><p>It may take a couple of minutes for the site to become available.</p></div></div>
-<h2 id="make-a-change-to-test-the-automated-deployment"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Make a change to test the automated deployment<a href="#make-a-change-to-test-the-automated-deployment" aria-label="Link to heading 'Make a change to test the automated deployment'" data-heading-content="Make a change to test the automated deployment" class="anchor"></a></h2>
-<p>If you push a new commit to your repository (or make one on GitHub), you
-can see that the new version will be automatically deployed!</p>
-<div class="note note-tip"><div class="title"><img class="emoji" src="/2026/assets/emoji/1f48e-5a8d9af8b5b3922097b2cccfce844630.svg" alt="💎" width="20" height="20" /><span>Tip</span></div><div class="content"><p>It can take a couple of minutes for new commits to be deployed by GitHub Pages.</p></div></div>
-<h2 id="what-have-i-done"><img class="emoji" src="/2026/assets/emoji/1f3c1-8e9a2d7ef44c1052a246e062e4c3f796.svg" alt="🏁" width="20" height="20" /> What have I done?<a href="#what-have-i-done" aria-label="Link to heading 'What have I done?'" data-heading-content="What have I done?" class="anchor"></a></h2>
-<p>In this exercise, you have deployed a static website to GitHub Pages, a static
-site hosting service and a type of PaaS platform, using nothing but the web
-interface provided by GitHub. You did not have to do any of the following:</p>
+      <h2 id="the-docker-compose-command-line">The Docker Compose command line<a href="#the-docker-compose-command-line" aria-label="Link to heading 'The Docker Compose command line'" data-heading-content="The Docker Compose command line" class="anchor"></a></h2>
+<p>Docker Compose is also a <strong>Docker subcommand</strong>. Based on a Compose file, it can:</p>
 <ul>
-<li>Hosting</li>
-<li>Reverse proxying</li>
-<li>TLS encryption</li>
-<li>Automated deployments</li>
-<li>Domain name</li>
+<li>Start, stop, and rebuild services:
+<ul>
+<li><a href="https://docs.docker.com/reference/cli/docker/compose/up/" target="_blank" rel="noopener noreferrer"><code>docker compose up [service]</code></a></li>
+<li><a href="https://docs.docker.com/reference/cli/docker/compose/stop/" target="_blank" rel="noopener noreferrer"><code>docker compose stop [service]</code></a></li>
+<li><a href="https://docs.docker.com/reference/cli/docker/compose/build/" target="_blank" rel="noopener noreferrer"><code>docker compose build [service]</code></a></li>
 </ul>
-<p>GitHub Pages is <strong>free</strong> for public repositories. Read <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages" target="_blank" rel="noopener noreferrer">their
-documentation</a> for more information.</p>
+</li>
+<li>View the status of running services:
+<ul>
+<li><a href="https://docs.docker.com/reference/cli/docker/compose/ps/" target="_blank" rel="noopener noreferrer"><code>docker compose ps [service]</code></a></li>
+</ul>
+</li>
+<li>Stream the log output of running services:
+<ul>
+<li><a href="https://docs.docker.com/reference/cli/docker/compose/logs/" target="_blank" rel="noopener noreferrer"><code>docker compose logs [--follow] [service]</code></a></li>
+</ul>
+</li>
+</ul>
+<div class="note note-more"><div class="title"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /><span>More information</span></div><div class="content"><p>Read the <a href="https://docs.docker.com/reference/cli/docker/compose/" target="_blank" rel="noopener noreferrer"><code>docker compose</code> command reference</a> or run <code>docker compose help</code> for a complete list of commands and options.</p></div></div>
+<h2 id="other-compose-concepts">Other Compose concepts<a href="#other-compose-concepts" aria-label="Link to heading 'Other Compose concepts'" data-heading-content="Other Compose concepts" class="anchor"></a></h2>
+<p><a href="https://docs.docker.com/engine/network/" target="_blank" rel="noopener noreferrer"><strong>Networks</strong></a> are the layer that allow services to
+communicate with each other. Compose lets you <a href="https://docs.docker.com/reference/compose-file/networks/" target="_blank" rel="noopener noreferrer">configure named
+networks</a> that can be reused across multiple services for
+greater control and security.</p>
+<p><a href="https://docs.docker.com/engine/storage/volumes/" target="_blank" rel="noopener noreferrer"><strong>Volumes</strong></a> are persistent data stores implemented by the
+container engine. Compose offers a neutral way for services to <a href="https://docs.docker.com/reference/compose-file/volumes/" target="_blank" rel="noopener noreferrer">mount
+volumes</a>, and configuration parameters to allocate them to
+infrastructure.</p>
+<p>You will use these concepts in the following exercise.</p>
+<h2 id="going-further">Going further<a href="#going-further" aria-label="Link to heading 'Going further'" data-heading-content="Going further" class="anchor"></a></h2>
+<p>The following tools are (completely) out of scope for this course, but
+interesting to learn about if you want to go further with Docker:</p>
+<ul>
+<li>
+<p><a href="https://traefik.io" target="_blank" rel="noopener noreferrer">Traefik</a> and <a href="https://caddyserver.com" target="_blank" rel="noopener noreferrer">Caddy</a> are <strong>reverse proxies developed to
+integrate with microservices</strong> such as Docker Compose services. Using it, you
+can get rid of nginx and its site configuration files. For example, Traefik
+can interrogate the Docker Daemon about running containers and <a href="https://doc.traefik.io/traefik/providers/docker/" target="_blank" rel="noopener noreferrer">configure
+itself automatically</a>.</p>
+</li>
+<li>
+<p><a href="https://docs.docker.com/engine/swarm/" target="_blank" rel="noopener noreferrer">Docker Swarm</a> can network a cluster of Docker engines together across
+multiple servers, allowing you to <strong>aggregate separate machines into one giant
+pool of resources</strong>. You can then simply deploy Compose services to the swarm
+and containers will be automatically spawned on one of the cluster’s machines.</p>
+<p>With a swarm, you can also use more advanced Compose features like:</p>
+<ul>
+<li><a href="https://docs.docker.com/reference/compose-file/configs/" target="_blank" rel="noopener noreferrer"><strong>Configs</strong></a> allow services to adapt their behaviour
+without the need to rebuild a Docker image. Services can only access configs
+when explicitly granted in the Compose file. Configs are mounted as files
+into the file system of a service’s container.</li>
+<li><a href="https://docs.docker.com/compose/how-tos/use-secrets/" target="_blank" rel="noopener noreferrer"><strong>Secrets</strong></a> are a flavor of Configs focusing on sensitive
+data, with specific constraint for this usage. Services can only access
+secrets when explicitly granted in the Compose file. Secrets are either read
+from files or from the environment.</li>
+</ul>
+</li>
+<li>
+<p>If you want to go even further into large-scale Docker deployments, look at
+<a href="https://kubernetes.io" target="_blank" rel="noopener noreferrer">Kubernetes</a>, an open-source system for <strong>automating deployment, scaling,
+and management of containerized applications</strong>. It groups containers that make
+up an application into logical units for easy management and discovery.</p>
+</li>
+</ul>
+<h2 id="references">References<a href="#references" aria-label="Link to heading 'References'" data-heading-content="References" class="anchor"></a></h2>
+<ul>
+<li><a href="https://docs.docker.com/compose/" target="_blank" rel="noopener noreferrer">Docker Compose</a></li>
+<li><a href="https://dev.to/iblancasa/containers-philosophy-2714" target="_blank" rel="noopener noreferrer">Containers philosophy</a></li>
+<li><a href="https://medium.com/factualopinions/the-first-thing-you-should-know-when-learning-about-docker-containers-e0de29ddb6c3" target="_blank" rel="noopener noreferrer">The First Thing You Should Know When Learning About Docker Containers</a></li>
+</ul>
 
       <div class="@toc:hidden w-full flex justify-center items-center">
         <a href="#top" id="back-to-top-bottom" class="btn btn-ghost btn-sm">
@@ -243,36 +266,35 @@ documentation</a> for more information.</p>
       <nav class="toc min-h-0 overflow-y-auto overscroll-contain" aria-labelledby="on-this-page-title">
         <ul class="section-nav">
   <li class="toc-entry toc-h2">
-    <a href="#legend"><img class="emoji" src="/2026/assets/emoji/1f4dc-5f8aee4f266854e41de9778beaf7abca.svg" alt="📜" width="20" height="20" /> Legend</a>
+    <a href="#presentation">Presentation</a>
     
   </li><li class="toc-entry toc-h2">
-    <a href="#fork-the-clock-project"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Fork the clock project</a>
+    <a href="#the-docker-compose-command-line">The Docker Compose command line</a>
     
   </li><li class="toc-entry toc-h2">
-    <a href="#configure-github-pages"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Configure GitHub Pages</a>
-    <ul class="section-nav">
-  <li class="toc-entry toc-h3">
-    <a href="#what-else"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> What else?</a>
-    
-  </li>
-</ul>
-  </li><li class="toc-entry toc-h2">
-    <a href="#make-a-change-to-test-the-automated-deployment"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Make a change to test the automated deployment</a>
+    <a href="#other-compose-concepts">Other Compose concepts</a>
     
   </li><li class="toc-entry toc-h2">
-    <a href="#what-have-i-done"><img class="emoji" src="/2026/assets/emoji/1f3c1-8e9a2d7ef44c1052a246e062e4c3f796.svg" alt="🏁" width="20" height="20" /> What have I done?</a>
+    <a href="#going-further">Going further</a>
+    
+  </li><li class="toc-entry toc-h2">
+    <a href="#references">References</a>
     
   </li>
 </ul>
       </nav>
       <div class="shrink-0 my-4 pl-4 flex items-center gap-4">
-        <a href="https://github.com/ArchiDep/archidep.github.io/releases/download/pdf/2026/archidep-702-github-pages-deployment-exercise.pdf" class="tooltip" data-tip="Exercise PDF" download>
+        <a href="https://github.com/ArchiDep/archidep.github.io/releases/download/pdf/2026/archidep-704-docker-compose-subject.pdf" class="tooltip" data-tip="Subject PDF" download>
           <svg xmlns="http://www.w3.org/2000/svg" class="size-6 opacity-50 hover:opacity-100" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
   <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m.75 12 3 3m0 0 3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/>
 </svg>
         </a>
-        
-        <a href="https://github.com/ArchiDep/website/blob/992ba246b10596e7e44500f72635a388afacac13/course/chapters/702-github-pages-deployment/exercise.md" class="tooltip" data-tip="Source code" target="_blank" rel="noopener noreferrer">
+        <a href="https://github.com/ArchiDep/archidep.github.io/releases/download/pdf/2026/archidep-704-docker-compose-slides.pdf" class="tooltip" data-tip="Slides PDF" download>
+          <svg xmlns="http://www.w3.org/2000/svg" class="size-6 opacity-50 hover:opacity-100" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5m.75-9 3-3 2.148 2.148A12.061 12.061 0 0 1 16.5 7.605"/>
+</svg>
+        </a>
+        <a href="https://github.com/ArchiDep/website/blob/f8dc9d84094446617b7f18b355c685ea3198339a/course/chapters/704-docker-compose/subject.md" class="tooltip" data-tip="Source code" target="_blank" rel="noopener noreferrer">
           <svg class="size-6 opacity-50 hover:opacity-100" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <title>GitHub</title>
   <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path>
@@ -604,9 +626,17 @@ documentation</a> for more information.</p>
       <li class="peer/section-4 group/section-4 course-section-done">
         <label for="section-advanced-deployment-toggle" class="flex justify-between items-center">
           <span class="text-base-content/50 cursor-default">Advanced Deployment</span>
-          
-          
-          <input type="checkbox" id="section-advanced-deployment-toggle" class="hidden" checked disabled>
+          <span class="group-has-checked/section-4:hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" class="size-4 text-base-content/50" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
+</svg>
+          </span>
+          <span class="hidden group-has-checked/section-4:inline">
+            <svg xmlns="http://www.w3.org/2000/svg" class="size-4 text-base-content/50" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5"/>
+</svg>
+          </span>
+          <input type="checkbox" id="section-advanced-deployment-toggle" class="hidden">
         </label>
       </li>
       <li class="group hidden peer-has-checked/section-4:flex course-item-done">
@@ -726,7 +756,7 @@ documentation</a> for more information.</p>
           <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-4:flex course-item-due">
+      </li><li class="group hidden peer-has-checked/section-4:flex course-item-done">
         <a href="/2026/course/514-certbot-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
@@ -735,7 +765,7 @@ documentation</a> for more information.</p>
           
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-4:flex course-item-due">
+      </li><li class="group hidden peer-has-checked/section-4:flex course-item-done">
         <a href="/2026/course/515-revprod-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
@@ -746,7 +776,7 @@ documentation</a> for more information.</p>
         </a>
       </li>
     
-      <li class="peer/section-5 group/section-5 course-section-next">
+      <li class="peer/section-5 group/section-5 course-section-done">
         <label for="section-automated-deployment-toggle" class="flex justify-between items-center">
           <span class="text-base-content/50 cursor-default">Automated Deployment</span>
           
@@ -754,7 +784,7 @@ documentation</a> for more information.</p>
           <input type="checkbox" id="section-automated-deployment-toggle" class="hidden" checked disabled>
         </label>
       </li>
-      <li class="group hidden peer-has-checked/section-5:flex course-item-next">
+      <li class="group hidden peer-has-checked/section-5:flex course-item-done">
         <a href="/2026/course/601-git-hooks/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
@@ -763,7 +793,7 @@ documentation</a> for more information.</p>
           <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-5:flex course-item-next">
+      </li><li class="group hidden peer-has-checked/section-5:flex course-item-due">
         <a href="/2026/course/602-git-automated-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
@@ -772,7 +802,7 @@ documentation</a> for more information.</p>
           
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-5:flex course-item-next">
+      </li><li class="group hidden peer-has-checked/section-5:flex course-item-due">
         <a href="/2026/course/603-graded-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f3c6-0a00e865c445d42dfb9f64bedfab8cf8.svg" alt="Graded exercise" width="20" height="20" /></span>
@@ -784,8 +814,8 @@ documentation</a> for more information.</p>
       </li>
     
       <li class="peer/section-6 group/section-6 course-section-future">
-        <label for="section-managed-deployment-toggle" class="flex justify-between items-center">
-          <span class="text-base-content/50 cursor-default">Managed Deployment</span>
+        <label for="section-docker-deployment-toggle" class="flex justify-between items-center">
+          <span class="text-base-content/50 cursor-default">Docker Deployment</span>
           <span class="group-has-checked/section-6:hidden">
             <svg xmlns="http://www.w3.org/2000/svg" class="size-4 text-base-content/50" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
   <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
@@ -796,41 +826,50 @@ documentation</a> for more information.</p>
   <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5"/>
 </svg>
           </span>
-          <input type="checkbox" id="section-managed-deployment-toggle" class="hidden" checked>
+          <input type="checkbox" id="section-docker-deployment-toggle" class="hidden" checked>
         </label>
       </li>
       <li class="group hidden peer-has-checked/section-6:flex course-item-future">
-        <a href="/2026/course/701-paas/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/701-docker/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
-  <span>Platform-as-a-Service (PaaS)</span>
+  <span>Docker</span>
+</span>
+          <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
+          
+        </a>
+      </li><li class="group hidden peer-has-checked/section-6:flex course-item-future">
+        <a href="/2026/course/702-docker-fibscale/" target="_self" class="flex items-center gap-2">
+          <span class="flex items-center gap-x-2">
+  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
+  <span>Containerize a web application using Docker</span>
+</span>
+          
+          
+        </a>
+      </li><li class="group hidden peer-has-checked/section-6:flex course-item-future">
+        <a href="/2026/course/703-docker-isolation/" target="_self" class="flex items-center gap-2">
+          <span class="flex items-center gap-x-2">
+  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
+  <span>Docker Isolation</span>
 </span>
           
           
         </a>
       </li><li class="group hidden peer-has-checked/section-6:flex course-item-future course-item-current">
-        <a href="/2026/course/702-github-pages-deployment/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/704-docker-compose/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
-  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
-  <span>Deploy static sites to GitHub Pages</span>
+  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
+  <span>Docker Compose</span>
 </span>
-          
+          <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
           
         </a>
       </li><li class="group hidden peer-has-checked/section-6:flex course-item-future">
-        <a href="/2026/course/703-netlify-static-deployment/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/705-docker-compose-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
-  <span>Deploy static sites to Netlify</span>
-</span>
-          
-          
-        </a>
-      </li><li class="group hidden peer-has-checked/section-6:flex course-item-future">
-        <a href="/2026/course/704-render-deployment/" target="_self" class="flex items-center gap-2">
-          <span class="flex items-center gap-x-2">
-  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
-  <span>Deploy web applications with a database to Render</span>
+  <span>Deploy a PHP application with Docker Compose</span>
 </span>
           
           
@@ -838,8 +877,8 @@ documentation</a> for more information.</p>
       </li>
     
       <li class="peer/section-7 group/section-7 course-section-future">
-        <label for="section-docker-deployment-toggle" class="flex justify-between items-center">
-          <span class="text-base-content/50 cursor-default">Docker Deployment</span>
+        <label for="section-managed-deployment-toggle" class="flex justify-between items-center">
+          <span class="text-base-content/50 cursor-default">Managed Deployment</span>
           <span class="group-has-checked/section-7:hidden">
             <svg xmlns="http://www.w3.org/2000/svg" class="size-4 text-base-content/50" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
   <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
@@ -850,50 +889,41 @@ documentation</a> for more information.</p>
   <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5"/>
 </svg>
           </span>
-          <input type="checkbox" id="section-docker-deployment-toggle" class="hidden">
+          <input type="checkbox" id="section-managed-deployment-toggle" class="hidden">
         </label>
       </li>
       <li class="group hidden peer-has-checked/section-7:flex course-item-future">
-        <a href="/2026/course/801-docker/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/801-paas/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
-  <span>Docker</span>
+  <span>Platform-as-a-Service (PaaS)</span>
 </span>
-          <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
+          
           
         </a>
       </li><li class="group hidden peer-has-checked/section-7:flex course-item-future">
-        <a href="/2026/course/802-docker-fibscale/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/802-github-pages-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
-  <span>Containerize a web application using Docker</span>
+  <span>Deploy static sites to GitHub Pages</span>
 </span>
           
           
         </a>
       </li><li class="group hidden peer-has-checked/section-7:flex course-item-future">
-        <a href="/2026/course/803-docker-isolation/" target="_self" class="flex items-center gap-2">
-          <span class="flex items-center gap-x-2">
-  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
-  <span>Docker Isolation</span>
-</span>
-          
-          
-        </a>
-      </li><li class="group hidden peer-has-checked/section-7:flex course-item-future">
-        <a href="/2026/course/804-docker-compose/" target="_self" class="flex items-center gap-2">
-          <span class="flex items-center gap-x-2">
-  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
-  <span>Docker Compose</span>
-</span>
-          <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
-          
-        </a>
-      </li><li class="group hidden peer-has-checked/section-7:flex course-item-future">
-        <a href="/2026/course/805-docker-compose-deployment/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/803-netlify-static-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
-  <span>Deploy a PHP application with Docker Compose</span>
+  <span>Deploy static sites to Netlify</span>
+</span>
+          
+          
+        </a>
+      </li><li class="group hidden peer-has-checked/section-7:flex course-item-future">
+        <a href="/2026/course/804-render-deployment/" target="_self" class="flex items-center gap-2">
+          <span class="flex items-center gap-x-2">
+  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
+  <span>Deploy web applications with a database to Render</span>
 </span>
           
           
@@ -964,7 +994,7 @@ documentation</a> for more information.</p>
         <span class="font-title">ArchiDep</span>
       </a>
       <span class="tooltip tooltip-left">
-        <span class="tooltip-content">main@992ba24</span>
+        <span class="tooltip-content">main@f8dc9d8</span>
         <span class="font-title">0.1.0</span>
       </span>
       

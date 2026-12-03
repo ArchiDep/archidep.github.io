@@ -6,13 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Containerize a web application using Docker · ArchiDep</title>
 <meta name="description" content="In this exercise, you will apply your knowledge of Docker and Linux administration to containerize a standalone web application (without a database). The application you will be containerizing is FibScale from the horizontal scaling exercise." />
-<link rel="canonical" href="https://archidep.ch/2026/course/802-docker-fibscale/" />
+<link rel="canonical" href="https://archidep.ch/2026/course/702-docker-fibscale/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="ArchiDep" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:title" content="Containerize a web application using Docker" />
 <meta property="og:description" content="In this exercise, you will apply your knowledge of Docker and Linux administration to containerize a standalone web application (without a database). The application you will be containerizing is FibScale from the horizontal scaling exercise." />
-<meta property="og:url" content="https://archidep.ch/2026/course/802-docker-fibscale/" />
+<meta property="og:url" content="https://archidep.ch/2026/course/702-docker-fibscale/" />
 <meta name="twitter:card" content="summary" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -97,14 +97,14 @@
       </span>
     </li>
     <li>
-      <a href="https://github.com/ArchiDep/website/blob/992ba246b10596e7e44500f72635a388afacac13/course/chapters/802-docker-fibscale/exercise.md">Rev: 992ba246b10596e7e44500f72635a388afacac13</a>
+      <a href="https://github.com/ArchiDep/website/blob/f8dc9d84094446617b7f18b355c685ea3198339a/course/chapters/702-docker-fibscale/exercise.md">Rev: f8dc9d84094446617b7f18b355c685ea3198339a</a>
     </li>
   </ul>
 </div>
 
     <div role="alert" class="alert alert-warning alert-soft rounded-none flex flex-wrap justify-center text-center gap-x-2 print:hidden">
   <span>You are reading the backup copy of the ArchiDep website.</span>
-  <a href="https://archidep.ch/2026/course/802-docker-fibscale/" class="link font-semibold transition-colors hover:text-base-content">
+  <a href="https://archidep.ch/2026/course/702-docker-fibscale/" class="link font-semibold transition-colors hover:text-base-content">
     Go to the live site.
   </a>
 </div>
@@ -291,7 +291,7 @@ the Docker image.</p>
 <p>Given this information, create a <code>.dockerignore</code> file at the root of the project
 and exclude these irrelevant folders. The syntax is the same as the <code>.gitignore</code>
 file.</p>
-<div class="callout callout-more group/callout" data-callout="802-docker-fibscale:dockerignore"><div class="icon image"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></div><div class="container"><input id="callout-802-docker-fibscale:dockerignore" type="checkbox" class="peer hidden" /><div class="content"><p>When building an image, Docker sends the entire context (i.e. all files and
+<div class="callout callout-more group/callout" data-callout="702-docker-fibscale:dockerignore"><div class="icon image"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></div><div class="container"><input id="callout-702-docker-fibscale:dockerignore" type="checkbox" class="peer hidden" /><div class="content"><p>When building an image, Docker sends the entire context (i.e. all files and
 directories located in the build’s root directory) to the Docker daemon. This
 can be inefficient and time-consuming, especially if the context includes large
 or unnecessary files. By defining what files or directories should be ignored,
@@ -321,7 +321,7 @@ other words, it will ignore the same files as the <code>.gitignore</code> files 
 other additional files that are not relevant to a Docker build. In the case of
 FibScale, for example, you might ignore the <code>spec</code> folder which contains
 automated tests that are important during development but completely irrelevant
-to building the project’s Docker image.</p></div><label for="callout-802-docker-fibscale:dockerignore" class="more tell-me-more">Would you like to know more?</label><div class="controls"><label for="callout-802-docker-fibscale:dockerignore" class="less join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f4ab-1b3817ca3b1dc991baefdb3079ed0624.svg" alt="💫" width="20" height="20" /></span> Terrific!</label><button type="button" class="always-tell-me-more join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></span> Always tell me more!</button></div><button type="button" class="stop-telling-me-more"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f635-200d-1f4ab-8a44746659bab9f133830029b166edff.svg" alt="😵‍💫" width="20" height="20" /></span> Stop telling me more...</button></div></div>
+to building the project’s Docker image.</p></div><label for="callout-702-docker-fibscale:dockerignore" class="more tell-me-more">Would you like to know more?</label><div class="controls"><label for="callout-702-docker-fibscale:dockerignore" class="less join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f4ab-1b3817ca3b1dc991baefdb3079ed0624.svg" alt="💫" width="20" height="20" /></span> Fabulous!</label><button type="button" class="always-tell-me-more join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></span> Always tell me more!</button></div><button type="button" class="stop-telling-me-more"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f635-200d-1f4ab-8a44746659bab9f133830029b166edff.svg" alt="😵‍💫" width="20" height="20" /></span> Stop telling me more...</button></div></div>
 <h3 id="create-a-dockerfile"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Create a Dockerfile<a href="#create-a-dockerfile" aria-label="Link to heading 'Create a Dockerfile'" data-heading-content="Create a Dockerfile" class="anchor"></a></h3>
 <p>To build a Docker image, you need to create a file named “Dockerfile” at the
 root of the project, so go ahead and do that.</p>
@@ -371,14 +371,14 @@ footprint.</p></div></div>
 <p>By default, Docker containers run with root privileges (UID 0), including the
 application that runs inside them. This is considered a significant security
 risk because it grants full administrative privileges inside the container.</p>
-<div class="callout callout-more group/callout" data-callout="802-docker-fibscale:docker-root-privileges"><div class="icon image"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></div><div class="container"><input id="callout-802-docker-fibscale:docker-root-privileges" type="checkbox" class="peer hidden" /><div class="content"><p>If an attacker gains access to the container, they could exploit these elevated
+<div class="callout callout-more group/callout" data-callout="702-docker-fibscale:docker-root-privileges"><div class="icon image"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></div><div class="container"><input id="callout-702-docker-fibscale:docker-root-privileges" type="checkbox" class="peer hidden" /><div class="content"><p>If an attacker gains access to the container, they could exploit these elevated
 privileges to perform malicious activities, such as accessing sensitive data,
 installing unauthorized software, or attacking other parts of the system. This
 is particularly dangerous because the effects can potentially extend beyond the
 container, especially if the container runtime is not properly isolated or if
 there are vulnerabilities in the host system. To mitigate this risk, it’s best
 practice to run containers with a non-root user, thereby limiting the potential
-impact of a security breach.</p></div><label for="callout-802-docker-fibscale:docker-root-privileges" class="more tell-me-more">Would you like to know more?</label><div class="controls"><label for="callout-802-docker-fibscale:docker-root-privileges" class="less join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f44d-08c0a077780263f3df97613e58e71744.svg" alt="👍" width="20" height="20" /></span> Cool!</label><button type="button" class="always-tell-me-more join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></span> Always tell me more!</button></div><button type="button" class="stop-telling-me-more"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f635-200d-1f4ab-8a44746659bab9f133830029b166edff.svg" alt="😵‍💫" width="20" height="20" /></span> Stop telling me more...</button></div></div>
+impact of a security breach.</p></div><label for="callout-702-docker-fibscale:docker-root-privileges" class="more tell-me-more">Would you like to know more?</label><div class="controls"><label for="callout-702-docker-fibscale:docker-root-privileges" class="less join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/2728-e820a306c732b90515989dada9995a97.svg" alt="✨" width="20" height="20" /></span> Cool!</label><button type="button" class="always-tell-me-more join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></span> Always tell me more!</button></div><button type="button" class="stop-telling-me-more"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f635-200d-1f4ab-8a44746659bab9f133830029b166edff.svg" alt="😵‍💫" width="20" height="20" /></span> Stop telling me more...</button></div></div>
 <p>The next step in your Dockerfile will be to create a new user and group that
 cannot access the rest of the system.</p>
 <p>Here are the Linux commands to create a group and user depending on which base
@@ -450,7 +450,7 @@ depending on which base image you chose:</p>
 <span class="l-line" data-line="6">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">apk</span> <span class="l-function-call">add</span> <span class="l-variable-parameter">--no-cache</span> <span class="l-variable-parameter">g++</span> <span class="l-variable-parameter">make</span> <span class="l-variable-parameter">patch</span></span></code></pre>
 <p>Add the necessary <code>RUN</code> instruction(s) to your Dockerfile to install these build
 tools.</p>
-<div class="callout callout-more group/callout" data-callout="802-docker-fibscale:docker-build-tools"><div class="icon image"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></div><div class="container"><input id="callout-802-docker-fibscale:docker-build-tools" type="checkbox" class="peer hidden" /><div class="content"><p>Why is this necessary, you ask? FibScale is a Ruby application which has a
+<div class="callout callout-more group/callout" data-callout="702-docker-fibscale:docker-build-tools"><div class="icon image"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></div><div class="container"><input id="callout-702-docker-fibscale:docker-build-tools" type="checkbox" class="peer hidden" /><div class="content"><p>Why is this necessary, you ask? FibScale is a Ruby application which has a
 number of libraries as dependencies, defined in its
 <a href="https://github.com/ArchiDep/fibscale/blob/a3ce251122c94b0e13d0027c4067a30614ea8ca1/Gemfile" target="_blank" rel="noopener noreferrer"><code>Gemfile</code></a>.
 Most of the time, Ruby libraries are written in (shock!) Ruby itself, which
@@ -461,7 +461,7 @@ lower-level languages like C or C++ for greater speed or lower memory footprint.
 is why we install <a href="https://gcc.gnu.org" target="_blank" rel="noopener noreferrer"><code>g++</code></a> (the GNU C++ compiler), <a href="https://en.wikipedia.org/wiki/Make_(software)" target="_blank" rel="noopener noreferrer"><code>make</code></a> (the one
 build automation tool to rule them all), and <a href="https://en.wikipedia.org/wiki/Patch_(Unix)" target="_blank" rel="noopener noreferrer"><code>patch</code></a> (a tool to apply
 changes to files). Without these tools, the installation of certain gems will
-fail, causing the build of the Docker image to fail.</p></div><label for="callout-802-docker-fibscale:docker-build-tools" class="more tell-me-more">Would you like to know more?</label><div class="controls"><label for="callout-802-docker-fibscale:docker-build-tools" class="less join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f4ab-1b3817ca3b1dc991baefdb3079ed0624.svg" alt="💫" width="20" height="20" /></span> Fabulous!</label><button type="button" class="always-tell-me-more join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></span> Always tell me more!</button></div><button type="button" class="stop-telling-me-more"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f635-200d-1f4ab-8a44746659bab9f133830029b166edff.svg" alt="😵‍💫" width="20" height="20" /></span> Stop telling me more...</button></div></div>
+fail, causing the build of the Docker image to fail.</p></div><label for="callout-702-docker-fibscale:docker-build-tools" class="more tell-me-more">Would you like to know more?</label><div class="controls"><label for="callout-702-docker-fibscale:docker-build-tools" class="less join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f44f-9fa091f676e4451ee5946fed948cb8fe.svg" alt="👏" width="20" height="20" /></span> Great!</label><button type="button" class="always-tell-me-more join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></span> Always tell me more!</button></div><button type="button" class="stop-telling-me-more"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f635-200d-1f4ab-8a44746659bab9f133830029b166edff.svg" alt="😵‍💫" width="20" height="20" /></span> Stop telling me more...</button></div></div>
 <h3 id="switch-user"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Switch user<a href="#switch-user" aria-label="Link to heading 'Switch user'" data-heading-content="Switch user" class="anchor"></a></h3>
 <p>Up to this point in our Docker environment, we have created a user named
 <code>fibscale</code>, yet all operations have been executed with root privileges. While
@@ -587,14 +587,14 @@ host network, allowing you to interact with your web application as if it were
 running natively on your local machine. Remember, port numbers on both sides of
 the colon can be changed based on your needs and the availability of ports on
 your system.</p>
-<div class="callout callout-more group/callout" data-callout="802-docker-fibscale:docker-expose"><div class="icon image"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></div><div class="container"><input id="callout-802-docker-fibscale:docker-expose" type="checkbox" class="peer hidden" /><div class="content"><p>For clarity and best practice, it’s advisable to specify in your Dockerfile
+<div class="callout callout-more group/callout" data-callout="702-docker-fibscale:docker-expose"><div class="icon image"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></div><div class="container"><input id="callout-702-docker-fibscale:docker-expose" type="checkbox" class="peer hidden" /><div class="content"><p>For clarity and best practice, it’s advisable to specify in your Dockerfile
 which ports the container is expected to use, by incorporating the <code>EXPOSE</code>
 instruction. While this instruction doesn’t actually open or map any ports, it
 serves as an important form of documentation. It informs anyone using the image
 about the ports that the application within the container is set to listen on.
 This helps users understand how to interact with the containerized application
 and can guide them in setting up proper port mappings when they run the
-container.</p></div><label for="callout-802-docker-fibscale:docker-expose" class="more tell-me-more">Would you like to know more?</label><div class="controls"><label for="callout-802-docker-fibscale:docker-expose" class="less join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f4ab-1b3817ca3b1dc991baefdb3079ed0624.svg" alt="💫" width="20" height="20" /></span> Amazing!</label><button type="button" class="always-tell-me-more join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></span> Always tell me more!</button></div><button type="button" class="stop-telling-me-more"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f635-200d-1f4ab-8a44746659bab9f133830029b166edff.svg" alt="😵‍💫" width="20" height="20" /></span> Stop telling me more...</button></div></div>
+container.</p></div><label for="callout-702-docker-fibscale:docker-expose" class="more tell-me-more">Would you like to know more?</label><div class="controls"><label for="callout-702-docker-fibscale:docker-expose" class="less join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f389-b052a4bef57c1aa73cd7cff5bc4fb61d.svg" alt="🎉" width="20" height="20" /></span> Wonderful!</label><button type="button" class="always-tell-me-more join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></span> Always tell me more!</button></div><button type="button" class="stop-telling-me-more"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f635-200d-1f4ab-8a44746659bab9f133830029b166edff.svg" alt="😵‍💫" width="20" height="20" /></span> Stop telling me more...</button></div></div>
 <h3 id="local-architecture"><img class="emoji" src="/2026/assets/emoji/1f3db-dbe34f53028e0d3a38ebb7d3c1af041e.svg" alt="🏛️" width="20" height="20" /> Local architecture<a href="#local-architecture" aria-label="Link to heading 'Local architecture'" data-heading-content="Local architecture" class="anchor"></a></h3>
 <p>This is a simplified architecture of the main running processes and
 communication flow you have set up in this exercise so far:</p>
@@ -832,13 +832,13 @@ offers.</p>
 </ul>
       </nav>
       <div class="shrink-0 my-4 pl-4 flex items-center gap-4">
-        <a href="https://github.com/ArchiDep/archidep.github.io/releases/download/pdf/2026/archidep-802-docker-fibscale-exercise.pdf" class="tooltip" data-tip="Exercise PDF" download>
+        <a href="https://github.com/ArchiDep/archidep.github.io/releases/download/pdf/2026/archidep-702-docker-fibscale-exercise.pdf" class="tooltip" data-tip="Exercise PDF" download>
           <svg xmlns="http://www.w3.org/2000/svg" class="size-6 opacity-50 hover:opacity-100" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
   <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m.75 12 3 3m0 0 3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/>
 </svg>
         </a>
         
-        <a href="https://github.com/ArchiDep/website/blob/992ba246b10596e7e44500f72635a388afacac13/course/chapters/802-docker-fibscale/exercise.md" class="tooltip" data-tip="Source code" target="_blank" rel="noopener noreferrer">
+        <a href="https://github.com/ArchiDep/website/blob/f8dc9d84094446617b7f18b355c685ea3198339a/course/chapters/702-docker-fibscale/exercise.md" class="tooltip" data-tip="Source code" target="_blank" rel="noopener noreferrer">
           <svg class="size-6 opacity-50 hover:opacity-100" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <title>GitHub</title>
   <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path>
@@ -1171,9 +1171,17 @@ offers.</p>
       <li class="peer/section-4 group/section-4 course-section-done">
         <label for="section-advanced-deployment-toggle" class="flex justify-between items-center">
           <span class="text-base-content/50 cursor-default">Advanced Deployment</span>
-          
-          
-          <input type="checkbox" id="section-advanced-deployment-toggle" class="hidden" checked disabled>
+          <span class="group-has-checked/section-4:hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" class="size-4 text-base-content/50" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
+</svg>
+          </span>
+          <span class="hidden group-has-checked/section-4:inline">
+            <svg xmlns="http://www.w3.org/2000/svg" class="size-4 text-base-content/50" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5"/>
+</svg>
+          </span>
+          <input type="checkbox" id="section-advanced-deployment-toggle" class="hidden">
         </label>
       </li>
       <li class="group hidden peer-has-checked/section-4:flex course-item-done">
@@ -1293,7 +1301,7 @@ offers.</p>
           <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-4:flex course-item-due">
+      </li><li class="group hidden peer-has-checked/section-4:flex course-item-done">
         <a href="/2026/course/514-certbot-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
@@ -1302,7 +1310,7 @@ offers.</p>
           
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-4:flex course-item-due">
+      </li><li class="group hidden peer-has-checked/section-4:flex course-item-done">
         <a href="/2026/course/515-revprod-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
@@ -1313,7 +1321,7 @@ offers.</p>
         </a>
       </li>
     
-      <li class="peer/section-5 group/section-5 course-section-next">
+      <li class="peer/section-5 group/section-5 course-section-done">
         <label for="section-automated-deployment-toggle" class="flex justify-between items-center">
           <span class="text-base-content/50 cursor-default">Automated Deployment</span>
           
@@ -1321,7 +1329,7 @@ offers.</p>
           <input type="checkbox" id="section-automated-deployment-toggle" class="hidden" checked disabled>
         </label>
       </li>
-      <li class="group hidden peer-has-checked/section-5:flex course-item-next">
+      <li class="group hidden peer-has-checked/section-5:flex course-item-done">
         <a href="/2026/course/601-git-hooks/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
@@ -1330,7 +1338,7 @@ offers.</p>
           <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-5:flex course-item-next">
+      </li><li class="group hidden peer-has-checked/section-5:flex course-item-due">
         <a href="/2026/course/602-git-automated-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
@@ -1339,7 +1347,7 @@ offers.</p>
           
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-5:flex course-item-next">
+      </li><li class="group hidden peer-has-checked/section-5:flex course-item-due">
         <a href="/2026/course/603-graded-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f3c6-0a00e865c445d42dfb9f64bedfab8cf8.svg" alt="Graded exercise" width="20" height="20" /></span>
@@ -1351,8 +1359,8 @@ offers.</p>
       </li>
     
       <li class="peer/section-6 group/section-6 course-section-future">
-        <label for="section-managed-deployment-toggle" class="flex justify-between items-center">
-          <span class="text-base-content/50 cursor-default">Managed Deployment</span>
+        <label for="section-docker-deployment-toggle" class="flex justify-between items-center">
+          <span class="text-base-content/50 cursor-default">Docker Deployment</span>
           <span class="group-has-checked/section-6:hidden">
             <svg xmlns="http://www.w3.org/2000/svg" class="size-4 text-base-content/50" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
   <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
@@ -1363,41 +1371,50 @@ offers.</p>
   <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5"/>
 </svg>
           </span>
-          <input type="checkbox" id="section-managed-deployment-toggle" class="hidden">
+          <input type="checkbox" id="section-docker-deployment-toggle" class="hidden" checked>
         </label>
       </li>
       <li class="group hidden peer-has-checked/section-6:flex course-item-future">
-        <a href="/2026/course/701-paas/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/701-docker/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
-  <span>Platform-as-a-Service (PaaS)</span>
+  <span>Docker</span>
+</span>
+          <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
+          
+        </a>
+      </li><li class="group hidden peer-has-checked/section-6:flex course-item-future course-item-current">
+        <a href="/2026/course/702-docker-fibscale/" target="_self" class="flex items-center gap-2">
+          <span class="flex items-center gap-x-2">
+  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
+  <span>Containerize a web application using Docker</span>
 </span>
           
           
         </a>
       </li><li class="group hidden peer-has-checked/section-6:flex course-item-future">
-        <a href="/2026/course/702-github-pages-deployment/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/703-docker-isolation/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
-  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
-  <span>Deploy static sites to GitHub Pages</span>
+  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
+  <span>Docker Isolation</span>
 </span>
           
           
         </a>
       </li><li class="group hidden peer-has-checked/section-6:flex course-item-future">
-        <a href="/2026/course/703-netlify-static-deployment/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/704-docker-compose/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
-  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
-  <span>Deploy static sites to Netlify</span>
+  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
+  <span>Docker Compose</span>
 </span>
-          
+          <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
           
         </a>
       </li><li class="group hidden peer-has-checked/section-6:flex course-item-future">
-        <a href="/2026/course/704-render-deployment/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/705-docker-compose-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
-  <span>Deploy web applications with a database to Render</span>
+  <span>Deploy a PHP application with Docker Compose</span>
 </span>
           
           
@@ -1405,8 +1422,8 @@ offers.</p>
       </li>
     
       <li class="peer/section-7 group/section-7 course-section-future">
-        <label for="section-docker-deployment-toggle" class="flex justify-between items-center">
-          <span class="text-base-content/50 cursor-default">Docker Deployment</span>
+        <label for="section-managed-deployment-toggle" class="flex justify-between items-center">
+          <span class="text-base-content/50 cursor-default">Managed Deployment</span>
           <span class="group-has-checked/section-7:hidden">
             <svg xmlns="http://www.w3.org/2000/svg" class="size-4 text-base-content/50" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
   <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
@@ -1417,50 +1434,41 @@ offers.</p>
   <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5"/>
 </svg>
           </span>
-          <input type="checkbox" id="section-docker-deployment-toggle" class="hidden" checked>
+          <input type="checkbox" id="section-managed-deployment-toggle" class="hidden">
         </label>
       </li>
       <li class="group hidden peer-has-checked/section-7:flex course-item-future">
-        <a href="/2026/course/801-docker/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/801-paas/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
-  <span>Docker</span>
+  <span>Platform-as-a-Service (PaaS)</span>
 </span>
-          <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
+          
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-7:flex course-item-future course-item-current">
-        <a href="/2026/course/802-docker-fibscale/" target="_self" class="flex items-center gap-2">
+      </li><li class="group hidden peer-has-checked/section-7:flex course-item-future">
+        <a href="/2026/course/802-github-pages-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
-  <span>Containerize a web application using Docker</span>
+  <span>Deploy static sites to GitHub Pages</span>
 </span>
           
           
         </a>
       </li><li class="group hidden peer-has-checked/section-7:flex course-item-future">
-        <a href="/2026/course/803-docker-isolation/" target="_self" class="flex items-center gap-2">
-          <span class="flex items-center gap-x-2">
-  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
-  <span>Docker Isolation</span>
-</span>
-          
-          
-        </a>
-      </li><li class="group hidden peer-has-checked/section-7:flex course-item-future">
-        <a href="/2026/course/804-docker-compose/" target="_self" class="flex items-center gap-2">
-          <span class="flex items-center gap-x-2">
-  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
-  <span>Docker Compose</span>
-</span>
-          <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
-          
-        </a>
-      </li><li class="group hidden peer-has-checked/section-7:flex course-item-future">
-        <a href="/2026/course/805-docker-compose-deployment/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/803-netlify-static-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
-  <span>Deploy a PHP application with Docker Compose</span>
+  <span>Deploy static sites to Netlify</span>
+</span>
+          
+          
+        </a>
+      </li><li class="group hidden peer-has-checked/section-7:flex course-item-future">
+        <a href="/2026/course/804-render-deployment/" target="_self" class="flex items-center gap-2">
+          <span class="flex items-center gap-x-2">
+  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
+  <span>Deploy web applications with a database to Render</span>
 </span>
           
           
@@ -1531,7 +1539,7 @@ offers.</p>
         <span class="font-title">ArchiDep</span>
       </a>
       <span class="tooltip tooltip-left">
-        <span class="tooltip-content">main@992ba24</span>
+        <span class="tooltip-content">main@f8dc9d8</span>
         <span class="font-title">0.1.0</span>
       </span>
       

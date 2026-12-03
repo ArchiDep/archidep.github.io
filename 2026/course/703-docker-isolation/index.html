@@ -6,13 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Docker Isolation · ArchiDep</title>
 <meta name="description" content="Learn about Docker container isolation mechanisms as it pertains to networking and storage." />
-<link rel="canonical" href="https://archidep.ch/2026/course/803-docker-isolation/" />
+<link rel="canonical" href="https://archidep.ch/2026/course/703-docker-isolation/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="ArchiDep" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:title" content="Docker Isolation" />
 <meta property="og:description" content="Learn about Docker container isolation mechanisms as it pertains to networking and storage." />
-<meta property="og:url" content="https://archidep.ch/2026/course/803-docker-isolation/" />
+<meta property="og:url" content="https://archidep.ch/2026/course/703-docker-isolation/" />
 <meta name="twitter:card" content="summary" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -97,14 +97,14 @@
       </span>
     </li>
     <li>
-      <a href="https://github.com/ArchiDep/website/blob/992ba246b10596e7e44500f72635a388afacac13/course/chapters/803-docker-isolation/subject.md">Rev: 992ba246b10596e7e44500f72635a388afacac13</a>
+      <a href="https://github.com/ArchiDep/website/blob/f8dc9d84094446617b7f18b355c685ea3198339a/course/chapters/703-docker-isolation/subject.md">Rev: f8dc9d84094446617b7f18b355c685ea3198339a</a>
     </li>
   </ul>
 </div>
 
     <div role="alert" class="alert alert-warning alert-soft rounded-none flex flex-wrap justify-center text-center gap-x-2 print:hidden">
   <span>You are reading the backup copy of the ArchiDep website.</span>
-  <a href="https://archidep.ch/2026/course/803-docker-isolation/" class="link font-semibold transition-colors hover:text-base-content">
+  <a href="https://archidep.ch/2026/course/703-docker-isolation/" class="link font-semibold transition-colors hover:text-base-content">
     Go to the live site.
   </a>
 </div>
@@ -391,7 +391,7 @@ container using its IP address on the <code>net1</code> network:</p>
 Enter, or the other way around, but it won’t work this time—nothing will appear
 in the other terminal:</p>
 <p><img src="./images/nc-isolated-036628d3c4fc01f4647483ab5efb0062.png" alt="Netcat isolated" /></p>
-<div class="callout callout-more group/callout" data-callout="803-docker-isolation:netcat-wait"><div class="icon image"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></div><div class="container"><input id="callout-803-docker-isolation:netcat-wait" type="checkbox" class="peer hidden" /><div class="content"><p>By default, netcat will not fail or show any error message if it cannot connect
+<div class="callout callout-more group/callout" data-callout="703-docker-isolation:netcat-wait"><div class="icon image"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></div><div class="container"><input id="callout-703-docker-isolation:netcat-wait" type="checkbox" class="peer hidden" /><div class="content"><p>By default, netcat will not fail or show any error message if it cannot connect
 to the server. If you want to see an error, stop the <code>nc</code> command with <code>Ctrl-C</code>
 in the <code>nc-client</code> container, and re-run the command with the additional <code>-w 3</code>
 option to <strong>w</strong>ait at most 3 seconds for a connection before giving up:</p>
@@ -401,7 +401,7 @@ option to <strong>w</strong>ait at most 3 seconds for a connection before giving
 <span class="l-line" data-line="4">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">echo</span> <span class="l-punctuation-special">$</span><span class="l-constant">?</span></span>
 <span class="l-line" data-line="5"><span class="l-number">1</span></span></code></pre>
 <p>Netcat will exit with a non-zero status code to indicate that it could not
-connect.</p></div><label for="callout-803-docker-isolation:netcat-wait" class="more tell-me-more">Would you like to know more?</label><div class="controls"><label for="callout-803-docker-isolation:netcat-wait" class="less join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f680-748ff0e7b2f1f22adecad8463de25945.svg" alt="🚀" width="20" height="20" /></span> Amazing!</label><button type="button" class="always-tell-me-more join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></span> Always tell me more!</button></div><button type="button" class="stop-telling-me-more"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f635-200d-1f4ab-8a44746659bab9f133830029b166edff.svg" alt="😵‍💫" width="20" height="20" /></span> Stop telling me more...</button></div></div>
+connect.</p></div><label for="callout-703-docker-isolation:netcat-wait" class="more tell-me-more">Would you like to know more?</label><div class="controls"><label for="callout-703-docker-isolation:netcat-wait" class="less join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/2728-e820a306c732b90515989dada9995a97.svg" alt="✨" width="20" height="20" /></span> Terrific!</label><button type="button" class="always-tell-me-more join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></span> Always tell me more!</button></div><button type="button" class="stop-telling-me-more"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f635-200d-1f4ab-8a44746659bab9f133830029b166edff.svg" alt="😵‍💫" width="20" height="20" /></span> Stop telling me more...</button></div></div>
 <p>These two containers <strong>cannot communicate with each other</strong>. Indeed, if you
 inspect the <code>nc-client</code> container from another terminal window, you should see
 that it’s connected to the <code>net2</code> network, with its own IP address (<code>172.19.0.2</code>
@@ -506,7 +506,7 @@ subnet. This is why they cannot communicate with each other.</p>
 <p>You will generally want to create isolated networks for your applications in
 production for more isolation and thus increased security. You can do this
 manually as shown above, but it’s more common to automate this using Compose
-files. We will see how to do this when we learn about <a href="/2026/course/804-docker-compose/">Docker Compose</a> next.</p>
+files. We will see how to do this when we learn about <a href="/2026/course/704-docker-compose/">Docker Compose</a> next.</p>
 <h2 id="persistent-storage">Persistent storage<a href="#persistent-storage" aria-label="Link to heading 'Persistent storage'" data-heading-content="Persistent storage" class="anchor"></a></h2>
 <p>There are two main ways to persist data in Docker:</p>
 <ul>
@@ -519,7 +519,7 @@ specific location on the host machine by default).</li>
 container is removed, and then we will see how to persist data using both bind
 mounts and volumes.</p>
 <h3 id="container-file-system-isolation">Container file system isolation<a href="#container-file-system-isolation" aria-label="Link to heading 'Container file system isolation'" data-heading-content="Container file system isolation" class="anchor"></a></h3>
-<p>As you learned in the previous <a href="/2026/course/801-docker/">Docker</a> lesson, the file system of a container is a thin writable layer over its
+<p>As you learned in the previous <a href="/2026/course/701-docker/">Docker</a> lesson, the file system of a container is a thin writable layer over its
 image’s read-only layers. This means that any data created or modified inside a
 container is lost when the container is removed.</p>
 <p>Let’s demonstrate this. Run a new container from the official <code>nginx</code> image:</p>
@@ -580,7 +580,7 @@ the end:</p>
 <pre class="lumis"><code class="language-plaintext" translate="no" tabindex="0"><span class="l-line" data-line="1">    include /etc/nginx/conf.d/*.conf;</span></code></pre>
 <p>This tells nginx to include any configuration files located in the
 <code>/etc/nginx/conf.d/</code> directory.</p>
-<div class="callout callout-more group/callout" data-callout="803-docker-isolation:docker-nginx-simple-config"><div class="icon image"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></div><div class="container"><input id="callout-803-docker-isolation:docker-nginx-simple-config" type="checkbox" class="peer hidden" /><div class="content"><p>Note that this is a simpler nginx configuration than what you find when you
+<div class="callout callout-more group/callout" data-callout="703-docker-isolation:docker-nginx-simple-config"><div class="icon image"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></div><div class="container"><input id="callout-703-docker-isolation:docker-nginx-simple-config" type="checkbox" class="peer hidden" /><div class="content"><p>Note that this is a simpler nginx configuration than what you find when you
 install nginx on a regular server <a href="/2026/course/509-reverse-proxy/#includes">like you did when you learned about reverse
 proxying</a>.</p>
 <p>There are no <code>sites-available</code> or <code>sites-enabled</code> directories here, for example;
@@ -592,7 +592,7 @@ to modify running containers directly in production, so the rationale for the
 disable/enable sites, does not apply here. The Docker way would be to build a
 new image with the desired configuration changes instead, or to use a reverse
 proxy that is aware of Docker and able to re-configure itself automatically,
-like <a href="https://traefik.io" target="_blank" rel="noopener noreferrer">Traefik</a> or <a href="https://caddyserver.com" target="_blank" rel="noopener noreferrer">Caddy</a>.</p></div><label for="callout-803-docker-isolation:docker-nginx-simple-config" class="more tell-me-more">Would you like to know more?</label><div class="controls"><label for="callout-803-docker-isolation:docker-nginx-simple-config" class="less join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f4ab-1b3817ca3b1dc991baefdb3079ed0624.svg" alt="💫" width="20" height="20" /></span> Fabulous!</label><button type="button" class="always-tell-me-more join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></span> Always tell me more!</button></div><button type="button" class="stop-telling-me-more"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f635-200d-1f4ab-8a44746659bab9f133830029b166edff.svg" alt="😵‍💫" width="20" height="20" /></span> Stop telling me more...</button></div></div>
+like <a href="https://traefik.io" target="_blank" rel="noopener noreferrer">Traefik</a> or <a href="https://caddyserver.com" target="_blank" rel="noopener noreferrer">Caddy</a>.</p></div><label for="callout-703-docker-isolation:docker-nginx-simple-config" class="more tell-me-more">Would you like to know more?</label><div class="controls"><label for="callout-703-docker-isolation:docker-nginx-simple-config" class="less join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f44d-08c0a077780263f3df97613e58e71744.svg" alt="👍" width="20" height="20" /></span> Cool!</label><button type="button" class="always-tell-me-more join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></span> Always tell me more!</button></div><button type="button" class="stop-telling-me-more"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f635-200d-1f4ab-8a44746659bab9f133830029b166edff.svg" alt="😵‍💫" width="20" height="20" /></span> Stop telling me more...</button></div></div>
 <p>So let’s see what’s in this <code>conf.d</code> directory:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-variable">root</span><span class="l-function-call">@b720d8b8d7d7:/#</span> <span class="l-variable-parameter">ls</span> <span class="l-variable-parameter">/etc/nginx/conf.d</span></span>
 <span class="l-line" data-line="2"><span class="l-function-call">default.conf</span></span></code></pre>
@@ -748,7 +748,7 @@ previously made were lost.</p>
 <div class="note note-more"><div class="title"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /><span>More information</span></div><div class="content"><p>The <code>-f</code> (or <code>--force</code>) option of the <code>docker rm</code> subcommand forces the removal
 of a running container by stopping it first.</p></div></div>
 <p>One way to persist data beyond the lifetime of a container, as we’ve already
-seen in the previous lesson, is to <a href="/2026/course/801-docker/#commit-a-containers-state-to-an-image-manually">create an image from the modified container
+seen in the previous lesson, is to <a href="/2026/course/701-docker/#commit-a-containers-state-to-an-image-manually">create an image from the modified container
 using <code>docker commit</code></a>. This persists the thin
 writable layer of the container as a new read-only image layer. You can then run
 new containers from that image, where the changes will be present.</p>
@@ -876,7 +876,7 @@ also visible from inside the container:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-builtin">exec</span> <span class="l-variable-parameter">web</span> <span class="l-variable-parameter">cat</span> <span class="l-variable-parameter">/usr/share/nginx/html/index.html</span></span></code></pre>
 <p>You should see the modified title:</p>
 <pre class="lumis"><code class="language-html" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-tag-delimiter">&lt;</span><span class="l-tag">h1</span><span class="l-tag-delimiter">&gt;</span><span class="l-markup-heading-1">Welcome to nginx modified again!</span><span class="l-tag-delimiter">&lt;/</span><span class="l-tag">h1</span><span class="l-tag-delimiter">&gt;</span></span></code></pre>
-<div class="callout callout-more group/callout" data-callout="803-docker-isolation:docker-bind-mount-unix"><div class="icon image"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></div><div class="container"><input id="callout-803-docker-isolation:docker-bind-mount-unix" type="checkbox" class="peer hidden" /><div class="content"><p>Note that a bind mount is not a copy. Instead, the directory on the host machine
+<div class="callout callout-more group/callout" data-callout="703-docker-isolation:docker-bind-mount-unix"><div class="icon image"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></div><div class="container"><input id="callout-703-docker-isolation:docker-bind-mount-unix" type="checkbox" class="peer hidden" /><div class="content"><p>Note that a bind mount is not a copy. Instead, the directory on the host machine
 is directly mounted into the container as a traditional Unix mount, much like an
 external hard drive or network drive would be mounted. You are actually seeing
 the same directory from both the host machine and the container. This is
@@ -896,7 +896,7 @@ directory is a separate mount:</p>
 <span class="l-line" data-line="9"><span class="l-function-call">tmpfs</span>                 <span class="l-variable-parameter">3.9G</span>     <span class="l-number">0</span>  <span class="l-variable-parameter">3.9G</span>   <span class="l-variable-parameter">0%</span> <span class="l-variable-parameter">/sys/firmware</span></span></code></pre>
 <p>Additionally, the indicated <code>Size</code>, <code>Used</code> and <code>Avail</code> values for the
 <code>/usr/share/nginx/html</code> mount should match those of your own host machine (at
-least on Unix systems).</p></div><label for="callout-803-docker-isolation:docker-bind-mount-unix" class="more tell-me-more">Would you like to know more?</label><div class="controls"><label for="callout-803-docker-isolation:docker-bind-mount-unix" class="less join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f44d-08c0a077780263f3df97613e58e71744.svg" alt="👍" width="20" height="20" /></span> Cool!</label><button type="button" class="always-tell-me-more join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></span> Always tell me more!</button></div><button type="button" class="stop-telling-me-more"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f635-200d-1f4ab-8a44746659bab9f133830029b166edff.svg" alt="😵‍💫" width="20" height="20" /></span> Stop telling me more...</button></div></div>
+least on Unix systems).</p></div><label for="callout-703-docker-isolation:docker-bind-mount-unix" class="more tell-me-more">Would you like to know more?</label><div class="controls"><label for="callout-703-docker-isolation:docker-bind-mount-unix" class="less join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f44d-08c0a077780263f3df97613e58e71744.svg" alt="👍" width="20" height="20" /></span> Terrific!</label><button type="button" class="always-tell-me-more join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></span> Always tell me more!</button></div><button type="button" class="stop-telling-me-more"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f635-200d-1f4ab-8a44746659bab9f133830029b166edff.svg" alt="😵‍💫" width="20" height="20" /></span> Stop telling me more...</button></div></div>
 <p>Now stop and remove the <code>web</code> container:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">rm</span> <span class="l-variable-parameter">-f</span> <span class="l-variable-parameter">web</span></span>
 <span class="l-line" data-line="2"><span class="l-function-call">web</span></span></code></pre>
@@ -973,13 +973,13 @@ machine, independent of the container’s lifecycle.</p>
 </ul>
       </nav>
       <div class="shrink-0 my-4 pl-4 flex items-center gap-4">
-        <a href="https://github.com/ArchiDep/archidep.github.io/releases/download/pdf/2026/archidep-803-docker-isolation-subject.pdf" class="tooltip" data-tip="Subject PDF" download>
+        <a href="https://github.com/ArchiDep/archidep.github.io/releases/download/pdf/2026/archidep-703-docker-isolation-subject.pdf" class="tooltip" data-tip="Subject PDF" download>
           <svg xmlns="http://www.w3.org/2000/svg" class="size-6 opacity-50 hover:opacity-100" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
   <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m.75 12 3 3m0 0 3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/>
 </svg>
         </a>
         
-        <a href="https://github.com/ArchiDep/website/blob/992ba246b10596e7e44500f72635a388afacac13/course/chapters/803-docker-isolation/subject.md" class="tooltip" data-tip="Source code" target="_blank" rel="noopener noreferrer">
+        <a href="https://github.com/ArchiDep/website/blob/f8dc9d84094446617b7f18b355c685ea3198339a/course/chapters/703-docker-isolation/subject.md" class="tooltip" data-tip="Source code" target="_blank" rel="noopener noreferrer">
           <svg class="size-6 opacity-50 hover:opacity-100" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <title>GitHub</title>
   <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path>
@@ -1311,9 +1311,17 @@ machine, independent of the container’s lifecycle.</p>
       <li class="peer/section-4 group/section-4 course-section-done">
         <label for="section-advanced-deployment-toggle" class="flex justify-between items-center">
           <span class="text-base-content/50 cursor-default">Advanced Deployment</span>
-          
-          
-          <input type="checkbox" id="section-advanced-deployment-toggle" class="hidden" checked disabled>
+          <span class="group-has-checked/section-4:hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" class="size-4 text-base-content/50" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
+</svg>
+          </span>
+          <span class="hidden group-has-checked/section-4:inline">
+            <svg xmlns="http://www.w3.org/2000/svg" class="size-4 text-base-content/50" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5"/>
+</svg>
+          </span>
+          <input type="checkbox" id="section-advanced-deployment-toggle" class="hidden">
         </label>
       </li>
       <li class="group hidden peer-has-checked/section-4:flex course-item-done">
@@ -1433,7 +1441,7 @@ machine, independent of the container’s lifecycle.</p>
           <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-4:flex course-item-due">
+      </li><li class="group hidden peer-has-checked/section-4:flex course-item-done">
         <a href="/2026/course/514-certbot-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
@@ -1442,7 +1450,7 @@ machine, independent of the container’s lifecycle.</p>
           
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-4:flex course-item-due">
+      </li><li class="group hidden peer-has-checked/section-4:flex course-item-done">
         <a href="/2026/course/515-revprod-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
@@ -1453,7 +1461,7 @@ machine, independent of the container’s lifecycle.</p>
         </a>
       </li>
     
-      <li class="peer/section-5 group/section-5 course-section-next">
+      <li class="peer/section-5 group/section-5 course-section-done">
         <label for="section-automated-deployment-toggle" class="flex justify-between items-center">
           <span class="text-base-content/50 cursor-default">Automated Deployment</span>
           
@@ -1461,7 +1469,7 @@ machine, independent of the container’s lifecycle.</p>
           <input type="checkbox" id="section-automated-deployment-toggle" class="hidden" checked disabled>
         </label>
       </li>
-      <li class="group hidden peer-has-checked/section-5:flex course-item-next">
+      <li class="group hidden peer-has-checked/section-5:flex course-item-done">
         <a href="/2026/course/601-git-hooks/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
@@ -1470,7 +1478,7 @@ machine, independent of the container’s lifecycle.</p>
           <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-5:flex course-item-next">
+      </li><li class="group hidden peer-has-checked/section-5:flex course-item-due">
         <a href="/2026/course/602-git-automated-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
@@ -1479,7 +1487,7 @@ machine, independent of the container’s lifecycle.</p>
           
           
         </a>
-      </li><li class="group hidden peer-has-checked/section-5:flex course-item-next">
+      </li><li class="group hidden peer-has-checked/section-5:flex course-item-due">
         <a href="/2026/course/603-graded-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f3c6-0a00e865c445d42dfb9f64bedfab8cf8.svg" alt="Graded exercise" width="20" height="20" /></span>
@@ -1491,8 +1499,8 @@ machine, independent of the container’s lifecycle.</p>
       </li>
     
       <li class="peer/section-6 group/section-6 course-section-future">
-        <label for="section-managed-deployment-toggle" class="flex justify-between items-center">
-          <span class="text-base-content/50 cursor-default">Managed Deployment</span>
+        <label for="section-docker-deployment-toggle" class="flex justify-between items-center">
+          <span class="text-base-content/50 cursor-default">Docker Deployment</span>
           <span class="group-has-checked/section-6:hidden">
             <svg xmlns="http://www.w3.org/2000/svg" class="size-4 text-base-content/50" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
   <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
@@ -1503,41 +1511,50 @@ machine, independent of the container’s lifecycle.</p>
   <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5"/>
 </svg>
           </span>
-          <input type="checkbox" id="section-managed-deployment-toggle" class="hidden">
+          <input type="checkbox" id="section-docker-deployment-toggle" class="hidden" checked>
         </label>
       </li>
       <li class="group hidden peer-has-checked/section-6:flex course-item-future">
-        <a href="/2026/course/701-paas/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/701-docker/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
-  <span>Platform-as-a-Service (PaaS)</span>
+  <span>Docker</span>
+</span>
+          <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
+          
+        </a>
+      </li><li class="group hidden peer-has-checked/section-6:flex course-item-future">
+        <a href="/2026/course/702-docker-fibscale/" target="_self" class="flex items-center gap-2">
+          <span class="flex items-center gap-x-2">
+  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
+  <span>Containerize a web application using Docker</span>
+</span>
+          
+          
+        </a>
+      </li><li class="group hidden peer-has-checked/section-6:flex course-item-future course-item-current">
+        <a href="/2026/course/703-docker-isolation/" target="_self" class="flex items-center gap-2">
+          <span class="flex items-center gap-x-2">
+  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
+  <span>Docker Isolation</span>
 </span>
           
           
         </a>
       </li><li class="group hidden peer-has-checked/section-6:flex course-item-future">
-        <a href="/2026/course/702-github-pages-deployment/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/704-docker-compose/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
-  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
-  <span>Deploy static sites to GitHub Pages</span>
+  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
+  <span>Docker Compose</span>
 </span>
-          
+          <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
           
         </a>
       </li><li class="group hidden peer-has-checked/section-6:flex course-item-future">
-        <a href="/2026/course/703-netlify-static-deployment/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/705-docker-compose-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
-  <span>Deploy static sites to Netlify</span>
-</span>
-          
-          
-        </a>
-      </li><li class="group hidden peer-has-checked/section-6:flex course-item-future">
-        <a href="/2026/course/704-render-deployment/" target="_self" class="flex items-center gap-2">
-          <span class="flex items-center gap-x-2">
-  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
-  <span>Deploy web applications with a database to Render</span>
+  <span>Deploy a PHP application with Docker Compose</span>
 </span>
           
           
@@ -1545,8 +1562,8 @@ machine, independent of the container’s lifecycle.</p>
       </li>
     
       <li class="peer/section-7 group/section-7 course-section-future">
-        <label for="section-docker-deployment-toggle" class="flex justify-between items-center">
-          <span class="text-base-content/50 cursor-default">Docker Deployment</span>
+        <label for="section-managed-deployment-toggle" class="flex justify-between items-center">
+          <span class="text-base-content/50 cursor-default">Managed Deployment</span>
           <span class="group-has-checked/section-7:hidden">
             <svg xmlns="http://www.w3.org/2000/svg" class="size-4 text-base-content/50" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
   <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
@@ -1557,50 +1574,41 @@ machine, independent of the container’s lifecycle.</p>
   <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5"/>
 </svg>
           </span>
-          <input type="checkbox" id="section-docker-deployment-toggle" class="hidden" checked>
+          <input type="checkbox" id="section-managed-deployment-toggle" class="hidden">
         </label>
       </li>
       <li class="group hidden peer-has-checked/section-7:flex course-item-future">
-        <a href="/2026/course/801-docker/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/801-paas/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
-  <span>Docker</span>
+  <span>Platform-as-a-Service (PaaS)</span>
 </span>
-          <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
+          
           
         </a>
       </li><li class="group hidden peer-has-checked/section-7:flex course-item-future">
-        <a href="/2026/course/802-docker-fibscale/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/802-github-pages-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
-  <span>Containerize a web application using Docker</span>
-</span>
-          
-          
-        </a>
-      </li><li class="group hidden peer-has-checked/section-7:flex course-item-future course-item-current">
-        <a href="/2026/course/803-docker-isolation/" target="_self" class="flex items-center gap-2">
-          <span class="flex items-center gap-x-2">
-  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
-  <span>Docker Isolation</span>
+  <span>Deploy static sites to GitHub Pages</span>
 </span>
           
           
         </a>
       </li><li class="group hidden peer-has-checked/section-7:flex course-item-future">
-        <a href="/2026/course/804-docker-compose/" target="_self" class="flex items-center gap-2">
-          <span class="flex items-center gap-x-2">
-  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
-  <span>Docker Compose</span>
-</span>
-          <span><img class="emoji size-4" src="/2026/assets/emoji/1f3ac-78279ce9b1bc7be03b83aec31c42b4ee.svg" alt="Slides" width="20" height="20" /></span>
-          
-        </a>
-      </li><li class="group hidden peer-has-checked/section-7:flex course-item-future">
-        <a href="/2026/course/805-docker-compose-deployment/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/803-netlify-static-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
-  <span>Deploy a PHP application with Docker Compose</span>
+  <span>Deploy static sites to Netlify</span>
+</span>
+          
+          
+        </a>
+      </li><li class="group hidden peer-has-checked/section-7:flex course-item-future">
+        <a href="/2026/course/804-render-deployment/" target="_self" class="flex items-center gap-2">
+          <span class="flex items-center gap-x-2">
+  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
+  <span>Deploy web applications with a database to Render</span>
 </span>
           
           
@@ -1671,7 +1679,7 @@ machine, independent of the container’s lifecycle.</p>
         <span class="font-title">ArchiDep</span>
       </a>
       <span class="tooltip tooltip-left">
-        <span class="tooltip-content">main@992ba24</span>
+        <span class="tooltip-content">main@f8dc9d8</span>
         <span class="font-title">0.1.0</span>
       </span>
       
