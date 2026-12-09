@@ -97,7 +97,7 @@
       </span>
     </li>
     <li>
-      <a href="https://github.com/ArchiDep/website/blob/c0435ee1742e023c1a2401b83f49d956bf0b7299/course/chapters/703-docker-isolation/subject.md">Rev: c0435ee1742e023c1a2401b83f49d956bf0b7299</a>
+      <a href="https://github.com/ArchiDep/website/blob/9ef89d6232b620e24693cb2643aac6f92a1f5206/course/chapters/703-docker-isolation/subject.md">Rev: 9ef89d6232b620e24693cb2643aac6f92a1f5206</a>
     </li>
   </ul>
 </div>
@@ -132,6 +132,9 @@ and storage.</p></div>
         <nav class="toc collapse-content text-sm" aria-labelledby="on-this-page-inline-title">
           <ul class="section-nav">
   <li class="toc-entry toc-h2">
+    <a href="#build-the-demonstration-image">Build the demonstration image</a>
+    
+  </li><li class="toc-entry toc-h2">
     <a href="#docker-networks">Docker networks</a>
     <ul class="section-nav">
   <li class="toc-entry toc-h3">
@@ -139,6 +142,9 @@ and storage.</p></div>
     
   </li><li class="toc-entry toc-h3">
     <a href="#create-isolated-networks">Create isolated networks</a>
+    
+  </li><li class="toc-entry toc-h3">
+    <a href="#reach-a-container-by-its-name">Reach a container by its name</a>
     
   </li><li class="toc-entry toc-h3">
     <a href="#automating-network-creation">Automating network creation</a>
@@ -154,8 +160,28 @@ and storage.</p></div>
   </li><li class="toc-entry toc-h3">
     <a href="#using-bind-mounts">Using bind mounts</a>
     
+  </li><li class="toc-entry toc-h3">
+    <a href="#using-volumes">Using volumes</a>
+    <ul class="section-nav">
+  <li class="toc-entry toc-h4">
+    <a href="#where-is-the-data">Where is the data?</a>
+    
+  </li><li class="toc-entry toc-h4">
+    <a href="#remove-a-volume">Remove a volume</a>
+    
   </li>
 </ul>
+  </li><li class="toc-entry toc-h3">
+    <a href="#bind-mount-or-volume">Bind mount or volume?</a>
+    
+  </li>
+</ul>
+  </li><li class="toc-entry toc-h2">
+    <a href="#conclusion">Conclusion</a>
+    
+  </li><li class="toc-entry toc-h2">
+    <a href="#appendix-dev-containers-are-not-a-sandbox">Appendix: dev containers are not a sandbox</a>
+    
   </li>
 </ul>
         </nav>
@@ -165,7 +191,25 @@ and storage.</p></div>
 
       
 
-      <h2 id="docker-networks">Docker networks<a href="#docker-networks" aria-label="Link to heading 'Docker networks'" data-heading-content="Docker networks" class="anchor"></a></h2>
+      <h2 id="build-the-demonstration-image">Build the demonstration image<a href="#build-the-demonstration-image" aria-label="Link to heading 'Build the demonstration image'" data-heading-content="Build the demonstration image" class="anchor"></a></h2>
+<p>The following demonstrations need a few tools that are not in the official
+Docker images: netcat, and a command line editor. Instead of installing them in
+each container, let’s put them in an image.</p>
+<p>Create a directory for this image:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">cd</span> <span class="l-function-call">/path/to/projects</span></span>
+<span class="l-line" data-line="2">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">mkdir</span> <span class="l-function-call">docker-isolation-demo</span></span>
+<span class="l-line" data-line="3">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">cd</span> <span class="l-function-call">docker-isolation-demo</span></span></code></pre>
+<p>Use your favorite editor to create a file named <code>Dockerfile</code> in this directory,
+with the following content:</p>
+<pre class="lumis"><code class="language-dockerfile" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-keyword">FROM</span> nginx<span class="l-operator">:</span>1.30</span>
+<span class="l-line" data-line="2"></span>
+<span class="l-line" data-line="3"><span class="l-keyword">RUN</span> <span class="l-function-call">apt</span> <span class="l-variable-parameter">update</span></span>
+<span class="l-line" data-line="4"><span class="l-variable-parameter"><span class="l-keyword">RUN</span> apt</span> <span class="l-variable-parameter">install</span> <span class="l-variable-parameter">-y</span> <span class="l-variable-parameter">netcat-openbsd</span> <span class="l-variable-parameter">nano</span> <span class="l-variable-parameter">vim</span></span></code></pre>
+<p>The base image is the official <code>nginx</code> image, which you will need to demonstrate
+<a href="#persistent-storage">persistent storage</a>.</p>
+<p>Build the image:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">build</span> <span class="l-variable-parameter">-t</span> <span class="l-variable-parameter">isolation-demo</span> <span class="l-variable-parameter">.</span></span></code></pre>
+<h2 id="docker-networks">Docker networks<a href="#docker-networks" aria-label="Link to heading 'Docker networks'" data-heading-content="Docker networks" class="anchor"></a></h2>
 <p><a href="https://docs.docker.com/engine/network/" target="_blank" rel="noopener noreferrer">Docker networking</a> allows containers to communicate with
 each other and with external services outside of Docker.</p>
 <p>You can list the available Docker networks on your system using the command:</p>
@@ -195,13 +239,11 @@ outside the scope of this course.</p></div></div>
 a bi-directional TCP connection between servers using the <code>nc</code> (<strong>n</strong>et<strong>c</strong>at)
 command</a>. Let’s do the same
 between containers.</p>
-<p>Run an container from the Ubuntu base image, naming it <code>nc-server</code>:</p>
-<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">run</span> <span class="l-variable-parameter">--name</span> <span class="l-variable-parameter">nc-server</span> <span class="l-variable-parameter">--rm</span> <span class="l-variable-parameter">-it</span> <span class="l-variable-parameter">ubuntu:noble</span></span></code></pre>
+<p>Run a shell in a container from the <code>isolation-demo</code> image, naming it
+<code>nc-server</code>:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">run</span> <span class="l-variable-parameter">--name</span> <span class="l-variable-parameter">nc-server</span> <span class="l-variable-parameter">--rm</span> <span class="l-variable-parameter">-it</span> <span class="l-variable-parameter">isolation-demo</span> <span class="l-variable-parameter">bash</span></span></code></pre>
 <p>Your prompt should have changed to reflect that you are now inside the
 container.</p>
-<p>Install netcat in this container:</p>
-<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">apt</span> <span class="l-function-call">update</span></span>
-<span class="l-line" data-line="2">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">apt</span> <span class="l-function-call">install</span> <span class="l-variable-parameter">-y</span> <span class="l-variable-parameter">netcat-openbsd</span></span></code></pre>
 <p>You should now be able to run the <code>nc</code> command like you did in the TCP exercise
 (but from inside the container):</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">nc</span> <span class="l-function-call">-l</span> <span class="l-number">3000</span></span></code></pre>
@@ -236,13 +278,10 @@ Somewhere in there, you should see the <code>Networks</code> property, indicatin
 container is connected to the <code>bridge</code> network. You should also see the
 container’s IP address on that network, in this example: <code>172.17.0.2</code> (it might
 be another address on your machine). Copy this address.</p>
-<p>Now run a second container from the same base image, naming it <code>nc-client</code>:</p>
-<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">run</span> <span class="l-variable-parameter">--name</span> <span class="l-variable-parameter">nc-client</span> <span class="l-variable-parameter">--rm</span> <span class="l-variable-parameter">-it</span> <span class="l-variable-parameter">ubuntu:noble</span></span></code></pre>
+<p>Now run a second container from the same image, naming it <code>nc-client</code>:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">run</span> <span class="l-variable-parameter">--name</span> <span class="l-variable-parameter">nc-client</span> <span class="l-variable-parameter">--rm</span> <span class="l-variable-parameter">-it</span> <span class="l-variable-parameter">isolation-demo</span> <span class="l-variable-parameter">bash</span></span></code></pre>
 <p>Again, your prompt should have changed to reflect that you are now inside the
 new container.</p>
-<p>Install netcat in this container as well:</p>
-<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">apt</span> <span class="l-function-call">update</span></span>
-<span class="l-line" data-line="2">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">apt</span> <span class="l-function-call">install</span> <span class="l-variable-parameter">-y</span> <span class="l-variable-parameter">netcat-openbsd</span></span></code></pre>
 <p>From this new container, use netcat to connect to the <code>nc-server</code> container
 using its IP address on the bridge network:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">nc</span> <span class="l-function-call">172.17.0.2</span> <span class="l-number">3000</span></span></code></pre>
@@ -285,46 +324,716 @@ IP address (<code>172.17.0.3</code> in this example):</p>
 <span class="l-line" data-line="20">    <span class="l-function-call">}</span></span>
 <span class="l-line" data-line="21">  <span class="l-function-call">}</span></span>
 <span class="l-line" data-line="22"><span class="l-function-call">...</span></span></code></pre>
-<p>This is the architecture of what you have just set up:</p>
-<p><img src="./images/nc-bridge-architecture-adb808db1c50e1d6a24cbe5fb42aa753.png" alt="Diagram" /></p>
-<div class="flex items-center gap-2">
-  <a href="./images/nc-bridge-architecture-adbff2e5b06fbb955db26234159648a0.pdf" download="Docker Netcat Bridge Architecture" class="tooltip" data-tip="Download PDF"><svg
-  class="size-12 opacity-50 hover:opacity-100"
-  xmlns="http://www.w3.org/2000/svg"
-  fill="none"
-  viewBox="0 0 24 24"
-  stroke-width="1.5"
-  stroke="currentColor"
->
-  <path
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m.75 12 3 3m0 0 3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"
-  />
-</svg>
-  </a>
-  <a href="./images/nc-bridge-architecture-adb808db1c50e1d6a24cbe5fb42aa753.png" download="Docker Netcat Bridge Architecture" class="tooltip" data-tip="Download PNG"><svg
-  class="size-12 opacity-50 hover:opacity-100"
-  xmlns="http://www.w3.org/2000/svg"
-  fill="none"
-  viewBox="0 0 24 24"
-  stroke-width="1.5"
-  stroke="currentColor"
->
-  <path
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
-  />
-</svg>
-  </a>
+<p>This is the architecture of what you have just set up. Step through the diagram
+to follow the demonstration: the two containers started, then netcat connecting
+them and carrying a line each way.</p>
+<!-- Generated from diagrams/703-nc-bridge.svg and 703-nc-bridge.ts by "npm run diagrams": edit those instead. -->
+<div class="diagram-figure" data-diagram="703-nc-bridge">
+<div class="diagram-canvas">
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 1340 660" role="img" aria-labelledby="diagram-703-nc-bridge-title" data-diagram="703-nc-bridge">
+<title id="diagram-703-nc-bridge-title">Two containers talking with netcat over Docker's default bridge network</title>
+<style id="diagram-703-nc-bridge-diagram-styles">
+svg.diagram { font-family: 'PT Sans', Helvetica, Arial, sans-serif; }
+svg.diagram .lane-heading { font-size: 24px; font-weight: 700; fill: #000; text-anchor: middle; }
+svg.diagram .boundary line { stroke: #000; stroke-width: 5; stroke-dasharray: 14 12; }
+svg.diagram .cloud path { fill: #fff; stroke: #aaa; stroke-width: 2; }
+svg.diagram .cloud text { font-size: 15px; fill: #666; text-anchor: middle; }
+svg.diagram .process rect { fill: #f9505a; stroke: #c93a43; stroke-width: 1; }
+svg.diagram .process text { fill: #fff; text-anchor: middle; }
+svg.diagram .process .label { font-size: 16px; font-weight: 700; }
+svg.diagram .process .subtitle { font-size: 12px; font-style: italic; }
+svg.diagram .process .command { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; font-size: 12px; font-weight: 700; }
+svg.diagram .edge path { fill: none; stroke: #000; stroke-width: 1.25; }
+svg.diagram .edge.control path { stroke-dasharray: 3 4; }
+svg.diagram .edge text { font-size: 14px; fill: #000; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 8px; stroke-linejoin: round; }
+svg.diagram .edge text.beside { text-anchor: end; }
+svg.diagram .edge text.start { text-anchor: start; }
+svg.diagram .socket path { fill: none; stroke: #000; stroke-width: 1.5; stroke-linecap: round; }
+svg.diagram .process .socket text, svg.diagram .socket text { font-size: 14px; fill: #000; text-anchor: end; }
+svg.diagram .group rect { fill: #edf5fd; stroke: #6aa5dc; stroke-width: 1.25; }
+svg.diagram .group text { font-size: 15px; font-weight: 700; fill: #2368a8; }
+svg.diagram .block path { fill: none; stroke: #d62828; stroke-width: 3; stroke-linecap: round; }
+svg.diagram .marker-comm { fill: #000; }
+svg.diagram .marker-control { fill: #fff; stroke: #000; stroke-width: 1.25; }
+svg.diagram .legend .frame { fill: none; stroke: #999; stroke-dasharray: 2 2; }
+svg.diagram .legend .title { font-size: 18px; font-style: italic; text-anchor: middle; }
+svg.diagram .legend .entry { font-size: 12px; text-anchor: end; }
+</style><style class="diagram-motion">/* The steps of a diagram: what they hide, show and move, in a deck and in a
+page alike. The generator copies this file into every diagram it generates,
+after the diagram's own look, so that an included diagram needs no stylesheet
+of the site's. The motion script and the page stepper only change classes.
+A diagram is "fully drawn" when no step is reached: what was drawn in the
+file, without what only a step shows. That is the state a page opens with,
+the one a deck prints, and the one shown without JavaScript. */
+/* --- At rest ------------------------------------------------------------- */
+svg.diagram .prompt,
+svg.diagram .process .cog {
+display: none;
+}
+svg.diagram .process rect.glow {
+fill: #fff;
+stroke: none;
+opacity: 0;
+}
+svg.diagram .process .cog path {
+fill: #fff;
+fill-rule: evenodd;
+stroke: none;
+}
+/* Waiting for an answer: a still clock, where the cog turns while working. */
+svg.diagram .process .clock :is(circle, path) {
+fill: none;
+stroke: #fff;
+stroke-width: 1.5;
+stroke-linecap: round;
+stroke-linejoin: round;
+}
+/* Travelling data exists only while it travels. */
+svg.diagram .overlay:not(.visible) {
+display: none;
+}
+/* Transient: shown from its step until it is torn down, but not when fully
+drawn, such as a command that has finished by the end of the story. */
+svg.diagram .transient:not(.visible) {
+display: none;
+}
+/* A detail: shown while the diagram is explained, in a page stepping through it
+or in a deck, but left out of the fully drawn diagram, at rest and in print,
+since students are not expected to draw it. */
+svg.diagram .detail {
+display: none;
+}
+.diagram-figure:is(.stepping, .in-deck:not(.printed)) svg.diagram .detail {
+display: inline;
+}
+/* The other way round: only in the fully drawn diagram, and hidden while
+stepping through it, such as what no step of the story shows. */
+.diagram-figure:is(.stepping, .in-deck:not(.printed)) svg.diagram .at-rest {
+display: none;
+}
+/* A short-lived process, and the control edge that started it, only while
+their step is the current one. */
+svg.diagram .passing:not(.current-fragment) {
+opacity: 0;
+visibility: hidden;
+}
+/* --- Typing -------------------------------------------------------------- */
+/* The typed text and the cursor are placed after the prompt in characters of
+the monospace font, whichever one shows them. */
+svg.diagram .prompt text,
+svg.diagram .process .prompt text,
+svg.diagram .prompt-line text {
+font-family:
+ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+'Courier New', monospace;
+font-size: 12px;
+font-weight: 700;
+fill: #000;
+text-anchor: start;
+}
+svg.diagram .prompt .typed,
+svg.diagram .prompt .cursor {
+transform: translateX(calc(var(--at, 0) * 1ch));
+}
+svg.diagram .prompt .cursor {
+display: none;
+}
+/* --- Folding ------------------------------------------------------------- */
+/* Until the fold, each folded process shows its own label, and the edges
+between them are drawn; after it, the stack's label. The motion script moves
+the processes and sets `unfolded`. */
+svg.diagram .process .own {
+opacity: 0;
+transition: opacity 0.4s;
+}
+svg.diagram.unfolded .process .own {
+opacity: 1;
+}
+svg.diagram .process .stack-label {
+transition: opacity 0.4s;
+}
+svg.diagram.unfolded .process .stack-label {
+opacity: 0;
+}
+svg.diagram .folds-away path {
+opacity: 0;
+transition: opacity 0.4s;
+}
+svg.diagram.unfolded .folds-away path {
+opacity: 1;
+}
+/* --- Data ---------------------------------------------------------------- */
+/* A trip in two clicks: to the middle, where it waits, then the rest of the
+way. Along the edge from --from to --to, which run backwards when it travels
+against the arrow. */
+svg.diagram .packet path {
+fill: #1f6feb;
+stroke: #1f6feb;
+stroke-width: 3;
+stroke-linejoin: round;
+}
+/* A signal, red where data is blue. */
+svg.diagram .packet.signal path {
+fill: #cf222e;
+stroke: #cf222e;
+}
+svg.diagram .packet text {
+fill: #fff;
+font-size: 13px;
+font-weight: 700;
+text-anchor: middle;
+}
+svg.diagram .packet .leg {
+offset-rotate: 0deg;
+offset-distance: 50%;
+}
+/* The second click must not hide the data before it is reached. */
+svg.diagram .packet .leg.fragment {
+opacity: 1;
+visibility: inherit;
+}
+svg.diagram .packet .leg.fragment.visible {
+offset-distance: var(--to);
+opacity: 0;
+}
+/* In one click: gone once the next step is reached. */
+svg.diagram .packet.whole.visible:not(.current-fragment) .leg:not(.visible) {
+animation: none;
+opacity: 0;
+}
+/* Nor does the second half of a trip outlive its step, such as a slow one cut
+short by a click. */
+svg.diagram .packet .leg.fragment.visible:not(.current-fragment) {
+animation: none;
+opacity: 0;
+}
+/* A part of the drawing a diagram becomes, arrived: drawn as that drawing
+draws it, which reveal.js's `will-change` on its steps would not, keeping it
+on a layer of its own. */
+svg.diagram .arrive.visible {
+/* Important: reveal.js's rules for fragments are more specific. */
+will-change: auto !important;
+}
+/* --- Torn down ----------------------------------------------------------- */
+/* Gone from a step on, such as a session closing; the fully drawn diagram still
+shows it. The motion script sets `gone`. */
+svg.diagram .gone {
+/* Important: reveal.js's rules for visible fragments are more specific. */
+opacity: 0 !important;
+visibility: hidden !important;
+transition:
+opacity 0.6s,
+visibility 0s 0.6s !important;
+}
+/* --- Motion -------------------------------------------------------------- */
+@media screen and (prefers-reduced-motion: no-preference) {
+/* A connection draws itself from the side that opened it: the path's length
+is 1 (`pathLength`), whatever its shape. */
+svg.diagram .draw-on.visible path {
+stroke-dasharray: 1 1;
+animation: diagram-draw 0.7s ease-out var(--delay, 0s) both;
+}
+/* Its label arrives with the line, not before. */
+svg.diagram .draw-on.visible text {
+animation: diagram-fade-in 0.3s ease-out calc(var(--delay, 0s) + 0.5s) both;
+}
+/* A control edge appears, then the process it starts. */
+svg.diagram .fade-on.visible {
+animation: diagram-fade-in 0.4s ease-out var(--delay, 0s) both;
+}
+/* A part of the drawing a diagram becomes, once the rest is in place. The
+animation lets go of it once over, so that it is then drawn exactly as in
+that drawing. */
+svg.diagram .arrive.visible {
+animation: diagram-fade-in 0.4s ease-out var(--delay, 0s) backwards;
+}
+/* The cursor types, then disappears on Enter. */
+svg.diagram :is(.spawn, .input).visible .prompt .cursor {
+display: inline;
+animation:
+diagram-cursor-move var(--type) steps(var(--chars), end) var(--t0) both,
+diagram-cursor-blink 0.5s step-end infinite,
+diagram-cursor-off 0.01s var(--enter) both;
+}
+/* Typed at a shell's prompt or into an application, which clears on Enter. */
+svg.diagram :is(.spawn, .input).visible .prompt {
+display: inline;
+animation: diagram-cursor-off 0.01s var(--enter) both;
+}
+svg.diagram :is(.spawn, .input).visible .prompt .typed {
+animation: diagram-type var(--type) steps(var(--chars), end) var(--t0) both;
+}
+/* The process starts: its box, its text, then its listening port. */
+svg.diagram :is(.spawn, .child).visible &gt; rect:not(.glow) {
+transform-box: fill-box;
+transform-origin: center;
+animation: diagram-box-in 0.35s ease-out var(--launch) both;
+}
+svg.diagram :is(.spawn, .child).visible &gt; text {
+animation: diagram-fade-in 0.3s ease-out var(--launch) both;
+}
+svg.diagram :is(.spawn, .child).visible .socket {
+animation: diagram-fade-in 0.3s ease-out calc(var(--launch) + 0.4s) both;
+}
+/* A container's badge arrives with the box it sits on. */
+svg.diagram :is(.spawn, .child).visible &gt; .badge {
+animation: diagram-fade-in 0.3s ease-out var(--launch) both;
+}
+/* A process working while its step is the current one: its box brightens
+three times while a cog turns in its top right corner, then both settle,
+the cog slowing to a stop as the last pulse ends. A still cog means
+settings, so it fades out as it stops. */
+svg.diagram .process:has(&gt; .pulse.current-fragment) &gt; .glow {
+animation: diagram-glow 0.8s ease-in-out 3;
+}
+svg.diagram .process:has(&gt; .pulse.current-fragment) .cog {
+display: inline;
+animation: diagram-fade-out 0.3s ease-in 2.3s both;
+}
+svg.diagram .process:has(&gt; .pulse.current-fragment) .cog path {
+transform-box: fill-box;
+transform-origin: center;
+animation: diagram-spin 2.4s cubic-bezier(0.3, 0.5, 0.5, 1) both;
+}
+/* In the step that starts it, once it has appeared. */
+svg.diagram .process:has(&gt; .pulse.starting.current-fragment) &gt; .glow,
+svg.diagram .process:has(&gt; .pulse.starting.current-fragment) .cog path {
+animation-delay: var(--launch);
+}
+svg.diagram .process:has(&gt; .pulse.starting.current-fragment) .cog {
+animation:
+diagram-fade-in 0.3s ease-out var(--launch) both,
+diagram-fade-out 0.3s ease-in calc(var(--launch) + 2.3s) forwards;
+}
+svg.diagram .packet.visible .leg:not(.visible) {
+animation: diagram-leg-1 0.9s ease-in-out both;
+}
+svg.diagram .packet.whole.visible .leg:not(.visible) {
+animation: diagram-trip 1.8s ease-in-out both;
+}
+svg.diagram .packet.visible .leg.visible {
+animation: diagram-leg-2 1.6s ease-in-out both;
+}
+/* Heavy data, such as the hundreds of files of node_modules, is slower. */
+svg.diagram .packet.heavy.visible .leg:not(.visible) {
+animation-duration: 2.7s;
+}
+svg.diagram .packet.heavy.visible .leg.visible {
+animation-duration: 4.8s;
+}
+svg.diagram .packet.heavy.whole.visible .leg:not(.visible) {
+animation-duration: 6s;
+}
+/* A short-lived process works once started, then exits after a moment to
+read it: its box and its edge fade out. No transition into its step:
+Firefox would hold the box at the start of the transition, transparent,
+while its exit animation waits to begin. */
+svg.diagram .process.passing.current-fragment,
+svg.diagram .edge.passing.current-fragment {
+transition: none;
+}
+svg.diagram .passing.current-fragment &gt; .glow {
+animation: diagram-glow 0.8s ease-in-out var(--work) 3;
+}
+svg.diagram .passing.current-fragment .cog {
+display: inline;
+animation: diagram-fade-out 0.3s ease-in calc(var(--work) + 2.3s) both;
+}
+svg.diagram .passing.current-fragment .cog path {
+transform-box: fill-box;
+transform-origin: center;
+animation: diagram-spin 2.4s cubic-bezier(0.3, 0.5, 0.5, 1) var(--work) both;
+}
+svg.diagram .process.passing.current-fragment {
+animation: diagram-exit 0.8s ease-in calc(var(--work) + 3.9s) forwards;
+}
+svg.diagram .edge.passing.current-fragment {
+animation:
+diagram-fade-in 0.4s ease-out var(--delay, 0s) both,
+diagram-exit 0.8s ease-in calc(var(--work) + 3.9s) forwards;
+}
+/* A process starts waiting as its request sets off. */
+svg.diagram .clock.visible {
+animation: diagram-fade-in 0.4s ease-out 0.2s both;
+}
+/* Shown once the data that brings it has arrived. */
+svg.diagram .arrives.visible {
+animation: diagram-fade-in 0.2s ease-out 1.1s both;
+}
+}
+@keyframes diagram-draw {
+/* The arrowhead waits for the line to reach it. */
+from {
+stroke-dashoffset: 1;
+marker-end: none;
+}
+99% {
+marker-end: none;
+}
+to {
+stroke-dashoffset: 0;
+}
+}
+@keyframes diagram-leg-1 {
+from {
+offset-distance: var(--from);
+opacity: 0;
+}
+20% {
+opacity: 1;
+}
+to {
+offset-distance: 50%;
+opacity: 1;
+}
+}
+/* Delivered: it sits on the box a moment, then fades. */
+@keyframes diagram-leg-2 {
+from {
+offset-distance: 50%;
+opacity: 1;
+}
+55% {
+offset-distance: var(--to);
+opacity: 1;
+}
+80% {
+opacity: 1;
+}
+to {
+offset-distance: var(--to);
+opacity: 0;
+}
+}
+@keyframes diagram-trip {
+from {
+offset-distance: var(--from);
+opacity: 0;
+}
+10% {
+opacity: 1;
+}
+60% {
+offset-distance: var(--to);
+opacity: 1;
+}
+85% {
+opacity: 1;
+}
+to {
+offset-distance: var(--to);
+opacity: 0;
+}
+}
+@keyframes diagram-cursor-move {
+from {
+transform: translateX(calc(var(--at, 0) * 1ch));
+}
+to {
+transform: translateX(calc((var(--at, 0) + var(--chars)) * 1ch));
+}
+}
+@keyframes diagram-cursor-blink {
+50% {
+opacity: 0;
+}
+}
+@keyframes diagram-cursor-off {
+to {
+visibility: hidden;
+}
+}
+@keyframes diagram-type {
+from {
+clip-path: inset(0 100% 0 0);
+}
+to {
+clip-path: inset(0);
+}
+}
+@keyframes diagram-box-in {
+from {
+opacity: 0;
+transform: scale(0.8, 0.5);
+}
+to {
+opacity: 1;
+transform: none;
+}
+}
+@keyframes diagram-fade-in {
+from {
+opacity: 0;
+}
+}
+@keyframes diagram-glow {
+50% {
+opacity: 0.3;
+}
+}
+@keyframes diagram-spin {
+to {
+transform: rotate(1turn);
+}
+}
+@keyframes diagram-fade-out {
+to {
+opacity: 0;
+}
+}
+@keyframes diagram-exit {
+from {
+opacity: 1;
+}
+to {
+opacity: 0;
+}
+}
+/* --- Around the diagram -------------------------------------------------- */
+/* Drawn for a white background, in a dark page and on a slide alike. */
+.diagram-figure .diagram-canvas {
+background: #fff;
+border-radius: 8px;
+padding: 8px;
+}
+.diagram-figure svg.diagram {
+display: block;
+width: 100%;
+height: auto;
+}
+/* A deck hides the legend, the teacher being there to explain, except in
+print, which shows the diagram fully drawn. */
+.diagram-figure.in-deck:not(.printed) .legend {
+display: none;
+}
+.diagram-figure.in-deck svg.diagram {
+max-height: 520px;
+}
+/* A slide of its own, marked `full-diagram`, makes the figure the whole window
+but for the strip of the logos and controls: the card is as large as the
+drawing's proportions allow in it, which the deck gives as --diagram-aspect,
+since CSS cannot read a view box. The drawing's own margin is the card's
+padding. */
+section.full-diagram .diagram-figure.in-deck {
+container-type: size;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+section.full-diagram .diagram-figure.in-deck .diagram-canvas {
+padding: 0;
+width: min(100cqw, 100cqh * var(--diagram-aspect, 2));
+}
+section.full-diagram .diagram-figure.in-deck svg.diagram {
+max-height: none;
+}
+/* A page stepping through the diagram does what reveal.js does in a deck:
+hides the steps not reached yet. The captions say what the legend would. */
+.diagram-figure.stepping svg.diagram .fragment {
+transition: opacity 0.2s;
+}
+.diagram-figure.stepping svg.diagram .fragment:not(.visible):not(.leg) {
+opacity: 0;
+visibility: hidden;
+}
+.diagram-figure.stepping .legend {
+display: none;
+}
+/* The page's controls, in whatever colours the page is in. */
+.diagram-figure .diagram-caption {
+margin: 0.5em 0.25em 0;
+}
+.diagram-figure .diagram-controls {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 0.5em;
+margin-top: 0.5em;
+}
+.diagram-figure .diagram-controls button {
+font: inherit;
+font-size: 0.9em;
+color: inherit;
+background: color-mix(in srgb, currentColor 8%, transparent);
+border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+border-radius: 6px;
+padding: 0.2em 0.75em;
+cursor: pointer;
+}
+.diagram-figure .diagram-controls button:hover:not(:disabled) {
+background: color-mix(in srgb, currentColor 16%, transparent);
+border-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+.diagram-figure .diagram-controls button.primary:hover:not(:disabled) {
+background: #1a5fcc;
+border-color: #1a5fcc;
+}
+.diagram-figure .diagram-controls button:disabled {
+opacity: 0.4;
+cursor: default;
+}
+.diagram-figure .diagram-controls button.primary {
+background: #1f6feb;
+border-color: #1f6feb;
+color: #fff;
+}
+.diagram-figure .diagram-controls .counter {
+min-width: 7em;
+text-align: center;
+font-size: 0.9em;
+opacity: 0.7;
+}
+/* Printed fully drawn, with the caption that goes with it. */
+@media print {
+.diagram-figure .diagram-controls {
+display: none;
+}
+.diagram-figure .diagram-canvas {
+break-inside: avoid;
+}
+}
+</style>
+<defs id="diagram-703-nc-bridge-diagram-defs">
+<marker id="diagram-703-nc-bridge-arrow-comm" viewBox="0 0 12 8" refX="12" refY="4" markerWidth="12" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path class="marker-comm" d="M0,0 L12,4 L0,8 z"/>
+</marker>
+<marker id="diagram-703-nc-bridge-arrow-control" viewBox="-1 -1 14 10" refX="12" refY="4" markerWidth="14" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+<path class="marker-control" d="M0,0 L12,4 L0,8 z"/>
+</marker>
+<symbol id="diagram-703-nc-bridge-badge-container" viewBox="0 0 26 20">
+<rect x="1" y="1" width="24" height="18" rx="2" fill="#2496ed" stroke="#1569b3" stroke-width="1"/>
+<path d="M6.5,5 V15 M11,5 V15 M15.5,5 V15 M20,5 V15" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+</symbol>
+</defs>
+<g id="diagram-703-nc-bridge-lane-computer" class="lane"><text class="lane-heading" x="560" y="58">Your Computer</text></g>
+<g id="diagram-703-nc-bridge-boundary-internet" class="boundary">
+<line x1="1190" y1="48" x2="1190" y2="640"/>
+<line x1="1320" y1="48" x2="1320" y2="640"/>
+</g>
+<g id="diagram-703-nc-bridge-cloud-internet" class="cloud">
+<path d="M1223,96 a14,14 0 0 1 -2,-28 a20,20 0 0 1 34,-14 a18,18 0 0 1 32,8 a14,14 0 0 1 4,34 z"/>
+<text x="1255" y="80">Internet</text>
+</g>
+<g id="diagram-703-nc-bridge-group-bridge-network" class="group">
+<rect x="280" y="470" width="820" height="150" rx="16"/>
+<text x="296" y="494">bridge (172.17.0.0/16)</text>
+</g>
+<g id="diagram-703-nc-bridge-node-terminal-1" class="process detail">
+<rect x="36" y="106" width="220" height="46" rx="8"/>
+</g>
+<g id="diagram-703-nc-bridge-node-shell-1" class="process detail">
+<rect x="40" y="110" width="220" height="46" rx="8"/>
+<text class="label" x="150" y="138">Terminal &amp; Shell</text>
+</g>
+<g id="diagram-703-nc-bridge-node-docker-cli-1" class="fragment spawn process transient" data-fragment-index="0" style="--chars: 56; --t0: 0.3s; --type: 2s; --enter: 2.7s; --launch: 3.3s"><g class="prompt" style="--at: 3"><text class="sign" x="46" y="174">$&gt;</text><text class="typed" x="46" y="174">docker run --name nc-server --rm -it isolation-demo bash</text><text class="cursor" x="46" y="174">█</text></g>
+<rect x="40" y="200" width="280" height="46" rx="8"/>
+<text class="label" x="180" y="220">Docker CLI</text>
+<text class="command" x="180" y="236" data-typed="docker run --name nc-server --rm -it isolation-demo bash">docker run --name nc-server … bash</text>
+</g>
+<g id="diagram-703-nc-bridge-node-terminal-2" class="process detail">
+<rect x="36" y="296" width="220" height="46" rx="8"/>
+</g>
+<g id="diagram-703-nc-bridge-node-shell-2" class="process detail">
+<rect x="40" y="300" width="220" height="46" rx="8"/>
+<text class="label" x="150" y="328">Terminal &amp; Shell</text>
+</g>
+<g id="diagram-703-nc-bridge-node-docker-cli-2" class="fragment spawn process transient" data-fragment-index="3" style="--chars: 56; --t0: 0.3s; --type: 2s; --enter: 2.7s; --launch: 3.3s"><g class="prompt" style="--at: 3"><text class="sign" x="46" y="364">$&gt;</text><text class="typed" x="46" y="364">docker run --name nc-client --rm -it isolation-demo bash</text><text class="cursor" x="46" y="364">█</text></g>
+<rect x="40" y="390" width="280" height="46" rx="8"/>
+<text class="label" x="180" y="410">Docker CLI</text>
+<text class="command" x="180" y="426" data-typed="docker run --name nc-client --rm -it isolation-demo bash">docker run --name nc-client … bash</text>
+</g>
+<g id="diagram-703-nc-bridge-node-dockerd" class="process">
+<rect x="620" y="200" width="180" height="46" rx="8"/>
+<text class="label" x="710" y="228">Docker Daemon</text>
+<g id="diagram-703-nc-bridge-socket-dockerd-docker-sock" class="socket detail">
+<path d="M620,216 L602,200 M620,230 L602,246"/>
+<text x="606" y="194">/var/run/docker.sock</text>
+</g>
+</g>
+<g id="diagram-703-nc-bridge-node-client-bash" class="fragment child process containerized" data-fragment-index="4" style="--launch: 1.7s">
+<rect x="376" y="536" width="240" height="46" rx="8"/>
+<text class="label" x="496" y="564">Bash</text>
+<use class="badge" href="#diagram-703-nc-bridge-badge-container" x="606" y="576" width="26" height="20"/>
+</g>
+<g id="diagram-703-nc-bridge-node-client-nc" class="fragment spawn process containerized" data-fragment-index="5" style="--chars: 18; --t0: 0.3s; --type: 1.44s; --enter: 2.14s; --launch: 2.34s"><g class="prompt" style="--at: 3"><text class="sign" x="46" y="364">$&gt;</text><text class="typed" x="46" y="364">nc 172.17.0.2 3000</text><text class="cursor" x="46" y="364">█</text></g>
+<rect x="380" y="540" width="240" height="46" rx="8"/>
+<text class="label" x="500" y="560">nc-client</text>
+<text class="command" x="500" y="576">nc 172.17.0.2 3000</text>
+<use class="badge" href="#diagram-703-nc-bridge-badge-container" x="606" y="576" width="26" height="20"/>
+</g>
+<g id="diagram-703-nc-bridge-node-server-bash" class="fragment child process containerized" data-fragment-index="1" style="--launch: 1.7s">
+<rect x="796" y="536" width="240" height="46" rx="8"/>
+<text class="label" x="916" y="564">Bash</text>
+<use class="badge" href="#diagram-703-nc-bridge-badge-container" x="1026" y="576" width="26" height="20"/>
+</g>
+<g id="diagram-703-nc-bridge-node-server-nc" class="fragment spawn process containerized" data-fragment-index="2" style="--chars: 10; --t0: 0.3s; --type: 0.8s; --enter: 1.5s; --launch: 1.7s"><g class="prompt" style="--at: 3"><text class="sign" x="46" y="174">$&gt;</text><text class="typed" x="46" y="174">nc -l 3000</text><text class="cursor" x="46" y="174">█</text></g>
+<rect x="800" y="540" width="240" height="46" rx="8"/>
+<text class="label" x="920" y="560">nc-server</text>
+<text class="command" x="920" y="576">nc -l 3000</text>
+<use class="badge" href="#diagram-703-nc-bridge-badge-container" x="1026" y="576" width="26" height="20"/>
+<g id="diagram-703-nc-bridge-socket-server-nc-3000" class="socket">
+<path d="M800,556 L782,540 M800,570 L782,586"/>
+<text x="786" y="534">3000</text>
+</g>
+</g>
+<g id="diagram-703-nc-bridge-edge-shell-1-docker-cli-1" class="fragment fade-on edge control transient" data-fragment-index="0" style="--delay: 2.7s">
+<path d="M240,156 V200" marker-end="url(#diagram-703-nc-bridge-arrow-control)"/>
+</g>
+<g id="diagram-703-nc-bridge-edge-shell-2-docker-cli-2" class="fragment fade-on edge control transient" data-fragment-index="3" style="--delay: 2.7s">
+<path d="M240,346 V390" marker-end="url(#diagram-703-nc-bridge-arrow-control)"/>
+</g>
+<g id="diagram-703-nc-bridge-edge-docker-cli-1-dockerd" class="fragment draw-on edge comm transient" data-fragment-index="0" style="--delay: 3.5s">
+<path d="M320,223 H620" marker-end="url(#diagram-703-nc-bridge-arrow-comm)" pathLength="1"/>
+</g>
+<g id="diagram-703-nc-bridge-edge-docker-cli-2-dockerd" class="fragment draw-on edge comm transient" data-fragment-index="3" style="--delay: 3.5s">
+<path d="M320,413 H570 Q590,413 590,393 V233 Q590,223 600,223 H620" marker-end="url(#diagram-703-nc-bridge-arrow-comm)" pathLength="1"/>
+</g>
+<g id="diagram-703-nc-bridge-edge-dockerd-server-bash" class="fragment fade-on edge control" data-fragment-index="1" style="--delay: 1.1s">
+<path d="M740,246 V450 Q740,460 750,460 H900 Q910,460 910,470 V536" marker-end="url(#diagram-703-nc-bridge-arrow-control)"/>
+</g>
+<g id="diagram-703-nc-bridge-edge-dockerd-client-bash" class="fragment fade-on edge control" data-fragment-index="4" style="--delay: 1.1s">
+<path d="M680,246 V450 Q680,460 670,460 H510 Q500,460 500,470 V536" marker-end="url(#diagram-703-nc-bridge-arrow-control)"/>
+</g>
+<g id="diagram-703-nc-bridge-edge-client-nc-server-nc" class="fragment draw-on edge comm" data-fragment-index="5" style="--delay: 2.59s">
+<path d="M620,563 H800" marker-end="url(#diagram-703-nc-bridge-arrow-comm)" pathLength="1"/>
+</g>
+<g id="diagram-703-nc-bridge-legend" class="legend" transform="translate(830,-200)">
+<rect class="frame" x="32" y="292" width="308" height="190"/>
+<text class="title" x="186" y="318">Legend</text>
+<g class="process">
+<rect x="94" y="337" width="182" height="31" rx="6"/>
+<text class="label" x="185" y="358">Process</text>
+</g>
+<text class="entry" x="147" y="397">Communication</text>
+<g class="edge comm"><path d="M157,393 H320" marker-end="url(#diagram-703-nc-bridge-arrow-comm)"/></g>
+<text class="entry" x="147" y="419">Control</text>
+<g class="edge control"><path d="M157,415 H320" marker-end="url(#diagram-703-nc-bridge-arrow-control)"/></g>
+<text class="entry" x="147" y="441">Network Boundary</text>
+<g class="boundary"><line x1="157" y1="437" x2="322" y2="437"/></g>
+<text class="entry" x="147" y="465">Listening Port</text>
+<g class="process"><rect x="304" y="452" width="22" height="18" rx="3"/></g>
+<g class="socket"><path d="M304,457 L291,448 M304,465 L291,474"/></g>
+</g>
+<g id="diagram-703-nc-bridge-legend-docker" class="legend" transform="translate(830,-200)">
+<rect class="frame" x="32" y="482" width="308" height="92"/>
+<g class="process">
+<rect x="82" y="494" width="206" height="31" rx="6"/>
+<text class="label" x="185" y="515">Containerized Process</text>
+<use class="badge" href="#diagram-703-nc-bridge-badge-container" x="274" y="513" width="26" height="20"/>
+</g>
+<text class="entry" x="147" y="557">Docker Network</text>
+<g class="group"><rect x="157" y="543" width="165" height="20" rx="8"/></g>
+</g>
+<g class="overlay packet fragment whole" data-fragment-index="1"><g class="leg" style="offset-path: path('M320,223 H620'); --from: 0%; --to: 100%"><path d="M-43,-12 H33 L43,0 L33,12 H-43 Z"/><text x="-5" y="5">run bash</text></g></g><g class="overlay packet fragment whole" data-fragment-index="4"><g class="leg" style="offset-path: path('M320,413 H570 Q590,413 590,393 V233 Q590,223 600,223 H620'); --from: 0%; --to: 100%"><path d="M-43,-12 H33 L43,0 L33,12 H-43 Z"/><text x="-5" y="5">run bash</text></g></g><g class="overlay packet fragment" data-fragment-index="6"><g class="leg fragment" style="offset-path: path('M620,563 H800'); --from: 0%; --to: 100%" data-fragment-index="7"><path d="M-31,-12 H21 L31,0 L21,12 H-31 Z"/><text x="-5" y="5">Hello</text></g></g><g class="overlay packet fragment" data-fragment-index="8"><g class="leg fragment" style="offset-path: path('M620,563 H800'); --from: 100%; --to: 0%" data-fragment-index="9"><path d="M-31,-12 H21 L31,0 L21,12 H-31 Z" transform="scale(-1,1)"/><text x="5" y="5">World</text></g></g></svg>
+</div>
+<template class="diagram-captions"><p data-caption="rest">In this diagram, the Docker daemon runs two containers on the default <code>bridge</code> network, each running Bash and netcat. The netcat of <code>nc-client</code> is connected to that of <code>nc-server</code>, which listens on port 3000.</p><p data-caption="0">Docker Desktop runs the Docker daemon, with the <code>isolation-demo</code> image you built. Two terminals are open on your computer.</p><p data-caption="1">In your first terminal, you run <code>docker run</code> for the <code>nc-server</code> container. The Docker CLI connects to the Docker daemon’s local socket.</p><p data-caption="2">The Docker daemon runs Bash in the <code>nc-server</code> container, on the <code>bridge</code> network. The Docker CLI stays attached: what you type goes to Bash.</p><p data-caption="3">You type <code>nc -l 3000</code>: Bash starts netcat, its child process, in the container, listening on port 3000.</p><p data-caption="4">In your second terminal, you run <code>docker run</code> for the <code>nc-client</code> container, whose Docker CLI also connects to the Docker daemon.</p><p data-caption="5">The Docker daemon runs Bash in the <code>nc-client</code> container, on the same <code>bridge</code> network.</p><p data-caption="6">You type <code>nc 172.17.0.2 3000</code>: netcat connects to port 3000 at the address of <code>nc-server</code> on the <code>bridge</code> network.</p><p data-caption="7">You type <code>Hello</code> in <code>nc-client</code> and press Enter. Its netcat sends it over the connection…</p><p data-caption="8">…and the netcat of <code>nc-server</code> prints it in your first terminal.</p><p data-caption="9">You type <code>World</code> in <code>nc-server</code> and press Enter…</p><p data-caption="10">…and the netcat of <code>nc-client</code> prints it. The two containers communicate over the <code>bridge</code> network.</p></template>
 </div>
 <p>Great! Now stop both netcat containers by pressing <code>Ctrl+C</code> and then running
 <code>exit</code> in each terminal.</p>
 <h3 id="create-isolated-networks">Create isolated networks<a href="#create-isolated-networks" aria-label="Link to heading 'Create isolated networks'" data-heading-content="Create isolated networks" class="anchor"></a></h3>
 <p>You can create your own isolated Docker networks using the <code>docker network create &lt;name&gt;</code> command. Let’s create two networks named <code>net1</code> and <code>net2</code>:</p>
-<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docket</span> <span class="l-function-call">network</span> <span class="l-variable-parameter">create</span> <span class="l-variable-parameter">net1</span></span>
-<span class="l-line" data-line="2"><span class="l-function-call">cff44c36cd81b29908cf1a06fd6011cf67d8ffe841af1eb550250e433cfc2fa3</span></span>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">network</span> <span class="l-variable-parameter">create</span> <span class="l-variable-parameter">net1</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">10e2717736fa2d7a3a1af09ac0f1eb550250e433cfc2fa36b29908cf1a06fd60</span></span>
 <span class="l-line" data-line="3">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">network</span> <span class="l-variable-parameter">create</span> <span class="l-variable-parameter">net2</span></span>
 <span class="l-line" data-line="4"><span class="l-function-call">36677fbfb79571eab4ba1541758bf9cce8461dc7c9ec0f1e4e3f03bbbb39e328</span></span></code></pre>
 <div class="note note-tip"><div class="title"><img class="emoji" src="/2026/assets/emoji/1f48e-5a8d9af8b5b3922097b2cccfce844630.svg" alt="💎" width="20" height="20" /><span>Tip</span></div><div class="content"><p>The network IDs returned by the commands will be different on your machine.</p></div></div>
@@ -342,18 +1051,12 @@ these are not the same network as the default <code>bridge</code> network: they 
 <p>Let’s demonstrate that. Run a new <code>nc-server</code> container again, but this time
 attach it to the <code>net1</code> network using the <code>--network &lt;name&gt;</code> option instead of
 leaving it on the default bridge network:</p>
-<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">run</span> <span class="l-variable-parameter">--name</span> <span class="l-variable-parameter">nc-server</span> <span class="l-variable-parameter">--network</span> <span class="l-variable-parameter">net1</span> <span class="l-variable-parameter">--rm</span> <span class="l-variable-parameter">-it</span> <span class="l-variable-parameter">ubuntu:noble</span></span></code></pre>
-<p>Install netcat in this container, and run it in listening mode on port 3000 as
-before:</p>
-<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">apt</span> <span class="l-function-call">update</span></span>
-<span class="l-line" data-line="2">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">apt</span> <span class="l-function-call">install</span> <span class="l-variable-parameter">-y</span> <span class="l-variable-parameter">netcat-openbsd</span></span>
-<span class="l-line" data-line="3">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">nc</span> <span class="l-function-call">-l</span> <span class="l-number">3000</span></span></code></pre>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">run</span> <span class="l-variable-parameter">--name</span> <span class="l-variable-parameter">nc-server</span> <span class="l-variable-parameter">--network</span> <span class="l-variable-parameter">net1</span> <span class="l-variable-parameter">--rm</span> <span class="l-variable-parameter">-it</span> <span class="l-variable-parameter">isolation-demo</span> <span class="l-variable-parameter">bash</span></span></code></pre>
+<p>Run netcat in listening mode on port 3000 in this container, as before:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">nc</span> <span class="l-function-call">-l</span> <span class="l-number">3000</span></span></code></pre>
 <p>In another terminal, run a new <code>nc-client</code> container, this time attaching it to
 the <code>net2</code> network:</p>
-<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">run</span> <span class="l-variable-parameter">--name</span> <span class="l-variable-parameter">nc-client</span> <span class="l-variable-parameter">--network</span> <span class="l-variable-parameter">net2</span> <span class="l-variable-parameter">--rm</span> <span class="l-variable-parameter">-it</span> <span class="l-variable-parameter">ubuntu:noble</span></span></code></pre>
-<p>Install netcat in this new container as well:</p>
-<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">apt</span> <span class="l-function-call">update</span></span>
-<span class="l-line" data-line="2">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">apt</span> <span class="l-function-call">install</span> <span class="l-variable-parameter">-y</span> <span class="l-variable-parameter">netcat-openbsd</span></span></code></pre>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">run</span> <span class="l-variable-parameter">--name</span> <span class="l-variable-parameter">nc-client</span> <span class="l-variable-parameter">--network</span> <span class="l-variable-parameter">net2</span> <span class="l-variable-parameter">--rm</span> <span class="l-variable-parameter">-it</span> <span class="l-variable-parameter">isolation-demo</span> <span class="l-variable-parameter">bash</span></span></code></pre>
 <p>Now open a third terminal and inspect the <code>nc-server</code> container to get its IP
 address on the <code>net1</code> network:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">inspect</span> <span class="l-variable-parameter">nc-server</span></span>
@@ -431,12 +1134,12 @@ in this example):</p>
 <span class="l-line" data-line="23">    <span class="l-function-call">}</span></span>
 <span class="l-line" data-line="24">  <span class="l-function-call">}</span></span>
 <span class="l-line" data-line="25"><span class="l-function-call">...</span></span></code></pre>
-<p>You learned about the concept of <a href="/2026/course/406-unix-networking/slides/#/11">IP subnets and netmasks</a> when we covered Unix
+<p>You learned about the concept of <a href="/2026/course/406-unix-networking/slides/#cidrs">IP subnets and netmasks</a> when we covered Unix
 networking.</p>
 <p>Look at the <code>IPPrefixLen</code> property in the JSON description of both containers,
 which defines the netmask: it is <code>16</code> in both examples above, meaning the first
 16 bits of each IP address define the subnet. In other words: the first half of
-each adress is the subnet, since IPv4 addresses have 32 bits. This means that:</p>
+each address is the subnet, since IPv4 addresses have 32 bits. This means that:</p>
 <table>
 <thead>
 <tr>
@@ -464,49 +1167,757 @@ each adress is the subnet, since IPv4 addresses have 32 bits. This means that:</
 </tr>
 </tbody>
 </table>
-<p>This is what the architecture now looks like:</p>
-<p><img src="./images/nc-isolated-architecture-87b3bffd24c1139035b3e0cf6e1a9e8a.png" alt="Diagram" /></p>
-<div class="flex items-center gap-2">
-  <a href="./images/nc-isolated-architecture-59938a76e9978ad6e1224e96976daa56.pdf" download="Docker Netcat Isolated Architecture" class="tooltip" data-tip="Download PDF"><svg
-  class="size-12 opacity-50 hover:opacity-100"
-  xmlns="http://www.w3.org/2000/svg"
-  fill="none"
-  viewBox="0 0 24 24"
-  stroke-width="1.5"
-  stroke="currentColor"
->
-  <path
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m.75 12 3 3m0 0 3-3m-3 3v-6m-1.5-9H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"
-  />
-</svg>
-  </a>
-  <a href="./images/nc-isolated-architecture-87b3bffd24c1139035b3e0cf6e1a9e8a.png" download="Docker Netcat Isolated Architecture" class="tooltip" data-tip="Download PNG"><svg
-  class="size-12 opacity-50 hover:opacity-100"
-  xmlns="http://www.w3.org/2000/svg"
-  fill="none"
-  viewBox="0 0 24 24"
-  stroke-width="1.5"
-  stroke="currentColor"
->
-  <path
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
-  />
-</svg>
-  </a>
+<p>This is what the architecture now looks like. Step through the diagram to follow
+the demonstration: the two containers started on their networks, then netcat’s
+connection attempt, which Docker blocks.</p>
+<!-- Generated from diagrams/703-nc-isolated.svg and 703-nc-isolated.ts by "npm run diagrams": edit those instead. -->
+<div class="diagram-figure" data-diagram="703-nc-isolated">
+<div class="diagram-canvas">
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 1340 660" role="img" aria-labelledby="diagram-703-nc-isolated-title" data-diagram="703-nc-isolated">
+<title id="diagram-703-nc-isolated-title">Two containers on two Docker networks, which cannot reach each other</title>
+<style id="diagram-703-nc-isolated-diagram-styles">
+svg.diagram { font-family: 'PT Sans', Helvetica, Arial, sans-serif; }
+svg.diagram .lane-heading { font-size: 24px; font-weight: 700; fill: #000; text-anchor: middle; }
+svg.diagram .boundary line { stroke: #000; stroke-width: 5; stroke-dasharray: 14 12; }
+svg.diagram .cloud path { fill: #fff; stroke: #aaa; stroke-width: 2; }
+svg.diagram .cloud text { font-size: 15px; fill: #666; text-anchor: middle; }
+svg.diagram .process rect { fill: #f9505a; stroke: #c93a43; stroke-width: 1; }
+svg.diagram .process text { fill: #fff; text-anchor: middle; }
+svg.diagram .process .label { font-size: 16px; font-weight: 700; }
+svg.diagram .process .subtitle { font-size: 12px; font-style: italic; }
+svg.diagram .process .command { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; font-size: 12px; font-weight: 700; }
+svg.diagram .edge path { fill: none; stroke: #000; stroke-width: 1.25; }
+svg.diagram .edge.control path { stroke-dasharray: 3 4; }
+svg.diagram .edge text { font-size: 14px; fill: #000; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 8px; stroke-linejoin: round; }
+svg.diagram .edge text.beside { text-anchor: end; }
+svg.diagram .edge text.start { text-anchor: start; }
+svg.diagram .socket path { fill: none; stroke: #000; stroke-width: 1.5; stroke-linecap: round; }
+svg.diagram .process .socket text, svg.diagram .socket text { font-size: 14px; fill: #000; text-anchor: end; }
+svg.diagram .group rect { fill: #edf5fd; stroke: #6aa5dc; stroke-width: 1.25; }
+svg.diagram .group text { font-size: 15px; font-weight: 700; fill: #2368a8; }
+svg.diagram .block path { fill: none; stroke: #d62828; stroke-width: 3; stroke-linecap: round; }
+svg.diagram .marker-comm { fill: #000; }
+svg.diagram .marker-control { fill: #fff; stroke: #000; stroke-width: 1.25; }
+svg.diagram .legend .frame { fill: none; stroke: #999; stroke-dasharray: 2 2; }
+svg.diagram .legend .title { font-size: 18px; font-style: italic; text-anchor: middle; }
+svg.diagram .legend .entry { font-size: 12px; text-anchor: end; }
+</style><style class="diagram-motion">/* The steps of a diagram: what they hide, show and move, in a deck and in a
+page alike. The generator copies this file into every diagram it generates,
+after the diagram's own look, so that an included diagram needs no stylesheet
+of the site's. The motion script and the page stepper only change classes.
+A diagram is "fully drawn" when no step is reached: what was drawn in the
+file, without what only a step shows. That is the state a page opens with,
+the one a deck prints, and the one shown without JavaScript. */
+/* --- At rest ------------------------------------------------------------- */
+svg.diagram .prompt,
+svg.diagram .process .cog {
+display: none;
+}
+svg.diagram .process rect.glow {
+fill: #fff;
+stroke: none;
+opacity: 0;
+}
+svg.diagram .process .cog path {
+fill: #fff;
+fill-rule: evenodd;
+stroke: none;
+}
+/* Waiting for an answer: a still clock, where the cog turns while working. */
+svg.diagram .process .clock :is(circle, path) {
+fill: none;
+stroke: #fff;
+stroke-width: 1.5;
+stroke-linecap: round;
+stroke-linejoin: round;
+}
+/* Travelling data exists only while it travels. */
+svg.diagram .overlay:not(.visible) {
+display: none;
+}
+/* Transient: shown from its step until it is torn down, but not when fully
+drawn, such as a command that has finished by the end of the story. */
+svg.diagram .transient:not(.visible) {
+display: none;
+}
+/* A detail: shown while the diagram is explained, in a page stepping through it
+or in a deck, but left out of the fully drawn diagram, at rest and in print,
+since students are not expected to draw it. */
+svg.diagram .detail {
+display: none;
+}
+.diagram-figure:is(.stepping, .in-deck:not(.printed)) svg.diagram .detail {
+display: inline;
+}
+/* The other way round: only in the fully drawn diagram, and hidden while
+stepping through it, such as what no step of the story shows. */
+.diagram-figure:is(.stepping, .in-deck:not(.printed)) svg.diagram .at-rest {
+display: none;
+}
+/* A short-lived process, and the control edge that started it, only while
+their step is the current one. */
+svg.diagram .passing:not(.current-fragment) {
+opacity: 0;
+visibility: hidden;
+}
+/* --- Typing -------------------------------------------------------------- */
+/* The typed text and the cursor are placed after the prompt in characters of
+the monospace font, whichever one shows them. */
+svg.diagram .prompt text,
+svg.diagram .process .prompt text,
+svg.diagram .prompt-line text {
+font-family:
+ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+'Courier New', monospace;
+font-size: 12px;
+font-weight: 700;
+fill: #000;
+text-anchor: start;
+}
+svg.diagram .prompt .typed,
+svg.diagram .prompt .cursor {
+transform: translateX(calc(var(--at, 0) * 1ch));
+}
+svg.diagram .prompt .cursor {
+display: none;
+}
+/* --- Folding ------------------------------------------------------------- */
+/* Until the fold, each folded process shows its own label, and the edges
+between them are drawn; after it, the stack's label. The motion script moves
+the processes and sets `unfolded`. */
+svg.diagram .process .own {
+opacity: 0;
+transition: opacity 0.4s;
+}
+svg.diagram.unfolded .process .own {
+opacity: 1;
+}
+svg.diagram .process .stack-label {
+transition: opacity 0.4s;
+}
+svg.diagram.unfolded .process .stack-label {
+opacity: 0;
+}
+svg.diagram .folds-away path {
+opacity: 0;
+transition: opacity 0.4s;
+}
+svg.diagram.unfolded .folds-away path {
+opacity: 1;
+}
+/* --- Data ---------------------------------------------------------------- */
+/* A trip in two clicks: to the middle, where it waits, then the rest of the
+way. Along the edge from --from to --to, which run backwards when it travels
+against the arrow. */
+svg.diagram .packet path {
+fill: #1f6feb;
+stroke: #1f6feb;
+stroke-width: 3;
+stroke-linejoin: round;
+}
+/* A signal, red where data is blue. */
+svg.diagram .packet.signal path {
+fill: #cf222e;
+stroke: #cf222e;
+}
+svg.diagram .packet text {
+fill: #fff;
+font-size: 13px;
+font-weight: 700;
+text-anchor: middle;
+}
+svg.diagram .packet .leg {
+offset-rotate: 0deg;
+offset-distance: 50%;
+}
+/* The second click must not hide the data before it is reached. */
+svg.diagram .packet .leg.fragment {
+opacity: 1;
+visibility: inherit;
+}
+svg.diagram .packet .leg.fragment.visible {
+offset-distance: var(--to);
+opacity: 0;
+}
+/* In one click: gone once the next step is reached. */
+svg.diagram .packet.whole.visible:not(.current-fragment) .leg:not(.visible) {
+animation: none;
+opacity: 0;
+}
+/* Nor does the second half of a trip outlive its step, such as a slow one cut
+short by a click. */
+svg.diagram .packet .leg.fragment.visible:not(.current-fragment) {
+animation: none;
+opacity: 0;
+}
+/* A part of the drawing a diagram becomes, arrived: drawn as that drawing
+draws it, which reveal.js's `will-change` on its steps would not, keeping it
+on a layer of its own. */
+svg.diagram .arrive.visible {
+/* Important: reveal.js's rules for fragments are more specific. */
+will-change: auto !important;
+}
+/* --- Torn down ----------------------------------------------------------- */
+/* Gone from a step on, such as a session closing; the fully drawn diagram still
+shows it. The motion script sets `gone`. */
+svg.diagram .gone {
+/* Important: reveal.js's rules for visible fragments are more specific. */
+opacity: 0 !important;
+visibility: hidden !important;
+transition:
+opacity 0.6s,
+visibility 0s 0.6s !important;
+}
+/* --- Motion -------------------------------------------------------------- */
+@media screen and (prefers-reduced-motion: no-preference) {
+/* A connection draws itself from the side that opened it: the path's length
+is 1 (`pathLength`), whatever its shape. */
+svg.diagram .draw-on.visible path {
+stroke-dasharray: 1 1;
+animation: diagram-draw 0.7s ease-out var(--delay, 0s) both;
+}
+/* Its label arrives with the line, not before. */
+svg.diagram .draw-on.visible text {
+animation: diagram-fade-in 0.3s ease-out calc(var(--delay, 0s) + 0.5s) both;
+}
+/* A control edge appears, then the process it starts. */
+svg.diagram .fade-on.visible {
+animation: diagram-fade-in 0.4s ease-out var(--delay, 0s) both;
+}
+/* A part of the drawing a diagram becomes, once the rest is in place. The
+animation lets go of it once over, so that it is then drawn exactly as in
+that drawing. */
+svg.diagram .arrive.visible {
+animation: diagram-fade-in 0.4s ease-out var(--delay, 0s) backwards;
+}
+/* The cursor types, then disappears on Enter. */
+svg.diagram :is(.spawn, .input).visible .prompt .cursor {
+display: inline;
+animation:
+diagram-cursor-move var(--type) steps(var(--chars), end) var(--t0) both,
+diagram-cursor-blink 0.5s step-end infinite,
+diagram-cursor-off 0.01s var(--enter) both;
+}
+/* Typed at a shell's prompt or into an application, which clears on Enter. */
+svg.diagram :is(.spawn, .input).visible .prompt {
+display: inline;
+animation: diagram-cursor-off 0.01s var(--enter) both;
+}
+svg.diagram :is(.spawn, .input).visible .prompt .typed {
+animation: diagram-type var(--type) steps(var(--chars), end) var(--t0) both;
+}
+/* The process starts: its box, its text, then its listening port. */
+svg.diagram :is(.spawn, .child).visible &gt; rect:not(.glow) {
+transform-box: fill-box;
+transform-origin: center;
+animation: diagram-box-in 0.35s ease-out var(--launch) both;
+}
+svg.diagram :is(.spawn, .child).visible &gt; text {
+animation: diagram-fade-in 0.3s ease-out var(--launch) both;
+}
+svg.diagram :is(.spawn, .child).visible .socket {
+animation: diagram-fade-in 0.3s ease-out calc(var(--launch) + 0.4s) both;
+}
+/* A container's badge arrives with the box it sits on. */
+svg.diagram :is(.spawn, .child).visible &gt; .badge {
+animation: diagram-fade-in 0.3s ease-out var(--launch) both;
+}
+/* A process working while its step is the current one: its box brightens
+three times while a cog turns in its top right corner, then both settle,
+the cog slowing to a stop as the last pulse ends. A still cog means
+settings, so it fades out as it stops. */
+svg.diagram .process:has(&gt; .pulse.current-fragment) &gt; .glow {
+animation: diagram-glow 0.8s ease-in-out 3;
+}
+svg.diagram .process:has(&gt; .pulse.current-fragment) .cog {
+display: inline;
+animation: diagram-fade-out 0.3s ease-in 2.3s both;
+}
+svg.diagram .process:has(&gt; .pulse.current-fragment) .cog path {
+transform-box: fill-box;
+transform-origin: center;
+animation: diagram-spin 2.4s cubic-bezier(0.3, 0.5, 0.5, 1) both;
+}
+/* In the step that starts it, once it has appeared. */
+svg.diagram .process:has(&gt; .pulse.starting.current-fragment) &gt; .glow,
+svg.diagram .process:has(&gt; .pulse.starting.current-fragment) .cog path {
+animation-delay: var(--launch);
+}
+svg.diagram .process:has(&gt; .pulse.starting.current-fragment) .cog {
+animation:
+diagram-fade-in 0.3s ease-out var(--launch) both,
+diagram-fade-out 0.3s ease-in calc(var(--launch) + 2.3s) forwards;
+}
+svg.diagram .packet.visible .leg:not(.visible) {
+animation: diagram-leg-1 0.9s ease-in-out both;
+}
+svg.diagram .packet.whole.visible .leg:not(.visible) {
+animation: diagram-trip 1.8s ease-in-out both;
+}
+svg.diagram .packet.visible .leg.visible {
+animation: diagram-leg-2 1.6s ease-in-out both;
+}
+/* Heavy data, such as the hundreds of files of node_modules, is slower. */
+svg.diagram .packet.heavy.visible .leg:not(.visible) {
+animation-duration: 2.7s;
+}
+svg.diagram .packet.heavy.visible .leg.visible {
+animation-duration: 4.8s;
+}
+svg.diagram .packet.heavy.whole.visible .leg:not(.visible) {
+animation-duration: 6s;
+}
+/* A short-lived process works once started, then exits after a moment to
+read it: its box and its edge fade out. No transition into its step:
+Firefox would hold the box at the start of the transition, transparent,
+while its exit animation waits to begin. */
+svg.diagram .process.passing.current-fragment,
+svg.diagram .edge.passing.current-fragment {
+transition: none;
+}
+svg.diagram .passing.current-fragment &gt; .glow {
+animation: diagram-glow 0.8s ease-in-out var(--work) 3;
+}
+svg.diagram .passing.current-fragment .cog {
+display: inline;
+animation: diagram-fade-out 0.3s ease-in calc(var(--work) + 2.3s) both;
+}
+svg.diagram .passing.current-fragment .cog path {
+transform-box: fill-box;
+transform-origin: center;
+animation: diagram-spin 2.4s cubic-bezier(0.3, 0.5, 0.5, 1) var(--work) both;
+}
+svg.diagram .process.passing.current-fragment {
+animation: diagram-exit 0.8s ease-in calc(var(--work) + 3.9s) forwards;
+}
+svg.diagram .edge.passing.current-fragment {
+animation:
+diagram-fade-in 0.4s ease-out var(--delay, 0s) both,
+diagram-exit 0.8s ease-in calc(var(--work) + 3.9s) forwards;
+}
+/* A process starts waiting as its request sets off. */
+svg.diagram .clock.visible {
+animation: diagram-fade-in 0.4s ease-out 0.2s both;
+}
+/* Shown once the data that brings it has arrived. */
+svg.diagram .arrives.visible {
+animation: diagram-fade-in 0.2s ease-out 1.1s both;
+}
+}
+@keyframes diagram-draw {
+/* The arrowhead waits for the line to reach it. */
+from {
+stroke-dashoffset: 1;
+marker-end: none;
+}
+99% {
+marker-end: none;
+}
+to {
+stroke-dashoffset: 0;
+}
+}
+@keyframes diagram-leg-1 {
+from {
+offset-distance: var(--from);
+opacity: 0;
+}
+20% {
+opacity: 1;
+}
+to {
+offset-distance: 50%;
+opacity: 1;
+}
+}
+/* Delivered: it sits on the box a moment, then fades. */
+@keyframes diagram-leg-2 {
+from {
+offset-distance: 50%;
+opacity: 1;
+}
+55% {
+offset-distance: var(--to);
+opacity: 1;
+}
+80% {
+opacity: 1;
+}
+to {
+offset-distance: var(--to);
+opacity: 0;
+}
+}
+@keyframes diagram-trip {
+from {
+offset-distance: var(--from);
+opacity: 0;
+}
+10% {
+opacity: 1;
+}
+60% {
+offset-distance: var(--to);
+opacity: 1;
+}
+85% {
+opacity: 1;
+}
+to {
+offset-distance: var(--to);
+opacity: 0;
+}
+}
+@keyframes diagram-cursor-move {
+from {
+transform: translateX(calc(var(--at, 0) * 1ch));
+}
+to {
+transform: translateX(calc((var(--at, 0) + var(--chars)) * 1ch));
+}
+}
+@keyframes diagram-cursor-blink {
+50% {
+opacity: 0;
+}
+}
+@keyframes diagram-cursor-off {
+to {
+visibility: hidden;
+}
+}
+@keyframes diagram-type {
+from {
+clip-path: inset(0 100% 0 0);
+}
+to {
+clip-path: inset(0);
+}
+}
+@keyframes diagram-box-in {
+from {
+opacity: 0;
+transform: scale(0.8, 0.5);
+}
+to {
+opacity: 1;
+transform: none;
+}
+}
+@keyframes diagram-fade-in {
+from {
+opacity: 0;
+}
+}
+@keyframes diagram-glow {
+50% {
+opacity: 0.3;
+}
+}
+@keyframes diagram-spin {
+to {
+transform: rotate(1turn);
+}
+}
+@keyframes diagram-fade-out {
+to {
+opacity: 0;
+}
+}
+@keyframes diagram-exit {
+from {
+opacity: 1;
+}
+to {
+opacity: 0;
+}
+}
+/* --- Around the diagram -------------------------------------------------- */
+/* Drawn for a white background, in a dark page and on a slide alike. */
+.diagram-figure .diagram-canvas {
+background: #fff;
+border-radius: 8px;
+padding: 8px;
+}
+.diagram-figure svg.diagram {
+display: block;
+width: 100%;
+height: auto;
+}
+/* A deck hides the legend, the teacher being there to explain, except in
+print, which shows the diagram fully drawn. */
+.diagram-figure.in-deck:not(.printed) .legend {
+display: none;
+}
+.diagram-figure.in-deck svg.diagram {
+max-height: 520px;
+}
+/* A slide of its own, marked `full-diagram`, makes the figure the whole window
+but for the strip of the logos and controls: the card is as large as the
+drawing's proportions allow in it, which the deck gives as --diagram-aspect,
+since CSS cannot read a view box. The drawing's own margin is the card's
+padding. */
+section.full-diagram .diagram-figure.in-deck {
+container-type: size;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+section.full-diagram .diagram-figure.in-deck .diagram-canvas {
+padding: 0;
+width: min(100cqw, 100cqh * var(--diagram-aspect, 2));
+}
+section.full-diagram .diagram-figure.in-deck svg.diagram {
+max-height: none;
+}
+/* A page stepping through the diagram does what reveal.js does in a deck:
+hides the steps not reached yet. The captions say what the legend would. */
+.diagram-figure.stepping svg.diagram .fragment {
+transition: opacity 0.2s;
+}
+.diagram-figure.stepping svg.diagram .fragment:not(.visible):not(.leg) {
+opacity: 0;
+visibility: hidden;
+}
+.diagram-figure.stepping .legend {
+display: none;
+}
+/* The page's controls, in whatever colours the page is in. */
+.diagram-figure .diagram-caption {
+margin: 0.5em 0.25em 0;
+}
+.diagram-figure .diagram-controls {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 0.5em;
+margin-top: 0.5em;
+}
+.diagram-figure .diagram-controls button {
+font: inherit;
+font-size: 0.9em;
+color: inherit;
+background: color-mix(in srgb, currentColor 8%, transparent);
+border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+border-radius: 6px;
+padding: 0.2em 0.75em;
+cursor: pointer;
+}
+.diagram-figure .diagram-controls button:hover:not(:disabled) {
+background: color-mix(in srgb, currentColor 16%, transparent);
+border-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+.diagram-figure .diagram-controls button.primary:hover:not(:disabled) {
+background: #1a5fcc;
+border-color: #1a5fcc;
+}
+.diagram-figure .diagram-controls button:disabled {
+opacity: 0.4;
+cursor: default;
+}
+.diagram-figure .diagram-controls button.primary {
+background: #1f6feb;
+border-color: #1f6feb;
+color: #fff;
+}
+.diagram-figure .diagram-controls .counter {
+min-width: 7em;
+text-align: center;
+font-size: 0.9em;
+opacity: 0.7;
+}
+/* Printed fully drawn, with the caption that goes with it. */
+@media print {
+.diagram-figure .diagram-controls {
+display: none;
+}
+.diagram-figure .diagram-canvas {
+break-inside: avoid;
+}
+}
+</style>
+<defs id="diagram-703-nc-isolated-diagram-defs">
+<marker id="diagram-703-nc-isolated-arrow-comm" viewBox="0 0 12 8" refX="12" refY="4" markerWidth="12" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path class="marker-comm" d="M0,0 L12,4 L0,8 z"/>
+</marker>
+<marker id="diagram-703-nc-isolated-arrow-control" viewBox="-1 -1 14 10" refX="12" refY="4" markerWidth="14" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+<path class="marker-control" d="M0,0 L12,4 L0,8 z"/>
+</marker>
+<symbol id="diagram-703-nc-isolated-badge-container" viewBox="0 0 26 20">
+<rect x="1" y="1" width="24" height="18" rx="2" fill="#2496ed" stroke="#1569b3" stroke-width="1"/>
+<path d="M6.5,5 V15 M11,5 V15 M15.5,5 V15 M20,5 V15" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+</symbol>
+</defs>
+<g id="diagram-703-nc-isolated-lane-computer" class="lane"><text class="lane-heading" x="560" y="58">Your Computer</text></g>
+<g id="diagram-703-nc-isolated-boundary-internet" class="boundary">
+<line x1="1190" y1="48" x2="1190" y2="640"/>
+<line x1="1320" y1="48" x2="1320" y2="640"/>
+</g>
+<g id="diagram-703-nc-isolated-cloud-internet" class="cloud">
+<path d="M1223,96 a14,14 0 0 1 -2,-28 a20,20 0 0 1 34,-14 a18,18 0 0 1 32,8 a14,14 0 0 1 4,34 z"/>
+<text x="1255" y="80">Internet</text>
+</g>
+<g id="diagram-703-nc-isolated-group-net2-network" class="group">
+<rect x="280" y="470" width="360" height="150" rx="16"/>
+<text x="296" y="494">net2 (172.19.0.0/16)</text>
+</g>
+<g id="diagram-703-nc-isolated-group-net1-network" class="group">
+<rect x="740" y="470" width="360" height="150" rx="16"/>
+<text x="756" y="494">net1 (172.18.0.0/16)</text>
+</g>
+<g id="diagram-703-nc-isolated-node-terminal-1" class="process detail">
+<rect x="36" y="106" width="220" height="46" rx="8"/>
+</g>
+<g id="diagram-703-nc-isolated-node-shell-1" class="process detail">
+<rect x="40" y="110" width="220" height="46" rx="8"/>
+<text class="label" x="150" y="138">Terminal &amp; Shell</text>
+</g>
+<g id="diagram-703-nc-isolated-node-docker-cli-1" class="fragment spawn process transient" data-fragment-index="0" style="--chars: 71; --t0: 0.3s; --type: 2s; --enter: 2.7s; --launch: 3.3s"><g class="prompt" style="--at: 3"><text class="sign" x="46" y="174">$&gt;</text><text class="typed" x="46" y="174">docker run --name nc-server --network net1 --rm -it isolation-demo bash</text><text class="cursor" x="46" y="174">█</text></g>
+<rect x="40" y="200" width="280" height="46" rx="8"/>
+<text class="label" x="180" y="220">Docker CLI</text>
+<text class="command" x="180" y="236" data-typed="docker run --name nc-server --network net1 --rm -it isolation-demo bash">docker run … --network net1 … bash</text>
+</g>
+<g id="diagram-703-nc-isolated-node-terminal-2" class="process detail">
+<rect x="36" y="296" width="220" height="46" rx="8"/>
+</g>
+<g id="diagram-703-nc-isolated-node-shell-2" class="process detail">
+<rect x="40" y="300" width="220" height="46" rx="8"/>
+<text class="label" x="150" y="328">Terminal &amp; Shell</text>
+</g>
+<g id="diagram-703-nc-isolated-node-docker-cli-2" class="fragment spawn process transient" data-fragment-index="3" style="--chars: 71; --t0: 0.3s; --type: 2s; --enter: 2.7s; --launch: 3.3s"><g class="prompt" style="--at: 3"><text class="sign" x="46" y="364">$&gt;</text><text class="typed" x="46" y="364">docker run --name nc-client --network net2 --rm -it isolation-demo bash</text><text class="cursor" x="46" y="364">█</text></g>
+<rect x="40" y="390" width="280" height="46" rx="8"/>
+<text class="label" x="180" y="410">Docker CLI</text>
+<text class="command" x="180" y="426" data-typed="docker run --name nc-client --network net2 --rm -it isolation-demo bash">docker run … --network net2 … bash</text>
+</g>
+<g id="diagram-703-nc-isolated-node-dockerd" class="process">
+<rect x="620" y="200" width="180" height="46" rx="8"/>
+<text class="label" x="710" y="228">Docker Daemon</text>
+<g id="diagram-703-nc-isolated-socket-dockerd-docker-sock" class="socket detail">
+<path d="M620,216 L602,200 M620,230 L602,246"/>
+<text x="606" y="194">/var/run/docker.sock</text>
+</g>
+</g>
+<g id="diagram-703-nc-isolated-node-client-bash" class="fragment child process containerized" data-fragment-index="4" style="--launch: 1.7s">
+<rect x="336" y="536" width="240" height="46" rx="8"/>
+<text class="label" x="456" y="564">Bash</text>
+<use class="badge" href="#diagram-703-nc-isolated-badge-container" x="566" y="576" width="26" height="20"/>
+</g>
+<g id="diagram-703-nc-isolated-node-client-nc" class="fragment spawn process containerized" data-fragment-index="5" style="--chars: 18; --t0: 0.3s; --type: 1.44s; --enter: 2.14s; --launch: 2.34s"><g class="prompt" style="--at: 3"><text class="sign" x="46" y="364">$&gt;</text><text class="typed" x="46" y="364">nc 172.18.0.2 3000</text><text class="cursor" x="46" y="364">█</text></g>
+<rect x="340" y="540" width="240" height="46" rx="8"/>
+<text class="label" x="460" y="560">nc-client</text>
+<text class="command" x="460" y="576">nc 172.18.0.2 3000</text>
+<use class="badge" href="#diagram-703-nc-isolated-badge-container" x="566" y="576" width="26" height="20"/>
+<g class="fragment transient clock" data-fragment-index="6"><circle cx="567" cy="553" r="6.5"/><path d="M567,549 V553 H570"/></g></g>
+<g id="diagram-703-nc-isolated-node-server-bash" class="fragment child process containerized" data-fragment-index="1" style="--launch: 1.7s">
+<rect x="796" y="536" width="240" height="46" rx="8"/>
+<text class="label" x="916" y="564">Bash</text>
+<use class="badge" href="#diagram-703-nc-isolated-badge-container" x="1026" y="576" width="26" height="20"/>
+</g>
+<g id="diagram-703-nc-isolated-node-server-nc" class="fragment spawn process containerized" data-fragment-index="2" style="--chars: 10; --t0: 0.3s; --type: 0.8s; --enter: 1.5s; --launch: 1.7s"><g class="prompt" style="--at: 3"><text class="sign" x="46" y="174">$&gt;</text><text class="typed" x="46" y="174">nc -l 3000</text><text class="cursor" x="46" y="174">█</text></g>
+<rect x="800" y="540" width="240" height="46" rx="8"/>
+<text class="label" x="920" y="560">nc-server</text>
+<text class="command" x="920" y="576">nc -l 3000</text>
+<use class="badge" href="#diagram-703-nc-isolated-badge-container" x="1026" y="576" width="26" height="20"/>
+<g id="diagram-703-nc-isolated-socket-server-nc-3000" class="socket">
+<path d="M800,556 L782,540 M800,570 L782,586"/>
+<text x="786" y="534">3000</text>
+</g>
+</g>
+<g id="diagram-703-nc-isolated-edge-shell-1-docker-cli-1" class="fragment fade-on edge control transient" data-fragment-index="0" style="--delay: 2.7s">
+<path d="M240,156 V200" marker-end="url(#diagram-703-nc-isolated-arrow-control)"/>
+</g>
+<g id="diagram-703-nc-isolated-edge-shell-2-docker-cli-2" class="fragment fade-on edge control transient" data-fragment-index="3" style="--delay: 2.7s">
+<path d="M240,346 V390" marker-end="url(#diagram-703-nc-isolated-arrow-control)"/>
+</g>
+<g id="diagram-703-nc-isolated-edge-docker-cli-1-dockerd" class="fragment draw-on edge comm transient" data-fragment-index="0" style="--delay: 3.5s">
+<path d="M320,223 H620" marker-end="url(#diagram-703-nc-isolated-arrow-comm)" pathLength="1"/>
+</g>
+<g id="diagram-703-nc-isolated-edge-docker-cli-2-dockerd" class="fragment draw-on edge comm transient" data-fragment-index="3" style="--delay: 3.5s">
+<path d="M320,413 H570 Q590,413 590,393 V233 Q590,223 600,223 H620" marker-end="url(#diagram-703-nc-isolated-arrow-comm)" pathLength="1"/>
+</g>
+<g id="diagram-703-nc-isolated-edge-dockerd-server-bash" class="fragment fade-on edge control" data-fragment-index="1" style="--delay: 1.1s">
+<path d="M740,246 V450 Q740,460 750,460 H970 Q980,460 980,470 V536" marker-end="url(#diagram-703-nc-isolated-arrow-control)"/>
+</g>
+<g id="diagram-703-nc-isolated-edge-dockerd-client-bash" class="fragment fade-on edge control" data-fragment-index="4" style="--delay: 1.1s">
+<path d="M680,246 V450 Q680,460 670,460 H470 Q460,460 460,470 V536" marker-end="url(#diagram-703-nc-isolated-arrow-control)"/>
+</g>
+<g id="diagram-703-nc-isolated-edge-client-nc-server-nc" class="fragment draw-on edge comm blocked" data-fragment-index="5" style="--delay: 2.59s">
+<path d="M580,563 H650" pathLength="1"/>
+</g>
+<g id="diagram-703-nc-isolated-block-client-nc-server-nc" class="fragment block" data-fragment-index="6">
+<path d="M652,553 L672,573 M672,553 L652,573"/>
+</g>
+<g id="diagram-703-nc-isolated-legend" class="legend" transform="translate(830,-200)">
+<rect class="frame" x="32" y="292" width="308" height="190"/>
+<text class="title" x="186" y="318">Legend</text>
+<g class="process">
+<rect x="94" y="337" width="182" height="31" rx="6"/>
+<text class="label" x="185" y="358">Process</text>
+</g>
+<text class="entry" x="147" y="397">Communication</text>
+<g class="edge comm"><path d="M157,393 H320" marker-end="url(#diagram-703-nc-isolated-arrow-comm)"/></g>
+<text class="entry" x="147" y="419">Control</text>
+<g class="edge control"><path d="M157,415 H320" marker-end="url(#diagram-703-nc-isolated-arrow-control)"/></g>
+<text class="entry" x="147" y="441">Network Boundary</text>
+<g class="boundary"><line x1="157" y1="437" x2="322" y2="437"/></g>
+<text class="entry" x="147" y="465">Listening Port</text>
+<g class="process"><rect x="304" y="452" width="22" height="18" rx="3"/></g>
+<g class="socket"><path d="M304,457 L291,448 M304,465 L291,474"/></g>
+</g>
+<g id="diagram-703-nc-isolated-legend-docker" class="legend" transform="translate(830,-200)">
+<rect class="frame" x="32" y="482" width="308" height="92"/>
+<g class="process">
+<rect x="82" y="494" width="206" height="31" rx="6"/>
+<text class="label" x="185" y="515">Containerized Process</text>
+<use class="badge" href="#diagram-703-nc-isolated-badge-container" x="274" y="513" width="26" height="20"/>
+</g>
+<text class="entry" x="147" y="557">Docker Network</text>
+<g class="group"><rect x="157" y="543" width="165" height="20" rx="8"/></g>
+</g>
+<g class="overlay packet fragment whole" data-fragment-index="1"><g class="leg" style="offset-path: path('M320,223 H620'); --from: 0%; --to: 100%"><path d="M-43,-12 H33 L43,0 L33,12 H-43 Z"/><text x="-5" y="5">run bash</text></g></g><g class="overlay packet fragment whole" data-fragment-index="4"><g class="leg" style="offset-path: path('M320,413 H570 Q590,413 590,393 V233 Q590,223 600,223 H620'); --from: 0%; --to: 100%"><path d="M-43,-12 H33 L43,0 L33,12 H-43 Z"/><text x="-5" y="5">run bash</text></g></g></svg>
 </div>
-<p>Both containers are in different, isolated subnets managed by Docker. The
-<code>nc-client</code> container can only reach IP addresses in the <code>172.19.X.Y</code> subnet,
-while the <code>nc-server</code> container can only reach IP addresses in the <code>172.18.X.Y</code>
-subnet. This is why they cannot communicate with each other.</p>
+<template class="diagram-captions"><p data-caption="rest">In this diagram, the Docker daemon runs two containers, each on one of the networks you created, with its own subnet. Docker blocks the traffic between them: the connection the netcat of <code>nc-client</code> attempts never reaches that of <code>nc-server</code>.</p><p data-caption="0">Docker Desktop runs the Docker daemon, with the <code>isolation-demo</code> image you built and the <code>net1</code> and <code>net2</code> networks you created. Two terminals are open on your computer.</p><p data-caption="1">In your first terminal, you run <code>docker run</code> for the <code>nc-server</code> container. The Docker CLI connects to the Docker daemon’s local socket.</p><p data-caption="2">The Docker daemon runs Bash in the <code>nc-server</code> container, on the <code>net1</code> network. The Docker CLI stays attached: what you type goes to Bash.</p><p data-caption="3">You type <code>nc -l 3000</code>: Bash starts netcat, its child process, in the container, listening on port 3000.</p><p data-caption="4">In your second terminal, you run <code>docker run</code> for the <code>nc-client</code> container, whose Docker CLI also connects to the Docker daemon.</p><p data-caption="5">The Docker daemon runs Bash in the <code>nc-client</code> container, this time on the other network, <code>net2</code>.</p><p data-caption="6">You type <code>nc 172.18.0.2 3000</code>: netcat tries to connect to port 3000 at the address of <code>nc-server</code> on the <code>net1</code> network.</p><p data-caption="7">Docker blocks the traffic between its networks: the connection never reaches <code>nc-server</code>, and netcat waits.</p></template>
+</div>
+<p>Both containers are in different subnets, one for each Docker network. That
+alone would not stop them from communicating: going from one subnet to another is
+what routers are for, and both containers can reach the Internet, which is in
+neither subnet. They cannot communicate with each other because <strong>Docker blocks
+the traffic between its networks</strong>.</p>
+<h3 id="reach-a-container-by-its-name">Reach a container by its name<a href="#reach-a-container-by-its-name" aria-label="Link to heading 'Reach a container by its name'" data-heading-content="Reach a container by its name" class="anchor"></a></h3>
+<p>So far, you have had to look for the IP address of a container to connect to it.
+That is not very practical, as Docker may give it another address the next time
+you run it. On a network that you have created, you can use <strong>the name of the
+container</strong> instead.</p>
+<p>Leave the <code>nc-server</code> container running, with netcat listening on port 3000. Stop
+netcat in the <code>nc-client</code> container with <code>Ctrl-C</code> if it is still running, then
+run <code>exit</code> to stop the container.</p>
+<p>Run the <code>nc-client</code> container again, this time attaching it to the <code>net1</code>
+network, where the <code>nc-server</code> container is:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">run</span> <span class="l-variable-parameter">--name</span> <span class="l-variable-parameter">nc-client</span> <span class="l-variable-parameter">--network</span> <span class="l-variable-parameter">net1</span> <span class="l-variable-parameter">--rm</span> <span class="l-variable-parameter">-it</span> <span class="l-variable-parameter">isolation-demo</span> <span class="l-variable-parameter">bash</span></span></code></pre>
+<p>Use netcat to connect to the <code>nc-server</code> container by its name:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">nc</span> <span class="l-function-call">nc-server</span> <span class="l-number">3000</span></span></code></pre>
+<p>Type something in either terminal and press Enter. It should appear in the other
+terminal: the two containers are now in the same network, and can communicate
+again.</p>
+<p>Docker runs a <strong>DNS server</strong> for the networks you create. It knows the name of
+each container in the network, and translates it to the container’s current IP
+address. These names are the <code>DNSNames</code> you saw when you inspected the
+containers.</p>
+<p>This does not work on the default bridge network, where <code>DNSNames</code> was <code>null</code>.
+Stop netcat and exit the <code>nc-client</code> container, then run it once more without the
+<code>--network</code> option: netcat does not find the server.</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">nc</span> <span class="l-function-call">nc-server</span> <span class="l-number">3000</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">nc:</span> <span class="l-variable-parameter">getaddrinfo</span> <span class="l-variable-parameter">for</span> <span class="l-variable-parameter">host</span> <span class="l-string">&quot;nc-server&quot;</span> <span class="l-variable-parameter">port</span> <span class="l-variable-parameter">3000:</span> <span class="l-variable-parameter">Name</span> <span class="l-variable-parameter">or</span> <span class="l-variable-parameter">service</span> <span class="l-variable-parameter">not</span> <span class="l-variable-parameter">known</span></span></code></pre>
+<p>Stop both netcat containers by pressing <code>Ctrl-C</code> and then running <code>exit</code> in each
+terminal. You can also remove the networks:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">network</span> <span class="l-variable-parameter">rm</span> <span class="l-variable-parameter">net1</span> <span class="l-variable-parameter">net2</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">net1</span></span>
+<span class="l-line" data-line="3"><span class="l-function-call">net2</span></span></code></pre>
 <h3 id="automating-network-creation">Automating network creation<a href="#automating-network-creation" aria-label="Link to heading 'Automating network creation'" data-heading-content="Automating network creation" class="anchor"></a></h3>
 <p>You will generally want to create isolated networks for your applications in
 production for more isolation and thus increased security. You can do this
 manually as shown above, but it’s more common to automate this using Compose
-files. We will see how to do this when we learn about <a href="/2026/course/704-docker-compose/">Docker Compose</a> next.</p>
+files. We will see how to do this when we learn about <a href="/2026/course/705-docker-compose/">Docker Compose</a> later.</p>
 <h2 id="persistent-storage">Persistent storage<a href="#persistent-storage" aria-label="Link to heading 'Persistent storage'" data-heading-content="Persistent storage" class="anchor"></a></h2>
 <p>There are two main ways to persist data in Docker:</p>
 <ul>
@@ -522,16 +1933,18 @@ mounts and volumes.</p>
 <p>As you learned in the previous <a href="/2026/course/701-docker/">Docker</a> lesson, the file system of a container is a thin writable layer over its
 image’s read-only layers. This means that any data created or modified inside a
 container is lost when the container is removed.</p>
-<p>Let’s demonstrate this. Run a new container from the official <code>nginx</code> image:</p>
-<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">run</span> <span class="l-variable-parameter">-d</span> <span class="l-variable-parameter">--name</span> <span class="l-variable-parameter">web</span> <span class="l-variable-parameter">-p</span> <span class="l-variable-parameter">3000:80</span> <span class="l-variable-parameter">nginx:1.30</span></span></code></pre>
+<p>Let’s demonstrate this. Run a new container from the <code>isolation-demo</code> image. Like
+the official <code>nginx</code> image it is based on, it runs nginx when you do not specify
+a command:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">run</span> <span class="l-variable-parameter">-d</span> <span class="l-variable-parameter">--name</span> <span class="l-variable-parameter">web</span> <span class="l-variable-parameter">-p</span> <span class="l-variable-parameter">3000:80</span> <span class="l-variable-parameter">isolation-demo</span></span></code></pre>
 <div class="note note-more"><div class="title"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /><span>More information</span></div><div class="content"><p>The <code>-d</code> (or <code>--detach</code>) option runs the container in the background. The
 <code>--name</code> option gives the container a name for easier reference. The <code>-p</code> (or
 <code>--publish</code>) option maps port <code>3000</code> on the host machine to port <code>80</code> in the
 container.</p></div></div>
 <p>You should see this container running with <code>docker ps</code>:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">ps</span></span>
-<span class="l-line" data-line="2"><span class="l-function-call">CONTAINER</span> <span class="l-variable-parameter">ID</span>   <span class="l-variable-parameter">IMAGE</span>        <span class="l-variable-parameter">COMMAND</span>                  <span class="l-variable-parameter">CREATED</span>         <span class="l-variable-parameter">STATUS</span>        <span class="l-variable-parameter">PORTS</span>                                     <span class="l-variable-parameter">NAMES</span></span>
-<span class="l-line" data-line="3"><span class="l-function-call">b720d8b8d7d7</span>   <span class="l-variable-parameter">nginx:1.30</span>   <span class="l-string">&quot;/docker-entrypoint.…&quot;</span>   <span class="l-number">2</span> <span class="l-variable-parameter">seconds</span> <span class="l-variable-parameter">ago</span>   <span class="l-variable-parameter">Up</span> <span class="l-number">1</span> <span class="l-variable-parameter">second</span>   <span class="l-variable-parameter">0.0.0.0:3000-</span><span class="l-operator">&gt;</span><span class="l-string-special-path">80/tcp,</span> <span class="l-string">[::]:3000-</span><span class="l-operator">&gt;</span><span class="l-string-special-path">80/tcp</span>   <span class="l-string-special-path">web</span></span></code></pre>
+<span class="l-line" data-line="2"><span class="l-function-call">CONTAINER</span> <span class="l-variable-parameter">ID</span>   <span class="l-variable-parameter">IMAGE</span>            <span class="l-variable-parameter">COMMAND</span>                  <span class="l-variable-parameter">CREATED</span>         <span class="l-variable-parameter">STATUS</span>        <span class="l-variable-parameter">PORTS</span>                                     <span class="l-variable-parameter">NAMES</span></span>
+<span class="l-line" data-line="3"><span class="l-function-call">b720d8b8d7d7</span>   <span class="l-variable-parameter">isolation-demo</span>   <span class="l-string">&quot;/docker-entrypoint.…&quot;</span>   <span class="l-number">2</span> <span class="l-variable-parameter">seconds</span> <span class="l-variable-parameter">ago</span>   <span class="l-variable-parameter">Up</span> <span class="l-number">1</span> <span class="l-variable-parameter">second</span>   <span class="l-variable-parameter">0.0.0.0:3000-</span><span class="l-operator">&gt;</span><span class="l-string-special-path">80/tcp,</span> <span class="l-string">[::]:3000-</span><span class="l-operator">&gt;</span><span class="l-string-special-path">80/tcp</span>   <span class="l-string-special-path">web</span></span></code></pre>
 <p>Since you have published its main port, you should also be able to access this
 nginx server in your browser at <a href="http://localhost:3000" target="_blank" rel="noopener noreferrer">http://localhost:3000</a>:</p>
 <p><img src="./images/docker-nginx-ede38348f5830fa2c89d1cc00b0ce34a.png" alt="Docker nginx" /></p>
@@ -657,12 +2070,9 @@ a directory is requested: <code>index.html</code> or <code>index.htm</code>.</li
 <p>Great! You’ve found the HTML for the default nginx welcome page that you see in
 your browser:</p>
 <p><img src="./images/docker-nginx-ede38348f5830fa2c89d1cc00b0ce34a.png" alt="Docker nginx" /></p>
-<p>Now let’s modify this file to see what happens. Of course, Docker images are
-minimal, so you don’t even have a text editor installed by default. Install your
-favorite command line editor:</p>
-<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-variable">root</span><span class="l-function-call">@b720d8b8d7d7:/#</span> <span class="l-variable-parameter">apt</span> <span class="l-variable-parameter">update</span></span>
-<span class="l-line" data-line="2"><span class="l-variable">root</span><span class="l-function-call">@b720d8b8d7d7:/#</span> <span class="l-variable-parameter">apt</span> <span class="l-variable-parameter">install</span> <span class="l-variable-parameter">-y</span> <span class="l-variable-parameter">nano</span>  <span class="l-comment"># or vim</span></span></code></pre>
-<p>Now open the <code>index.html</code> file:</p>
+<p>Now let’s modify this file to see what happens. Docker images are minimal, so the
+official <code>nginx</code> image does not even have a text editor, but you added some to
+the <code>isolation-demo</code> image. Open the <code>index.html</code> file with your favorite one:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-variable">root</span><span class="l-function-call">@b720d8b8d7d7:/#</span> <span class="l-variable-parameter">nano</span> <span class="l-variable-parameter">/usr/share/nginx/html/index.html</span>  <span class="l-comment"># or vim</span></span></code></pre>
 <p>Modify this line:</p>
 <pre class="lumis"><code class="language-html" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-tag-delimiter">&lt;</span><span class="l-tag">h1</span><span class="l-tag-delimiter">&gt;</span><span class="l-markup-heading-1">Welcome to nginx!</span><span class="l-tag-delimiter">&lt;/</span><span class="l-tag">h1</span><span class="l-tag-delimiter">&gt;</span></span></code></pre>
@@ -698,14 +2108,14 @@ you should no longer be able to access it in your browser:</p>
 <p>Yay! The modified welcome message is still there. This is because the thin
 writable layer of the container is preserved when the container is stopped, so
 your changes are still there.</p>
-<p>Run a second container named <code>web2</code> based on the same official <code>nginx</code> image:</p>
-<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">run</span> <span class="l-variable-parameter">-d</span> <span class="l-variable-parameter">--name</span> <span class="l-variable-parameter">web2</span> <span class="l-variable-parameter">-p</span> <span class="l-variable-parameter">3001:80</span> <span class="l-variable-parameter">nginx:1.30</span></span></code></pre>
+<p>Run a second container named <code>web2</code> based on the same image:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">run</span> <span class="l-variable-parameter">-d</span> <span class="l-variable-parameter">--name</span> <span class="l-variable-parameter">web2</span> <span class="l-variable-parameter">-p</span> <span class="l-variable-parameter">3001:80</span> <span class="l-variable-parameter">isolation-demo</span></span></code></pre>
 <p>You should have two containers running, one exposed on port 3000 and the other
 on port 3001:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">ps</span></span>
-<span class="l-line" data-line="2"><span class="l-function-call">CONTAINER</span> <span class="l-variable-parameter">ID</span>   <span class="l-variable-parameter">IMAGE</span>        <span class="l-variable-parameter">COMMAND</span>                  <span class="l-variable-parameter">CREATED</span>          <span class="l-variable-parameter">STATUS</span>         <span class="l-variable-parameter">PORTS</span>                                     <span class="l-variable-parameter">NAMES</span></span>
-<span class="l-line" data-line="3"><span class="l-function-call">d85ff1b3ecf4</span>   <span class="l-variable-parameter">nginx:1.30</span>   <span class="l-string">&quot;/docker-entrypoint.…&quot;</span>   <span class="l-number">2</span> <span class="l-variable-parameter">minutes</span> <span class="l-variable-parameter">ago</span>    <span class="l-variable-parameter">Up</span> <span class="l-number">2</span> <span class="l-variable-parameter">minutes</span>   <span class="l-variable-parameter">0.0.0.0:3001-</span><span class="l-operator">&gt;</span><span class="l-string-special-path">80/tcp,</span> <span class="l-string">[::]:3001-</span><span class="l-operator">&gt;</span><span class="l-string-special-path">80/tcp</span>   <span class="l-string-special-path">web2</span></span>
-<span class="l-line" data-line="4"><span class="l-function-call">b720d8b8d7d7</span>   <span class="l-variable-parameter">nginx:1.30</span>   <span class="l-string">&quot;/docker-entrypoint.…&quot;</span>   <span class="l-number">49</span> <span class="l-variable-parameter">minutes</span> <span class="l-variable-parameter">ago</span>   <span class="l-variable-parameter">Up</span> <span class="l-number">3</span> <span class="l-variable-parameter">minutes</span>   <span class="l-variable-parameter">0.0.0.0:3000-</span><span class="l-operator">&gt;</span><span class="l-string-special-path">80/tcp,</span> <span class="l-string">[::]:3000-</span><span class="l-operator">&gt;</span><span class="l-string-special-path">80/tcp</span>   <span class="l-string-special-path">web</span></span></code></pre>
+<span class="l-line" data-line="2"><span class="l-function-call">CONTAINER</span> <span class="l-variable-parameter">ID</span>   <span class="l-variable-parameter">IMAGE</span>            <span class="l-variable-parameter">COMMAND</span>                  <span class="l-variable-parameter">CREATED</span>          <span class="l-variable-parameter">STATUS</span>         <span class="l-variable-parameter">PORTS</span>                                     <span class="l-variable-parameter">NAMES</span></span>
+<span class="l-line" data-line="3"><span class="l-function-call">d85ff1b3ecf4</span>   <span class="l-variable-parameter">isolation-demo</span>   <span class="l-string">&quot;/docker-entrypoint.…&quot;</span>   <span class="l-number">2</span> <span class="l-variable-parameter">minutes</span> <span class="l-variable-parameter">ago</span>    <span class="l-variable-parameter">Up</span> <span class="l-number">2</span> <span class="l-variable-parameter">minutes</span>   <span class="l-variable-parameter">0.0.0.0:3001-</span><span class="l-operator">&gt;</span><span class="l-string-special-path">80/tcp,</span> <span class="l-string">[::]:3001-</span><span class="l-operator">&gt;</span><span class="l-string-special-path">80/tcp</span>   <span class="l-string-special-path">web2</span></span>
+<span class="l-line" data-line="4"><span class="l-function-call">b720d8b8d7d7</span>   <span class="l-variable-parameter">isolation-demo</span>   <span class="l-string">&quot;/docker-entrypoint.…&quot;</span>   <span class="l-number">49</span> <span class="l-variable-parameter">minutes</span> <span class="l-variable-parameter">ago</span>   <span class="l-variable-parameter">Up</span> <span class="l-number">3</span> <span class="l-variable-parameter">minutes</span>   <span class="l-variable-parameter">0.0.0.0:3000-</span><span class="l-operator">&gt;</span><span class="l-string-special-path">80/tcp,</span> <span class="l-string">[::]:3000-</span><span class="l-operator">&gt;</span><span class="l-string-special-path">80/tcp</span>   <span class="l-string-special-path">web</span></span></code></pre>
 <p>Now visit both <a href="http://localhost:3000" target="_blank" rel="noopener noreferrer">http://localhost:3000</a> and
 <a href="http://localhost:3001" target="_blank" rel="noopener noreferrer">http://localhost:3001</a> in your browser. You should see
 the modified welcome message on port 3000, since it’s served by the <code>web</code>
@@ -733,7 +2143,7 @@ the <code>web</code> container do not affect the <code>web2</code> container, an
 <span class="l-line" data-line="7"><span class="l-function-call">web2</span></span></code></pre>
 <p>Now you haven’t just stopped the containers, you have also removed them. Re-run
 the <code>web</code> container with the same command as before:</p>
-<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">run</span> <span class="l-variable-parameter">-d</span> <span class="l-variable-parameter">--name</span> <span class="l-variable-parameter">web</span> <span class="l-variable-parameter">-p</span> <span class="l-variable-parameter">3000:80</span> <span class="l-variable-parameter">nginx:1.30</span></span></code></pre>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">run</span> <span class="l-variable-parameter">-d</span> <span class="l-variable-parameter">--name</span> <span class="l-variable-parameter">web</span> <span class="l-variable-parameter">-p</span> <span class="l-variable-parameter">3000:80</span> <span class="l-variable-parameter">isolation-demo</span></span></code></pre>
 <p>Visit <a href="http://localhost:3000" target="_blank" rel="noopener noreferrer">http://localhost:3000</a> in your browser again:</p>
 <p><img src="./images/docker-nginx-ede38348f5830fa2c89d1cc00b0ce34a.png" alt="Docker nginx" /></p>
 <p>You are seeing the original welcome message again. This is because when you
@@ -756,12 +2166,13 @@ new containers from that image, where the changes will be present.</p>
 you’ve previously seen. It is a good way to persist:</p>
 <ul>
 <li>The code of an application that you intend to containerize (e.g. the code of
-the FibScale application you copied with a <code>COPY</code> instruction in the
+the Brewscale application you copied with a <code>COPY</code> instruction in the
 Dockerfile).</li>
-<li>Dependencies required by that application (e.g. the Ruby gems that you
-installed for the FibScale application with the <code>bundle install</code> command).</li>
+<li>Dependencies required by that application (e.g. the libraries that Maven
+downloaded when you built Brewscale with the <code>mvn package</code> command).</li>
 <li>System packages and libraries required by that application (e.g. the base
-Ubuntu image and any additional packages you might install with <code>apt</code>).</li>
+Ubuntu image and any additional packages you might install with <code>apt</code>, such as
+the tools of the <code>isolation-demo</code> image).</li>
 </ul>
 <p>All of these are things that you want to bake into Docker images so that new
 containers can be started from those images with the basics already in place.
@@ -814,17 +2225,17 @@ the following content:</p>
 <p>You should now have a directory with an <code>index.html</code> file in it:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">ls</span></span>
 <span class="l-line" data-line="2"><span class="l-function-call">index.html</span></span></code></pre>
-<p>Now run a new <code>web</code> container
-Now run a new container from the official <code>nginx</code> image, this time using the
+<p>Now run a new <code>web</code> container from the <code>isolation-demo</code> image, this time using the
 <code>-v</code> (or <code>--volume</code>) option to create a bind mount that mounts the current
 directory from the host machine into the container at the path
 <code>/usr/share/nginx/html</code>, where nginx serves its static files from:</p>
-<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">run</span> <span class="l-variable-parameter">-d</span> <span class="l-variable-parameter">--name</span> <span class="l-variable-parameter">web</span> <span class="l-variable-parameter">-p</span> <span class="l-variable-parameter">3000:80</span> <span class="l-variable-parameter">-v</span> <span class="l-string">&quot;<span class="l-punctuation-special">$</span><span class="l-variable-builtin">PWD</span>:/usr/share/nginx/html&quot;</span> <span class="l-variable-parameter">nginx:1.30</span></span></code></pre>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">run</span> <span class="l-variable-parameter">-d</span> <span class="l-variable-parameter">--name</span> <span class="l-variable-parameter">web</span> <span class="l-variable-parameter">-p</span> <span class="l-variable-parameter">3000:80</span> <span class="l-variable-parameter">-v</span> <span class="l-string">&quot;<span class="l-punctuation-special">$</span><span class="l-variable-builtin">PWD</span>:/usr/share/nginx/html&quot;</span> <span class="l-variable-parameter">isolation-demo</span></span></code></pre>
 <p>The new <code>-v</code> (or <code>--volume</code>) option creates a <strong>bind mount</strong> from the current
 directory on the host machine to the <code>/usr/share/nginx/html</code> directory inside
 the container (expressed as <code>&lt;host-path&gt;:&lt;container-path&gt;</code>).</p>
-<div class="note note-more"><div class="title"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /><span>More information</span></div><div class="content"><p>The <code>$PWD</code> environment variable, meaning <strong>p</strong>rint <strong>w</strong>orking <strong>d</strong>irectory,
-contains the absolute path of the current directory on a Unix system.</p></div></div>
+<div class="note note-more"><div class="title"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /><span>More information</span></div><div class="content"><p>The <code>$PWD</code> environment variable, named after the <code>pwd</code> command (<strong>p</strong>rint
+<strong>w</strong>orking <strong>d</strong>irectory), contains the absolute path of the current directory
+on a Unix system.</p></div></div>
 <p>Visit <a href="http://localhost:3000" target="_blank" rel="noopener noreferrer">http://localhost:3000</a> in your browser and you
 should see the welcome page you just created:</p>
 <p><img src="./images/docker-nginx-bind-mount-966550fa4b321495e0a30a85758e8152.png" alt="Docker nginx bind mount" /></p>
@@ -834,10 +2245,7 @@ you created, which is located on your host machine.</p>
 <p>Run a shell session inside the running <code>web</code> container:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-builtin">exec</span> <span class="l-variable-parameter">-it</span> <span class="l-variable-parameter">web</span> <span class="l-variable-parameter">/bin/bash</span></span></code></pre>
 <p>Your prompt should have changed to reflect that you are now inside the
-container. Install your favorite command line editor again (remember, this is a
-brand new container):</p>
-<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-variable">root</span><span class="l-function-call">@556448e19250:/#</span> <span class="l-variable-parameter">apt</span> <span class="l-variable-parameter">update</span></span>
-<span class="l-line" data-line="2"><span class="l-variable">root</span><span class="l-function-call">@556448e19250:/#</span> <span class="l-variable-parameter">apt</span> <span class="l-variable-parameter">install</span> <span class="l-variable-parameter">-y</span> <span class="l-variable-parameter">nano</span>  <span class="l-comment"># or vim</span></span></code></pre>
+container.</p>
 <p>Edit the <code>index.html</code> file in the container:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-variable">root</span><span class="l-function-call">@556448e19250:/#</span> <span class="l-variable-parameter">nano</span> <span class="l-variable-parameter">/usr/share/nginx/html/index.html</span>  <span class="l-comment"># or vim</span></span></code></pre>
 <p>Modify this line:</p>
@@ -908,7 +2316,7 @@ containers (including stopped ones):</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">ps</span> <span class="l-variable-parameter">-a</span></span>
 <span class="l-line" data-line="2"><span class="l-function-call">CONTAINER</span> <span class="l-variable-parameter">ID</span>   <span class="l-variable-parameter">IMAGE</span>     <span class="l-variable-parameter">COMMAND</span>   <span class="l-variable-parameter">CREATED</span>   <span class="l-variable-parameter">STATUS</span>    <span class="l-variable-parameter">PORTS</span>     <span class="l-variable-parameter">NAMES</span></span>
 <span class="l-line" data-line="3"><span class="l-function-call">...</span></span></code></pre>
-<div class="note note-tip"><div class="title"><img class="emoji" src="/2026/assets/emoji/1f48e-5a8d9af8b5b3922097b2cccfce844630.svg" alt="💎" width="20" height="20" /><span>Tip</span></div><div class="content"><p>You might see container from previous Docker experiments in the list, but the
+<div class="note note-tip"><div class="title"><img class="emoji" src="/2026/assets/emoji/1f48e-5a8d9af8b5b3922097b2cccfce844630.svg" alt="💎" width="20" height="20" /><span>Tip</span></div><div class="content"><p>You might see containers from previous Docker experiments in the list, but the
 <code>web</code> container you just removed should no longer be there.</p></div></div>
 <p>Visit <a href="http://localhost:3000" target="_blank" rel="noopener noreferrer">http://localhost:3000</a> in your browser again. You
 should no longer be able to access the nginx server, since the container has
@@ -916,7 +2324,7 @@ been removed:</p>
 <p><img src="./images/docker-nginx-connection-refused-da139f29dc8a63eea8b3f1bb168d115c.png" alt="Docker nginx connection refused" /></p>
 <p>Re-run the <code>web</code> container with the same command as before, including the bind
 mount:</p>
-<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">run</span> <span class="l-variable-parameter">-d</span> <span class="l-variable-parameter">--name</span> <span class="l-variable-parameter">web</span> <span class="l-variable-parameter">-p</span> <span class="l-variable-parameter">3000:80</span> <span class="l-variable-parameter">-v</span> <span class="l-string">&quot;<span class="l-punctuation-special">$</span><span class="l-variable-builtin">PWD</span>:/usr/share/nginx/html&quot;</span> <span class="l-variable-parameter">nginx:1.30</span></span></code></pre>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">run</span> <span class="l-variable-parameter">-d</span> <span class="l-variable-parameter">--name</span> <span class="l-variable-parameter">web</span> <span class="l-variable-parameter">-p</span> <span class="l-variable-parameter">3000:80</span> <span class="l-variable-parameter">-v</span> <span class="l-string">&quot;<span class="l-punctuation-special">$</span><span class="l-variable-builtin">PWD</span>:/usr/share/nginx/html&quot;</span> <span class="l-variable-parameter">isolation-demo</span></span></code></pre>
 <p>Visit <a href="http://localhost:3000" target="_blank" rel="noopener noreferrer">http://localhost:3000</a> in your browser again. You
 should still see the modified welcome message:</p>
 <p><img src="./images/docker-nginx-bind-mount-modified-again-6f542ddf0eda5bd7eefbfbf9714ec7ad.png" alt="Docker nginx bind mount modified again" /></p>
@@ -929,6 +2337,190 @@ layer. The data in the bind mount directory on the host machine remains intact.<
 layer, but with the same bind mount, the data in the bind mount directory is
 still there and accessible from the new container, since it exists on your host
 machine, independent of the container’s lifecycle.</p>
+<p>Stop and remove the <code>web</code> container one last time before moving on:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">rm</span> <span class="l-variable-parameter">-f</span> <span class="l-variable-parameter">web</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">web</span></span></code></pre>
+<h3 id="using-volumes">Using volumes<a href="#using-volumes" aria-label="Link to heading 'Using volumes'" data-heading-content="Using volumes" class="anchor"></a></h3>
+<p>A bind mount ties your container to a directory of the host machine, which you
+have to choose and look after. A <a href="https://docs.docker.com/engine/storage/volumes/" target="_blank" rel="noopener noreferrer">Docker volume</a> is also stored
+outside of the container, but <strong>Docker manages it for you</strong>: you only give it a
+name.</p>
+<p>Create a volume named <code>web-data</code>:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">volume</span> <span class="l-variable-parameter">create</span> <span class="l-variable-parameter">web-data</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">web-data</span></span></code></pre>
+<p>You can list the volumes on your machine with <code>docker volume ls</code>:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">volume</span> <span class="l-variable-parameter">ls</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">DRIVER</span>    <span class="l-variable-parameter">VOLUME</span> <span class="l-variable-parameter">NAME</span></span>
+<span class="l-line" data-line="3"><span class="l-keyword">local</span>     <span class="l-variable-parameter">web-data</span></span>
+<span class="l-line" data-line="4"><span class="l-function-call">...</span></span></code></pre>
+<div class="note note-tip"><div class="title"><img class="emoji" src="/2026/assets/emoji/1f48e-5a8d9af8b5b3922097b2cccfce844630.svg" alt="💎" width="20" height="20" /><span>Tip</span></div><div class="content"><p>You might see other volumes in the list, including some with a long hash for a
+name. Some images, like those of databases, ask Docker to create a volume
+whenever you run them without giving them one.</p></div></div>
+<p>Run a new <code>web</code> container, and mount the volume where nginx serves its static
+files from:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">run</span> <span class="l-variable-parameter">-d</span> <span class="l-variable-parameter">--name</span> <span class="l-variable-parameter">web</span> <span class="l-variable-parameter">-p</span> <span class="l-variable-parameter">3000:80</span> <span class="l-variable-parameter">-v</span> <span class="l-variable-parameter">web-data:/usr/share/nginx/html</span> <span class="l-variable-parameter">isolation-demo</span></span></code></pre>
+<p>It is the same <code>-v</code> (or <code>--volume</code>) option as before, but with the name of a
+volume instead of a path on the host machine (<code>&lt;volume-name&gt;:&lt;container-path&gt;</code>).</p>
+<div class="note note-more"><div class="title"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /><span>More information</span></div><div class="content"><p>You did not have to create the volume first. If there is no volume with that
+name, <code>docker run</code> creates it.</p></div></div>
+<p>Visit <a href="http://localhost:3000" target="_blank" rel="noopener noreferrer">http://localhost:3000</a> in your browser:</p>
+<p><img src="./images/docker-nginx-ede38348f5830fa2c89d1cc00b0ce34a.png" alt="Docker nginx" /></p>
+<p>This is nginx’s default welcome page, yet you have not put any file in the
+volume. When you mount an <strong>empty volume</strong> in a container, Docker first <strong>copies
+the image’s files into it</strong>: here, those in the <code>/usr/share/nginx/html</code>
+directory.</p>
+<div class="note note-more"><div class="title"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /><span>More information</span></div><div class="content"><p>Docker does not do this for bind mounts. If you mount an empty directory of your
+machine, the container sees an empty directory, and nginx has no page to serve:
+it responds with a <code>403 Forbidden</code> error.</p></div></div>
+<p>Run a shell session inside the running <code>web</code> container, and edit the
+<code>index.html</code> file:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-builtin">exec</span> <span class="l-variable-parameter">-it</span> <span class="l-variable-parameter">web</span> <span class="l-variable-parameter">/bin/bash</span></span>
+<span class="l-line" data-line="2"><span class="l-variable">root</span><span class="l-function-call">@8d1f6a3c27be:/#</span> <span class="l-variable-parameter">nano</span> <span class="l-variable-parameter">/usr/share/nginx/html/index.html</span>  <span class="l-comment"># or vim</span></span></code></pre>
+<p>Modify this line:</p>
+<pre class="lumis"><code class="language-html" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-tag-delimiter">&lt;</span><span class="l-tag">h1</span><span class="l-tag-delimiter">&gt;</span><span class="l-markup-heading-1">Welcome to nginx!</span><span class="l-tag-delimiter">&lt;/</span><span class="l-tag">h1</span><span class="l-tag-delimiter">&gt;</span></span></code></pre>
+<p>To this:</p>
+<pre class="lumis"><code class="language-html" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-tag-delimiter">&lt;</span><span class="l-tag">h1</span><span class="l-tag-delimiter">&gt;</span><span class="l-markup-heading-1">Welcome to nginx in a volume!</span><span class="l-tag-delimiter">&lt;/</span><span class="l-tag">h1</span><span class="l-tag-delimiter">&gt;</span></span></code></pre>
+<p>Exit the container:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-variable">root</span><span class="l-function-call">@8d1f6a3c27be:/#</span> <span class="l-variable-parameter">exit</span></span></code></pre>
+<p>Visit <a href="http://localhost:3000" target="_blank" rel="noopener noreferrer">http://localhost:3000</a> in your browser again. You
+should see the updated welcome message:</p>
+<p><img src="./images/dockerized-nginx-volume-storage-61aca02eaece3b01f3cc1cc32412eeb6.png" alt="Docker nginx volume modified" /></p>
+<p>Now stop and remove the <code>web</code> container, then run a new one with the same volume:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">rm</span> <span class="l-variable-parameter">-f</span> <span class="l-variable-parameter">web</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">web</span></span>
+<span class="l-line" data-line="3"></span>
+<span class="l-line" data-line="4">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">run</span> <span class="l-variable-parameter">-d</span> <span class="l-variable-parameter">--name</span> <span class="l-variable-parameter">web</span> <span class="l-variable-parameter">-p</span> <span class="l-variable-parameter">3000:80</span> <span class="l-variable-parameter">-v</span> <span class="l-variable-parameter">web-data:/usr/share/nginx/html</span> <span class="l-variable-parameter">isolation-demo</span></span></code></pre>
+<p>Visit <a href="http://localhost:3000" target="_blank" rel="noopener noreferrer">http://localhost:3000</a> in your browser again. You
+should still see the modified welcome message:</p>
+<p><img src="./images/dockerized-nginx-volume-storage-61aca02eaece3b01f3cc1cc32412eeb6.png" alt="Docker nginx volume modified" /></p>
+<p>The thin writable layer of the first container was deleted with it, but the
+volume was not. <strong>A volume exists independently of the containers that use it.</strong></p>
+<h4 id="where-is-the-data">Where is the data?<a href="#where-is-the-data" aria-label="Link to heading 'Where is the data?'" data-heading-content="Where is the data?" class="anchor"></a></h4>
+<p>Inspect the volume:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">volume</span> <span class="l-variable-parameter">inspect</span> <span class="l-variable-parameter">web-data</span></span>
+<span class="l-line" data-line="2"><span class="l-punctuation-bracket">[</span></span>
+<span class="l-line" data-line="3">    <span class="l-punctuation-bracket">{</span></span>
+<span class="l-line" data-line="4">        <span class="l-string">&quot;CreatedAt&quot;:</span> <span class="l-string">&quot;2026-12-07T10:07:00Z&quot;</span><span class="l-variable-parameter">,</span></span>
+<span class="l-line" data-line="5">        <span class="l-string">&quot;Driver&quot;:</span> <span class="l-string">&quot;local&quot;</span><span class="l-variable-parameter">,</span></span>
+<span class="l-line" data-line="6">        <span class="l-string">&quot;Labels&quot;:</span> <span class="l-variable-parameter">null,</span></span>
+<span class="l-line" data-line="7">        <span class="l-string">&quot;Mountpoint&quot;:</span> <span class="l-string">&quot;/var/lib/docker/volumes/web-data/_data&quot;</span><span class="l-variable-parameter">,</span></span>
+<span class="l-line" data-line="8">        <span class="l-string">&quot;Name&quot;:</span> <span class="l-string">&quot;web-data&quot;</span><span class="l-variable-parameter">,</span></span>
+<span class="l-line" data-line="9">        <span class="l-string">&quot;Options&quot;:</span> <span class="l-variable-parameter">null,</span></span>
+<span class="l-line" data-line="10">        <span class="l-string">&quot;Scope&quot;:</span> <span class="l-string">&quot;local&quot;</span></span>
+<span class="l-line" data-line="11">    <span class="l-punctuation-bracket">}</span></span>
+<span class="l-line" data-line="12"><span class="l-punctuation-bracket">]</span></span></code></pre>
+<p>The <code>Mountpoint</code> is the directory where Docker stores the data of the volume. On
+a Linux server, it is a directory of the server, which only <code>root</code> can access. On
+macOS or Windows, you will not find it on your machine: it is in the virtual
+machine in which Docker Desktop runs your containers.</p>
+<p>You do not need to go there yourself. You can see the files of a volume in the
+<strong>Volumes</strong> section of Docker Desktop:</p>
+<p><img src="./images/docker-desktop-volume-storage-55b6fb28e716b64db3528738eda14bef.png" alt="The files of the web-data volume in Docker Desktop" /></p>
+<h4 id="remove-a-volume">Remove a volume<a href="#remove-a-volume" aria-label="Link to heading 'Remove a volume'" data-heading-content="Remove a volume" class="anchor"></a></h4>
+<p>Docker refuses to remove a volume as long as a container uses it:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">volume</span> <span class="l-variable-parameter">rm</span> <span class="l-variable-parameter">web-data</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">Error</span> <span class="l-variable-parameter">response</span> <span class="l-variable-parameter">from</span> <span class="l-variable-parameter">daemon:</span> <span class="l-variable-parameter">remove</span> <span class="l-variable-parameter">web-data:</span> <span class="l-variable-parameter">volume</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">in</span> <span class="l-variable-parameter">use</span> <span class="l-variable-parameter">-</span> <span class="l-variable-parameter">[8d1f6a3c27be...]</span></span></code></pre>
+<p>Remove the container first, then the volume:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">rm</span> <span class="l-variable-parameter">-f</span> <span class="l-variable-parameter">web</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">web</span></span>
+<span class="l-line" data-line="3"></span>
+<span class="l-line" data-line="4">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">volume</span> <span class="l-variable-parameter">rm</span> <span class="l-variable-parameter">web-data</span></span>
+<span class="l-line" data-line="5"><span class="l-function-call">web-data</span></span></code></pre>
+<div class="callout callout-warning group/callout"><svg
+  class="icon"
+  xmlns="http://www.w3.org/2000/svg"
+  fill="none"
+  viewBox="0 0 24 24"
+  stroke-width="1.5"
+  stroke="currentColor"
+>
+  <path
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"
+  />
+</svg><div class="container"><div class="content"><p>Removing a volume permanently deletes the data in it. Docker does not ask for
+confirmation.</p></div></div></div>
+<h3 id="bind-mount-or-volume">Bind mount or volume?<a href="#bind-mount-or-volume" aria-label="Link to heading 'Bind mount or volume?'" data-heading-content="Bind mount or volume?" class="anchor"></a></h3>
+<p>Both keep data outside of the container, so that it is still there when you
+replace the container with a new one:</p>
+<table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="left">Bind mount</th>
+<th align="left">Volume</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Where is the data?</strong></td>
+<td align="left">In a directory of the host machine that you choose</td>
+<td align="left">In a place managed by Docker</td>
+</tr>
+<tr>
+<td align="left"><strong><code>-v</code> option</strong></td>
+<td align="left"><code>-v &lt;host-path&gt;:&lt;container-path&gt;</code></td>
+<td align="left"><code>-v &lt;volume-name&gt;:&lt;container-path&gt;</code></td>
+</tr>
+<tr>
+<td align="left"><strong>Use it for</strong></td>
+<td align="left">Files that you edit yourself, such as configuration</td>
+<td align="left">Data that the application writes, such as a database</td>
+</tr>
+<tr>
+<td align="left"><strong>You have used it</strong></td>
+<td align="left">To give its <code>locustfile.py</code> to <a href="/2026/course/512-brewscale-deployment/#run-locust-with-docker-desktop">Locust</a></td>
+<td align="left">In this demonstration</td>
+</tr>
+</tbody>
+</table>
+<p>You have already run a database in a container: the <code>guessit-db</code> container, when
+you <a href="/2026/course/205-guessit/#run-postgresql-with-docker-desktop">ran PostgreSQL with Docker Desktop</a> on your computer. You
+were told not to delete that container, or you would lose your database with it.
+With a named volume, you could have deleted it and run a new one with the same
+data.</p>
+<div class="note note-more"><div class="title"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /><span>More information</span></div><div class="content"><p>The documentation of an image says where to mount a volume. For the <code>postgres</code>
+image, it is in the <a href="https://hub.docker.com/_/postgres#pgdata" target="_blank" rel="noopener noreferrer"><code>PGDATA</code> section of its page on the Docker
+Hub</a>. Starting with version 18, it is <code>/var/lib/postgresql</code>:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">run</span> <span class="l-variable-parameter">-d</span> <span class="l-variable-parameter">--name</span> <span class="l-variable-parameter">db</span> <span class="l-variable-parameter">-e</span> <span class="l-variable-parameter">POSTGRES_PASSWORD=changeme</span> <span class="l-variable-parameter">-v</span> <span class="l-variable-parameter">db-data:/var/lib/postgresql</span> <span class="l-variable-parameter">postgres:18</span></span></code></pre></div></div>
+<h2 id="conclusion">Conclusion<a href="#conclusion" aria-label="Link to heading 'Conclusion'" data-heading-content="Conclusion" class="anchor"></a></h2>
+<p>The processes of a container are isolated from the rest of the machine, and you
+choose what to open:</p>
+<ul>
+<li><strong>Network</strong>: nothing outside of Docker can connect to a container, unless you
+<strong>publish a port</strong>. Containers can communicate with each other if they are in
+the same <strong>network</strong>, and on a network you create, they can find each other by
+name.</li>
+<li><strong>Files</strong>: a container has its own files, which are deleted with it. To keep
+data, store it outside of the container, in a <strong>bind mount</strong> or a <strong>volume</strong>.</li>
+</ul>
+<h2 id="appendix-dev-containers-are-not-a-sandbox">Appendix: dev containers are not a sandbox<a href="#appendix-dev-containers-are-not-a-sandbox" aria-label="Link to heading 'Appendix: dev containers are not a sandbox'" data-heading-content="Appendix: dev containers are not a sandbox" class="anchor"></a></h2>
+<p>A <a href="https://containers.dev" target="_blank" rel="noopener noreferrer">dev container</a> is a container you develop in. A file in the
+project describes the image and the tools to install in it, and an editor such as
+Visual Studio Code opens the project inside the container. Everyone who works on
+the project gets the same environment, without installing anything but Docker and
+the editor.</p>
+<p>It is tempting to conclude that a dev container also protects your computer from
+the code you run in it: a library you do not know, or an AI agent. But a container
+is only as isolated as you leave it, and <strong>to make a dev container convenient,
+the editor opens it for you</strong>. This is what Visual Studio Code does by default:</p>
+<ul>
+<li><strong>Your files</strong>: when you open a project of your computer in a dev container, its
+directory is a bind mount. Code in the container can modify or delete your real
+files, including a script that you later run outside of the container.</li>
+<li><strong>Your identity</strong>: Visual Studio Code <a href="https://code.visualstudio.com/remote/advancedcontainers/sharing-git-credentials" target="_blank" rel="noopener noreferrer">shares your Git
+credentials</a> with the container, as well as your <a href="/2026/course/104-hello-ssh/#ssh-agent">SSH
+agent</a> if you are running one. Code in the container cannot read your
+private key, but it can use it to push to your repositories or to connect to
+your server.</li>
+<li><strong>Your editor</strong>: part of Visual Studio Code runs in the container, and it can
+send commands to the part that runs on your computer. Security researchers have
+shown that a malicious extension in the container can use this to <a href="https://blog.theredguild.org/leveraging-vscode-internals-to-escape-containers/" target="_blank" rel="noopener noreferrer">open a
+terminal on your computer and run commands in it</a>.</li>
+</ul>
+<p>Use dev containers to have the same environment as the rest of your team, not to
+run code that you do not trust.</p>
 
       <div class="@toc:hidden w-full flex justify-center items-center">
         <a href="#top" id="back-to-top-bottom" class="btn btn-ghost btn-sm">
@@ -945,6 +2537,9 @@ machine, independent of the container’s lifecycle.</p>
       <nav class="toc min-h-0 overflow-y-auto overscroll-contain" aria-labelledby="on-this-page-title">
         <ul class="section-nav">
   <li class="toc-entry toc-h2">
+    <a href="#build-the-demonstration-image">Build the demonstration image</a>
+    
+  </li><li class="toc-entry toc-h2">
     <a href="#docker-networks">Docker networks</a>
     <ul class="section-nav">
   <li class="toc-entry toc-h3">
@@ -952,6 +2547,9 @@ machine, independent of the container’s lifecycle.</p>
     
   </li><li class="toc-entry toc-h3">
     <a href="#create-isolated-networks">Create isolated networks</a>
+    
+  </li><li class="toc-entry toc-h3">
+    <a href="#reach-a-container-by-its-name">Reach a container by its name</a>
     
   </li><li class="toc-entry toc-h3">
     <a href="#automating-network-creation">Automating network creation</a>
@@ -967,8 +2565,28 @@ machine, independent of the container’s lifecycle.</p>
   </li><li class="toc-entry toc-h3">
     <a href="#using-bind-mounts">Using bind mounts</a>
     
+  </li><li class="toc-entry toc-h3">
+    <a href="#using-volumes">Using volumes</a>
+    <ul class="section-nav">
+  <li class="toc-entry toc-h4">
+    <a href="#where-is-the-data">Where is the data?</a>
+    
+  </li><li class="toc-entry toc-h4">
+    <a href="#remove-a-volume">Remove a volume</a>
+    
   </li>
 </ul>
+  </li><li class="toc-entry toc-h3">
+    <a href="#bind-mount-or-volume">Bind mount or volume?</a>
+    
+  </li>
+</ul>
+  </li><li class="toc-entry toc-h2">
+    <a href="#conclusion">Conclusion</a>
+    
+  </li><li class="toc-entry toc-h2">
+    <a href="#appendix-dev-containers-are-not-a-sandbox">Appendix: dev containers are not a sandbox</a>
+    
   </li>
 </ul>
       </nav>
@@ -979,7 +2597,7 @@ machine, independent of the container’s lifecycle.</p>
 </svg>
         </a>
         
-        <a href="https://github.com/ArchiDep/website/blob/c0435ee1742e023c1a2401b83f49d956bf0b7299/course/chapters/703-docker-isolation/subject.md" class="tooltip" data-tip="Source code" target="_blank" rel="noopener noreferrer">
+        <a href="https://github.com/ArchiDep/website/blob/9ef89d6232b620e24693cb2643aac6f92a1f5206/course/chapters/703-docker-isolation/subject.md" class="tooltip" data-tip="Source code" target="_blank" rel="noopener noreferrer">
           <svg class="size-6 opacity-50 hover:opacity-100" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <title>GitHub</title>
   <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path>
@@ -1516,7 +3134,7 @@ machine, independent of the container’s lifecycle.</p>
           
         </a>
       </li><li class="group hidden peer-has-checked/section-6:flex course-item-next">
-        <a href="/2026/course/702-docker-fibscale/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/702-docker-brewscale/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
   <span>Containerize a web application using Docker</span>
@@ -1534,7 +3152,16 @@ machine, independent of the container’s lifecycle.</p>
           
         </a>
       </li><li class="group hidden peer-has-checked/section-6:flex course-item-future">
-        <a href="/2026/course/704-docker-compose/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/704-container-isolation/" target="_self" class="flex items-center gap-2">
+          <span class="flex items-center gap-x-2">
+  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
+  <span>Explore container isolation</span>
+</span>
+          
+          
+        </a>
+      </li><li class="group hidden peer-has-checked/section-6:flex course-item-future">
+        <a href="/2026/course/705-docker-compose/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
   <span>Docker Compose</span>
@@ -1543,7 +3170,7 @@ machine, independent of the container’s lifecycle.</p>
           
         </a>
       </li><li class="group hidden peer-has-checked/section-6:flex course-item-future">
-        <a href="/2026/course/705-docker-compose-deployment/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/706-docker-compose-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
   <span>Deploy a PHP application with Docker Compose</span>
@@ -1671,7 +3298,7 @@ machine, independent of the container’s lifecycle.</p>
         <span class="font-title">ArchiDep</span>
       </a>
       <span class="tooltip tooltip-left">
-        <span class="tooltip-content">main@c0435ee</span>
+        <span class="tooltip-content">main@9ef89d6</span>
         <span class="font-title">0.1.0</span>
       </span>
       

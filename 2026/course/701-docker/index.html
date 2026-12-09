@@ -97,7 +97,7 @@
       </span>
     </li>
     <li>
-      <a href="https://github.com/ArchiDep/website/blob/c0435ee1742e023c1a2401b83f49d956bf0b7299/course/chapters/701-docker/subject.md">Rev: c0435ee1742e023c1a2401b83f49d956bf0b7299</a>
+      <a href="https://github.com/ArchiDep/website/blob/9ef89d6232b620e24693cb2643aac6f92a1f5206/course/chapters/701-docker/subject.md">Rev: 9ef89d6232b620e24693cb2643aac6f92a1f5206</a>
     </li>
   </ul>
 </div>
@@ -205,6 +205,9 @@
   </li><li class="toc-entry toc-h2">
     <a href="#references">References</a>
     
+  </li><li class="toc-entry toc-h2">
+    <a href="#appendix-multi-stage-builds">Appendix: multi-stage builds</a>
+    
   </li>
 </ul>
         </nav>
@@ -245,9 +248,9 @@ Desktop</a> and use the recommended settings.</p>
 <span class="l-line" data-line="2"></span>
 <span class="l-line" data-line="3"><span class="l-function-call">Unable</span> <span class="l-variable-parameter">to</span> <span class="l-variable-parameter">find</span> <span class="l-variable-parameter">image</span> <span class="l-string">&#39;hello-world:latest&#39;</span> <span class="l-variable-parameter">locally</span></span>
 <span class="l-line" data-line="4"><span class="l-function-call">latest:</span> <span class="l-variable-parameter">Pulling</span> <span class="l-variable-parameter">from</span> <span class="l-variable-parameter">library/hello-world</span></span>
-<span class="l-line" data-line="5"><span class="l-function-call">198f93fd5094:</span> <span class="l-variable-parameter">Pull</span> <span class="l-variable-parameter">complete</span></span>
-<span class="l-line" data-line="6"><span class="l-function-call">95ce02e4a4f1:</span> <span class="l-variable-parameter">Download</span> <span class="l-variable-parameter">complete</span></span>
-<span class="l-line" data-line="7"><span class="l-function-call">Digest:</span> <span class="l-variable-parameter">sha256:d4aaab6242e0cace87e2ec17a2ed3d779d18fbfd03042ea58f2995626396a274</span></span>
+<span class="l-line" data-line="5"><span class="l-function-call">58dee6a49ef1:</span> <span class="l-variable-parameter">Pull</span> <span class="l-variable-parameter">complete</span></span>
+<span class="l-line" data-line="6"><span class="l-function-call">c3bdf82c34d1:</span> <span class="l-variable-parameter">Download</span> <span class="l-variable-parameter">complete</span></span>
+<span class="l-line" data-line="7"><span class="l-function-call">Digest:</span> <span class="l-variable-parameter">sha256:1e4c05b897a751332ce85c7e9449da2d93514ea2dea6dbb0e2753c9e949b2bfa</span></span>
 <span class="l-line" data-line="8"><span class="l-function-call">Status:</span> <span class="l-variable-parameter">Downloaded</span> <span class="l-variable-parameter">newer</span> <span class="l-variable-parameter">image</span> <span class="l-variable-parameter">for</span> <span class="l-variable-parameter">hello-world:latest</span></span>
 <span class="l-line" data-line="9"></span>
 <span class="l-line" data-line="10"><span class="l-function-call">Hello</span> <span class="l-variable-parameter">from</span> <span class="l-variable-parameter">Docker!</span></span>
@@ -280,13 +283,18 @@ image</a> from the hub:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">pull</span> <span class="l-variable-parameter">ubuntu</span></span>
 <span class="l-line" data-line="2"><span class="l-function-call">Using</span> <span class="l-variable-parameter">default</span> <span class="l-variable-parameter">tag:</span> <span class="l-variable-parameter">latest</span></span>
 <span class="l-line" data-line="3"><span class="l-function-call">latest:</span> <span class="l-variable-parameter">Pulling</span> <span class="l-variable-parameter">from</span> <span class="l-variable-parameter">library/ubuntu</span></span>
-<span class="l-line" data-line="4"><span class="l-function-call">97dd3f0ce510:</span> <span class="l-variable-parameter">Pull</span> <span class="l-variable-parameter">complete</span></span>
-<span class="l-line" data-line="5"><span class="l-function-call">588d79ce2edd:</span> <span class="l-variable-parameter">Download</span> <span class="l-variable-parameter">complete</span></span>
-<span class="l-line" data-line="6"><span class="l-function-call">Digest:</span> <span class="l-variable-parameter">sha256:c35e29c9450151419d9448b0fd75374fec4fff364a27f176fb458d472dfc9e54</span></span>
-<span class="l-line" data-line="7"><span class="l-function-call">Status:</span> <span class="l-variable-parameter">Downloaded</span> <span class="l-variable-parameter">newer</span> <span class="l-variable-parameter">image</span> <span class="l-variable-parameter">for</span> <span class="l-variable-parameter">ubuntu:latest</span></span>
-<span class="l-line" data-line="8"><span class="l-function-call">docker.io/library/ubuntu:latest</span></span></code></pre>
+<span class="l-line" data-line="4"><span class="l-function-call">cb456b7bdd30:</span> <span class="l-variable-parameter">Pull</span> <span class="l-variable-parameter">complete</span></span>
+<span class="l-line" data-line="5"><span class="l-function-call">d9711e48cf8a:</span> <span class="l-variable-parameter">Pull</span> <span class="l-variable-parameter">complete</span></span>
+<span class="l-line" data-line="6"><span class="l-function-call">753a925e05f4:</span> <span class="l-variable-parameter">Download</span> <span class="l-variable-parameter">complete</span></span>
+<span class="l-line" data-line="7"><span class="l-function-call">Digest:</span> <span class="l-variable-parameter">sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd</span></span>
+<span class="l-line" data-line="8"><span class="l-function-call">Status:</span> <span class="l-variable-parameter">Downloaded</span> <span class="l-variable-parameter">newer</span> <span class="l-variable-parameter">image</span> <span class="l-variable-parameter">for</span> <span class="l-variable-parameter">ubuntu:latest</span></span>
+<span class="l-line" data-line="9"><span class="l-function-call">docker.io/library/ubuntu:latest</span></span></code></pre>
 <div class="note note-more"><div class="title"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /><span>More information</span></div><div class="content"><p>The <code>ubuntu</code> image contains a headless <a href="https://www.ubuntu.com" target="_blank" rel="noopener noreferrer">Ubuntu operating system</a> with
-only minimal packages installed.</p></div></div>
+only minimal packages installed. The programs in these packages are compiled, so
+they only run on processors that have <a href="/2026/course/411-how-a-computer-works/#different-instruction-sets">their instruction
+set</a>. This is why the image is published for several
+families of processors, such as <code>linux/amd64</code> and <code>linux/arm64</code>. Docker pulls the
+one that matches yours.</p></div></div>
 <div class="callout callout-more group/callout" data-callout="701-docker:docker-container-os"><div class="icon image"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></div><div class="container"><input id="callout-701-docker:docker-container-os" type="checkbox" class="peer hidden" /><div class="content"><p>Wait. I thought Docker containers did not contain an OS? In a typical Linux
 distribution, you usually get:</p>
 <ul>
@@ -295,16 +303,19 @@ distribution, you usually get:</p>
 <li>An <strong>init system</strong>, which sets up and runs everything else</li>
 <li><strong>Everything else</strong> (binaries, shared libraries, etc)</li>
 </ul>
-<p>The <strong>Docker Engine</strong> replaces the kernel and init system, and the <strong>container</strong>
-replaces “everything else”.</p>
+<p>This is the chain of programs you saw when you learned <a href="/2026/course/411-how-a-computer-works/#booting">how a computer
+boots</a>. A <strong>container does not boot</strong>. It has no bootloader, no
+kernel and no init system of its own: its processes run on the <strong>kernel of the
+machine Docker runs on</strong>, which is already running. The image only provides some
+of the “everything else”.</p>
 <p>The <code>ubuntu</code> Docker image contains the minimal set of Ubuntu binaries and shared
 libraries, as well as the <code>apt</code> package manager. For instance, <code>systemd</code> is not
 included.</p></div><label for="callout-701-docker:docker-container-os" class="more tell-me-more">Would you like to know more?</label><div class="controls"><label for="callout-701-docker:docker-container-os" class="less join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f31f-030fc6691abd2ab36c1d90407e02505e.svg" alt="🌟" width="20" height="20" /></span> Amazing!</label><button type="button" class="always-tell-me-more join-item"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /></span> Always tell me more!</button></div><button type="button" class="stop-telling-me-more"><span class="mr-1"><img class="emoji" src="/2026/assets/emoji/1f635-200d-1f4ab-8a44746659bab9f133830029b166edff.svg" alt="😵‍💫" width="20" height="20" /></span> Stop telling me more...</button></div></div>
 <p>You can list available images with <code>docker images</code>:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">images</span></span>
 <span class="l-line" data-line="2"><span class="l-function-call">IMAGE</span>                <span class="l-variable-parameter">ID</span>             <span class="l-variable-parameter">DISK</span> <span class="l-variable-parameter">USAGE</span>   <span class="l-variable-parameter">CONTENT</span> <span class="l-variable-parameter">SIZE</span></span>
-<span class="l-line" data-line="3"><span class="l-function-call">hello-world:latest</span>   <span class="l-variable-parameter">d4aaab6242e0</span>       <span class="l-variable-parameter">22.5kB</span>         <span class="l-variable-parameter">10.2kB</span></span>
-<span class="l-line" data-line="4"><span class="l-function-call">ubuntu:latest</span>        <span class="l-variable-parameter">c35e29c94501</span>        <span class="l-variable-parameter">141MB</span>         <span class="l-variable-parameter">30.8MB</span></span></code></pre>
+<span class="l-line" data-line="3"><span class="l-function-call">hello-world:latest</span>   <span class="l-variable-parameter">1e4c05b897a7</span>       <span class="l-variable-parameter">22.6kB</span>         <span class="l-variable-parameter">10.3kB</span></span>
+<span class="l-line" data-line="4"><span class="l-function-call">ubuntu:latest</span>        <span class="l-variable-parameter">a8417def3fc3</span>        <span class="l-variable-parameter">181MB</span>         <span class="l-variable-parameter">44.9MB</span></span></code></pre>
 <p>Run a <strong>container</strong> based on that image with <code>docker run &lt;image&gt; [command...]</code>.
 The following command runs an Ubuntu container:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">run</span> <span class="l-variable-parameter">ubuntu</span> <span class="l-variable-parameter">echo</span> <span class="l-string">&quot;hello from ubuntu&quot;</span></span>
@@ -341,8 +352,13 @@ automatically remove it when it stops:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">ps</span> <span class="l-variable-parameter">-a</span></span>
 <span class="l-line" data-line="2"><span class="l-function-call">CONTAINER</span> <span class="l-variable-parameter">ID</span>   <span class="l-variable-parameter">IMAGE</span>     <span class="l-variable-parameter">COMMAND</span>   <span class="l-variable-parameter">CREATED</span>   <span class="l-variable-parameter">STATUS</span>    <span class="l-variable-parameter">PORTS</span>     <span class="l-variable-parameter">NAMES</span></span></code></pre>
 <h3 id="container-isolation">Container isolation<a href="#container-isolation" aria-label="Link to heading 'Container isolation'" data-heading-content="Container isolation" class="anchor"></a></h3>
-<p>Docker containers provide many <a href="https://docs.docker.com/engine/security/security/" target="_blank" rel="noopener noreferrer">security</a> features. When you
-start a container with <code>docker run</code>, you get:</p>
+<p>A container is not a small computer: it is one or more <strong>processes</strong>, run by the
+same processor and managed by the same kernel as every other process of the
+machine. Like any processes, they are <a href="/2026/course/411-how-a-computer-works/#what-the-operating-system-does">isolated</a>: no other process can
+read or write their memory.</p>
+<p>Docker asks the kernel to isolate them further, by giving them their own view of
+the machine. When you start a container with <code>docker run</code>, you get more
+<a href="https://docs.docker.com/engine/security/security/" target="_blank" rel="noopener noreferrer">security</a> features:</p>
 <ul>
 <li>
 <p><strong>Process isolation:</strong> processes running within a container cannot see, and even less
@@ -361,8 +377,6 @@ container’s file system, respectively.</li>
 <li><code>bash --version</code> and <code>docker run --rm ubuntu bash --version</code>, which will
 show you that the Bash shell on your machine is (probably) not the exact
 same version as the one in the image.</li>
-<li><code>uname -a</code> and <code>docker run --rm ubuntu uname -a</code>, which will show you your
-machine’s operating system and the container’s, respectively.</li>
 </ul>
 </li>
 <li>
@@ -372,6 +386,14 @@ with each other through their respective network interface, just like they can
 interact with external hosts. We will see examples of this later.</p>
 </li>
 </ul>
+<p>What a container does <strong>not</strong> have is a kernel of its own. The <code>uname</code> command
+shows which kernel you are running on. Compare <code>uname -a</code> and <code>docker run --rm ubuntu uname -a</code>:</p>
+<ul>
+<li><strong>On a Linux server</strong>, both show the same kernel: the server’s.</li>
+<li><strong>On macOS or Windows</strong>, the container shows a Linux kernel which is not that
+of your operating system. Linux programs need a Linux kernel, so Docker Desktop
+runs one in a virtual machine, and runs all of your containers on it.</li>
+</ul>
 <h3 id="run-multiple-commands-in-a-container">Run multiple commands in a container<a href="#run-multiple-commands-in-a-container" aria-label="Link to heading 'Run multiple commands in a container'" data-heading-content="Run multiple commands in a container" class="anchor"></a></h3>
 <p>You can run commands more complicated than <code>echo</code>. For example, let’s run a
 <a href="https://en.wikipedia.org/wiki/Bash_(Unix_shell)" target="_blank" rel="noopener noreferrer">Bash shell</a>.</p>
@@ -379,7 +401,7 @@ interact with external hosts. We will see examples of this later.</p>
 (pseudo-TTY) options to <code>docker run</code>:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">run</span> <span class="l-variable-parameter">-it</span> <span class="l-variable-parameter">ubuntu</span> <span class="l-variable-parameter">bash</span></span>
 <span class="l-line" data-line="2"><span class="l-variable">root</span>@e07f81d7941d:/#</span></code></pre>
-<p>This time you are running a Bash shell, which is a <strong>long running comman</strong>d. The
+<p>This time you are running a Bash shell, which is a <strong>long running command</strong>. The
 process running the shell will not stop until you manually type <code>exit</code> in the
 shell, so the <strong>container is not stopping</strong> either.</p>
 <p>You should have a new command line prompt (<code>root@e07f81d7941d:/#</code> in this
@@ -387,36 +409,34 @@ example), indicating that you are within the container:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-variable">root</span><span class="l-function-call">@e07f81d7941d:/#</span></span></code></pre>
 <p>You can now run any command you want within the running container:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-variable">root</span><span class="l-function-call">@e07f81d7941d:/#</span> <span class="l-variable-parameter">date</span></span>
-<span class="l-line" data-line="2"><span class="l-function-call">Fri</span> <span class="l-variable-parameter">Apr</span> <span class="l-number">20</span> <span class="l-variable-parameter">13:20:32</span> <span class="l-variable-parameter">UTC</span> <span class="l-number">2018</span></span></code></pre>
+<span class="l-line" data-line="2"><span class="l-function-call">Mon</span> <span class="l-variable-parameter">Dec</span>  <span class="l-number">7</span> <span class="l-variable-parameter">08:41:32</span> <span class="l-variable-parameter">UTC</span> <span class="l-number">2026</span></span></code></pre>
 <p>You can make changes to the container. Since this is an Ubuntu container, you
-can install packages. Update of the package lists first with <code>apt update</code>:</p>
+can install packages. Update the package lists first with <code>apt update</code>:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-variable">root</span><span class="l-function-call">@e07f81d7941d:/#</span> <span class="l-variable-parameter">apt</span> <span class="l-variable-parameter">update</span></span>
-<span class="l-line" data-line="2"><span class="l-function-call">Get:1</span> <span class="l-variable-parameter">http://archive.ubuntu.com/ubuntu</span> <span class="l-variable-parameter">xenial</span> <span class="l-variable-parameter">InRelease</span> <span class="l-variable-parameter">[</span><span class="l-number">247</span> <span class="l-variable-parameter">kB]</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">Get:1</span> <span class="l-variable-parameter">http://security.ubuntu.com/ubuntu</span> <span class="l-variable-parameter">resolute-security</span> <span class="l-variable-parameter">InRelease</span> <span class="l-variable-parameter">[</span><span class="l-number">137</span> <span class="l-variable-parameter">kB]</span></span>
 <span class="l-line" data-line="3"><span class="l-function-call">...</span></span>
-<span class="l-line" data-line="4"><span class="l-function-call">Fetched</span> <span class="l-variable-parameter">37.3</span> <span class="l-variable-parameter">MB</span> <span class="l-variable-parameter">in</span> <span class="l-variable-parameter">6s</span> <span class="l-punctuation-bracket">(</span><span class="l-number">6670</span> <span class="l-variable-parameter">kB/s</span><span class="l-punctuation-bracket">)</span></span>
-<span class="l-line" data-line="5"><span class="l-function-call">Reading</span> <span class="l-variable-parameter">package</span> <span class="l-variable-parameter">lists...</span> <span class="l-variable-parameter">Done</span></span>
-<span class="l-line" data-line="6"><span class="l-function-call">Building</span> <span class="l-variable-parameter">dependency</span> <span class="l-variable-parameter">tree...</span> <span class="l-variable-parameter">Done</span></span>
-<span class="l-line" data-line="7"><span class="l-function-call">Reading</span> <span class="l-variable-parameter">state</span> <span class="l-variable-parameter">information...</span> <span class="l-variable-parameter">Done</span></span>
-<span class="l-line" data-line="8"><span class="l-function-call">All</span> <span class="l-variable-parameter">packages</span> <span class="l-variable-parameter">are</span> <span class="l-variable-parameter">up</span> <span class="l-variable-parameter">to</span> <span class="l-variable-parameter">date.</span></span></code></pre>
+<span class="l-line" data-line="4"><span class="l-function-call">Fetched</span> <span class="l-variable-parameter">28.2</span> <span class="l-variable-parameter">MB</span> <span class="l-variable-parameter">in</span> <span class="l-variable-parameter">3s</span> <span class="l-punctuation-bracket">(</span><span class="l-number">9535</span> <span class="l-variable-parameter">kB/s</span><span class="l-punctuation-bracket">)</span></span>
+<span class="l-line" data-line="5"><span class="l-number">11</span> <span class="l-variable-parameter">packages</span> <span class="l-variable-parameter">can</span> <span class="l-variable-parameter">be</span> <span class="l-variable-parameter">upgraded.</span> <span class="l-variable-parameter">Run</span> <span class="l-string">&#39;apt list --upgradable&#39;</span> <span class="l-variable-parameter">to</span> <span class="l-variable-parameter">see</span> <span class="l-variable-parameter">them.</span></span></code></pre>
 <p>Install the <code>fortune</code> package:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-variable">root</span><span class="l-function-call">@e07f81d7941d:/#</span> <span class="l-variable-parameter">apt</span> <span class="l-variable-parameter">install</span> <span class="l-variable-parameter">-y</span> <span class="l-variable-parameter">fortune</span></span>
-<span class="l-line" data-line="2"><span class="l-function-call">Reading</span> <span class="l-variable-parameter">package</span> <span class="l-variable-parameter">lists...</span> <span class="l-variable-parameter">Done</span></span>
-<span class="l-line" data-line="3"><span class="l-function-call">Building</span> <span class="l-variable-parameter">dependency</span> <span class="l-variable-parameter">tree...</span> <span class="l-variable-parameter">Done</span></span>
-<span class="l-line" data-line="4"><span class="l-function-call">Reading</span> <span class="l-variable-parameter">state</span> <span class="l-variable-parameter">information...</span> <span class="l-variable-parameter">Done</span></span>
-<span class="l-line" data-line="5"><span class="l-function-call">Note,</span> <span class="l-variable-parameter">selecting</span> <span class="l-string">&#39;fortune-mod&#39;</span> <span class="l-variable-parameter">instead</span> <span class="l-variable-parameter">of</span> <span class="l-string">&#39;fortune&#39;</span></span>
-<span class="l-line" data-line="6"><span class="l-function-call">The</span> <span class="l-variable-parameter">following</span> <span class="l-variable-parameter">additional</span> <span class="l-variable-parameter">packages</span> <span class="l-variable-parameter">will</span> <span class="l-variable-parameter">be</span> <span class="l-variable-parameter">installed:</span></span>
-<span class="l-line" data-line="7">  <span class="l-function-call">fortunes-min</span> <span class="l-variable-parameter">librecode0</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">Installing:</span></span>
+<span class="l-line" data-line="3">  <span class="l-function-call">fortune-mod</span></span>
+<span class="l-line" data-line="4"></span>
+<span class="l-line" data-line="5"><span class="l-function-call">Installing</span> <span class="l-variable-parameter">dependencies:</span></span>
+<span class="l-line" data-line="6">  <span class="l-function-call">fortunes-min</span>  <span class="l-variable-parameter">librecode3</span></span>
+<span class="l-line" data-line="7"></span>
 <span class="l-line" data-line="8"><span class="l-function-call">Suggested</span> <span class="l-variable-parameter">packages:</span></span>
-<span class="l-line" data-line="9">  <span class="l-function-call">fortunes</span> <span class="l-variable-parameter">x11-utils</span> <span class="l-variable-parameter">bsdmainutils</span></span>
-<span class="l-line" data-line="10"><span class="l-function-call">The</span> <span class="l-variable-parameter">following</span> <span class="l-variable-parameter">NEW</span> <span class="l-variable-parameter">packages</span> <span class="l-variable-parameter">will</span> <span class="l-variable-parameter">be</span> <span class="l-variable-parameter">installed:</span></span>
-<span class="l-line" data-line="11">  <span class="l-function-call">fortune-mod</span> <span class="l-variable-parameter">fortunes-min</span> <span class="l-variable-parameter">librecode0</span></span>
-<span class="l-line" data-line="12"><span class="l-number">0</span> <span class="l-variable-parameter">upgraded,</span> <span class="l-number">3</span> <span class="l-variable-parameter">newly</span> <span class="l-variable-parameter">installed,</span> <span class="l-number">0</span> <span class="l-variable-parameter">to</span> <span class="l-variable-parameter">remove</span> <span class="l-variable-parameter">and</span> <span class="l-number">0</span> <span class="l-variable-parameter">not</span> <span class="l-variable-parameter">upgraded.</span></span>
-<span class="l-line" data-line="13"><span class="l-function-call">Need</span> <span class="l-variable-parameter">to</span> <span class="l-variable-parameter">get</span> <span class="l-number">707</span> <span class="l-variable-parameter">kB</span> <span class="l-variable-parameter">of</span> <span class="l-variable-parameter">archives.</span></span>
-<span class="l-line" data-line="14"><span class="l-function-call">After</span> <span class="l-variable-parameter">this</span> <span class="l-variable-parameter">operation,</span> <span class="l-number">2397</span> <span class="l-variable-parameter">kB</span> <span class="l-variable-parameter">of</span> <span class="l-variable-parameter">additional</span> <span class="l-variable-parameter">disk</span> <span class="l-variable-parameter">space</span> <span class="l-variable-parameter">will</span> <span class="l-variable-parameter">be</span> <span class="l-variable-parameter">used.</span></span>
-<span class="l-line" data-line="15"><span class="l-function-call">Get:1</span> <span class="l-variable-parameter">http://ports.ubuntu.com/ubuntu-ports</span> <span class="l-variable-parameter">noble/main</span> <span class="l-variable-parameter">arm64</span> <span class="l-variable-parameter">librecode0</span> <span class="l-variable-parameter">arm64</span> <span class="l-variable-parameter">3.6-26</span> <span class="l-variable-parameter">[</span><span class="l-number">621</span> <span class="l-variable-parameter">kB]</span></span>
-<span class="l-line" data-line="16"><span class="l-function-call">...</span></span>
-<span class="l-line" data-line="17"><span class="l-function-call">Fetched</span> <span class="l-number">707</span> <span class="l-variable-parameter">kB</span> <span class="l-variable-parameter">in</span> <span class="l-variable-parameter">0s</span> <span class="l-punctuation-bracket">(</span><span class="l-number">1458</span> <span class="l-variable-parameter">kB/s</span><span class="l-punctuation-bracket">)</span></span>
-<span class="l-line" data-line="18"><span class="l-function-call">...</span></span></code></pre>
+<span class="l-line" data-line="9">  <span class="l-function-call">fortunes</span>  <span class="l-variable-parameter">x11-utils</span>  <span class="l-variable-parameter">bsdextrautils</span></span>
+<span class="l-line" data-line="10"></span>
+<span class="l-line" data-line="11"><span class="l-function-call">Summary:</span></span>
+<span class="l-line" data-line="12">  <span class="l-function-call">Upgrading:</span> <span class="l-variable-parameter">0,</span> <span class="l-variable-parameter">Installing:</span> <span class="l-variable-parameter">3,</span> <span class="l-variable-parameter">Removing:</span> <span class="l-variable-parameter">0,</span> <span class="l-variable-parameter">Not</span> <span class="l-variable-parameter">Upgrading:</span> <span class="l-number">11</span></span>
+<span class="l-line" data-line="13">  <span class="l-function-call">Download</span> <span class="l-variable-parameter">size:</span> <span class="l-number">363</span> <span class="l-variable-parameter">kB</span></span>
+<span class="l-line" data-line="14">  <span class="l-function-call">Space</span> <span class="l-variable-parameter">needed:</span> <span class="l-number">1863</span> <span class="l-variable-parameter">kB</span> <span class="l-variable-parameter">/</span> <span class="l-number">3929</span> <span class="l-variable-parameter">MB</span> <span class="l-variable-parameter">available</span></span>
+<span class="l-line" data-line="15"></span>
+<span class="l-line" data-line="16"><span class="l-function-call">Get:1</span> <span class="l-variable-parameter">http://archive.ubuntu.com/ubuntu</span> <span class="l-variable-parameter">resolute/main</span> <span class="l-variable-parameter">arm64</span> <span class="l-variable-parameter">librecode3</span> <span class="l-variable-parameter">arm64</span> <span class="l-variable-parameter">3.7.15-3</span> <span class="l-variable-parameter">[</span><span class="l-number">277</span> <span class="l-variable-parameter">kB]</span></span>
+<span class="l-line" data-line="17"><span class="l-function-call">...</span></span>
+<span class="l-line" data-line="18"><span class="l-function-call">Fetched</span> <span class="l-number">363</span> <span class="l-variable-parameter">kB</span> <span class="l-variable-parameter">in</span> <span class="l-variable-parameter">1s</span> <span class="l-punctuation-bracket">(</span><span class="l-number">307</span> <span class="l-variable-parameter">kB/s</span><span class="l-punctuation-bracket">)</span></span>
+<span class="l-line" data-line="19"><span class="l-function-call">...</span></span></code></pre>
 <p>The <a href="https://en.wikipedia.org/wiki/Fortune_(Unix)" target="_blank" rel="noopener noreferrer"><code>fortune</code></a> command prints a quotation/joke such as the ones found in fortune cookies
 (hence the name):</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-variable">root</span><span class="l-function-call">@e07f81d7941d:/#</span> <span class="l-variable-parameter">/usr/games/fortune</span></span>
@@ -431,7 +451,7 @@ provide any editor such as <code>nano</code> or <code>vim</code>. Install one no
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-variable">root</span><span class="l-function-call">@e07f81d7941d:/#</span> <span class="l-variable-parameter">nano</span> <span class="l-variable-parameter">/usr/local/bin/clock.sh</span></span></code></pre>
 <p>Paste the following script into the file:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-keyword-directive">#!/bin/bash</span></span>
-<span class="l-line" data-line="2"><span class="l-function-builtin">trap</span> <span class="l-string">&quot;<span class="l-function-builtin">exit</span>&quot;</span> <span class="l-string-special">SIGKILL</span> <span class="l-string-special">SIGTERM</span> <span class="l-string-special">SIGHUP</span> <span class="l-string-special">SIGINT</span> <span class="l-string-special">EXIT</span></span>
+<span class="l-line" data-line="2"><span class="l-function-builtin">trap</span> <span class="l-string">&quot;<span class="l-function-builtin">exit</span>&quot;</span> <span class="l-string-special">SIGTERM</span> <span class="l-string-special">SIGHUP</span> <span class="l-string-special">SIGINT</span> <span class="l-string-special">EXIT</span></span>
 <span class="l-line" data-line="3"><span class="l-keyword-repeat">while</span> <span class="l-function-builtin">true</span><span class="l-punctuation-delimiter">;</span> <span class="l-keyword-repeat">do</span></span>
 <span class="l-line" data-line="4">  <span class="l-function-builtin">echo</span> <span class="l-variable-parameter">It</span> <span class="l-variable-parameter">is</span> <span class="l-punctuation-special">$(</span><span class="l-function-call">date</span><span class="l-punctuation-special">)</span></span>
 <span class="l-line" data-line="5">  <span class="l-function-call">/usr/games/fortune</span></span>
@@ -444,13 +464,13 @@ provide any editor such as <code>nano</code> or <code>vim</code>. Install one no
 default on Linux, you can simply execute <code>clock.sh</code> without using its absolute
 path:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-variable">root</span><span class="l-function-call">@e07f81d7941d:/#</span> <span class="l-variable-parameter">clock.sh</span></span>
-<span class="l-line" data-line="2"><span class="l-function-call">It</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">Mon</span> <span class="l-variable-parameter">Apr</span> <span class="l-number">23</span> <span class="l-variable-parameter">08:47:37</span> <span class="l-variable-parameter">UTC</span> <span class="l-number">2018</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">It</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">Mon</span> <span class="l-variable-parameter">Dec</span> <span class="l-number">7</span> <span class="l-variable-parameter">08:47:37</span> <span class="l-variable-parameter">UTC</span> <span class="l-number">2026</span></span>
 <span class="l-line" data-line="3"><span class="l-function-call">You</span> <span class="l-variable-parameter">have</span> <span class="l-variable-parameter">no</span> <span class="l-variable-parameter">real</span> <span class="l-variable-parameter">enemies.</span></span>
 <span class="l-line" data-line="4"></span>
-<span class="l-line" data-line="5"><span class="l-function-call">It</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">Mon</span> <span class="l-variable-parameter">Apr</span> <span class="l-number">23</span> <span class="l-variable-parameter">08:47:42</span> <span class="l-variable-parameter">UTC</span> <span class="l-number">2018</span></span>
+<span class="l-line" data-line="5"><span class="l-function-call">It</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">Mon</span> <span class="l-variable-parameter">Dec</span> <span class="l-number">7</span> <span class="l-variable-parameter">08:47:42</span> <span class="l-variable-parameter">UTC</span> <span class="l-number">2026</span></span>
 <span class="l-line" data-line="6"><span class="l-function-call">Beware</span> <span class="l-variable-parameter">of</span> <span class="l-variable-parameter">a</span> <span class="l-variable-parameter">dark-haired</span> <span class="l-variable-parameter">man</span> <span class="l-variable-parameter">with</span> <span class="l-variable-parameter">a</span> <span class="l-variable-parameter">loud</span> <span class="l-variable-parameter">tie.</span></span>
 <span class="l-line" data-line="7"></span>
-<span class="l-line" data-line="8"><span class="l-function-call">It</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">Mon</span> <span class="l-variable-parameter">Apr</span> <span class="l-number">23</span> <span class="l-variable-parameter">08:47:47</span> <span class="l-variable-parameter">UTC</span> <span class="l-number">2018</span></span>
+<span class="l-line" data-line="8"><span class="l-function-call">It</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">Mon</span> <span class="l-variable-parameter">Dec</span> <span class="l-number">7</span> <span class="l-variable-parameter">08:47:47</span> <span class="l-variable-parameter">UTC</span> <span class="l-number">2026</span></span>
 <span class="l-line" data-line="9"><span class="l-function-call">If</span> <span class="l-variable-parameter">you</span> <span class="l-variable-parameter">sow</span> <span class="l-variable-parameter">your</span> <span class="l-variable-parameter">wild</span> <span class="l-variable-parameter">oats,</span> <span class="l-variable-parameter">hope</span> <span class="l-variable-parameter">for</span> <span class="l-variable-parameter">a</span> <span class="l-variable-parameter">crop</span> <span class="l-variable-parameter">failure.</span></span></code></pre>
 <p>Use Ctrl-C to stop the clock script. Then use <code>exit</code> to stop the Bash shell:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-variable">root</span><span class="l-function-call">@e07f81d7941d:/#</span> <span class="l-variable-parameter">exit</span></span></code></pre>
@@ -462,20 +482,20 @@ path:</p>
 <p>Retrieve the name or ID of the previous container, in this example <code>sweet_euclid</code>.
 You can <strong>create a new image based on that container’s state</strong> with the <code>docker commit &lt;container&gt; &lt;repository:tag&gt;</code> command:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">commit</span> <span class="l-variable-parameter">sweet_euclid</span> <span class="l-variable-parameter">fortune-clock:1.0</span></span>
-<span class="l-line" data-line="2"><span class="l-function-call">sha256:407daed1a864b14a4ab071f274d3058591d2b94f061006e88b7fc821baf8232e</span></span></code></pre>
+<span class="l-line" data-line="2"><span class="l-function-call">sha256:a75b53428e21886edb6ff9224fe75390a90686555eab55f493c541e49a328b84</span></span></code></pre>
 <p>You can see the new image in the list of images:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">images</span></span>
 <span class="l-line" data-line="2"><span class="l-function-call">IMAGE</span>                <span class="l-variable-parameter">ID</span>             <span class="l-variable-parameter">DISK</span> <span class="l-variable-parameter">USAGE</span>   <span class="l-variable-parameter">CONTENT</span> <span class="l-variable-parameter">SIZE</span></span>
-<span class="l-line" data-line="3"><span class="l-function-call">fortune-clock:1.0</span>    <span class="l-variable-parameter">2e94440daea5</span>        <span class="l-variable-parameter">351MB</span>         <span class="l-variable-parameter">94.8MB</span></span>
-<span class="l-line" data-line="4"><span class="l-function-call">hello-world:latest</span>   <span class="l-variable-parameter">d4aaab6242e0</span>       <span class="l-variable-parameter">22.5kB</span>         <span class="l-variable-parameter">10.2kB</span></span>
-<span class="l-line" data-line="5"><span class="l-function-call">ubuntu:latest</span>        <span class="l-variable-parameter">c35e29c94501</span>        <span class="l-variable-parameter">141MB</span>         <span class="l-variable-parameter">30.8MB</span></span></code></pre>
+<span class="l-line" data-line="3"><span class="l-function-call">fortune-clock:1.0</span>    <span class="l-variable-parameter">a75b53428e21</span>        <span class="l-variable-parameter">260MB</span>         <span class="l-variable-parameter">74.6MB</span></span>
+<span class="l-line" data-line="4"><span class="l-function-call">hello-world:latest</span>   <span class="l-variable-parameter">1e4c05b897a7</span>       <span class="l-variable-parameter">22.6kB</span>         <span class="l-variable-parameter">10.3kB</span></span>
+<span class="l-line" data-line="5"><span class="l-function-call">ubuntu:latest</span>        <span class="l-variable-parameter">a8417def3fc3</span>        <span class="l-variable-parameter">181MB</span>         <span class="l-variable-parameter">44.9MB</span></span></code></pre>
 <p>That image contains the <code>/usr/local/bin/clock.sh</code> script we created, so we can run it directly with
 <code>docker run &lt;image&gt; [command...]</code>:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-punctuation-special">$</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-string-special-path">run</span> <span class="l-string-special-path">--rm</span> <span class="l-string-special-path">fortune-clock:1.0</span> <span class="l-string-special-path">clock.sh</span></span>
-<span class="l-line" data-line="2"><span class="l-function-call">It</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">Mon</span> <span class="l-variable-parameter">Apr</span> <span class="l-number">23</span> <span class="l-variable-parameter">08:55:54</span> <span class="l-variable-parameter">UTC</span> <span class="l-number">2018</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">It</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">Mon</span> <span class="l-variable-parameter">Dec</span> <span class="l-number">7</span> <span class="l-variable-parameter">08:55:54</span> <span class="l-variable-parameter">UTC</span> <span class="l-number">2026</span></span>
 <span class="l-line" data-line="3"><span class="l-function-call">You</span> <span class="l-variable-parameter">will</span> <span class="l-variable-parameter">have</span> <span class="l-variable-parameter">good</span> <span class="l-variable-parameter">luck</span> <span class="l-variable-parameter">and</span> <span class="l-variable-parameter">overcome</span> <span class="l-variable-parameter">many</span> <span class="l-variable-parameter">hardships.</span></span>
 <span class="l-line" data-line="4"></span>
-<span class="l-line" data-line="5"><span class="l-function-call">It</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">Mon</span> <span class="l-variable-parameter">Apr</span> <span class="l-number">23</span> <span class="l-variable-parameter">08:55:59</span> <span class="l-variable-parameter">UTC</span> <span class="l-number">2018</span></span>
+<span class="l-line" data-line="5"><span class="l-function-call">It</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">Mon</span> <span class="l-variable-parameter">Dec</span> <span class="l-number">7</span> <span class="l-variable-parameter">08:55:59</span> <span class="l-variable-parameter">UTC</span> <span class="l-number">2026</span></span>
 <span class="l-line" data-line="6"><span class="l-function-call">While</span> <span class="l-variable-parameter">you</span> <span class="l-variable-parameter">recently</span> <span class="l-variable-parameter">had</span> <span class="l-variable-parameter">your</span> <span class="l-variable-parameter">problems</span> <span class="l-variable-parameter">on</span> <span class="l-variable-parameter">the</span> <span class="l-variable-parameter">run,</span> <span class="l-variable-parameter">they</span>&#39;ve regrouped and</span>
 <span class="l-line" data-line="7">are making another attack.</span></code></pre>
 <p>Again, our <code>clock.sh</code> script is a long-running command (due to the <code>while</code>
@@ -487,14 +507,14 @@ shell based on our <code>fortune-clock:1.0</code> image:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">run</span> <span class="l-variable-parameter">-it</span> <span class="l-variable-parameter">fortune-clock:1.0</span> <span class="l-variable-parameter">bash</span></span>
 <span class="l-line" data-line="2"><span class="l-variable">root</span>@4b38e523336c:/#</span></code></pre>
 <p>This new container is <strong>based off of our <code>fortune-clock:1.0</code> image</strong>, so it
-already contains what we’ve done done so far, i.e. the <code>fortune</code> command is
+already contains what we’ve done so far, i.e. the <code>fortune</code> command is
 already installed and the <code>clock.sh</code> script is where we put it:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-variable">root</span><span class="l-function-call">@4b38e523336c:/#</span> <span class="l-variable-parameter">/usr/games/fortune</span></span>
 <span class="l-line" data-line="2"><span class="l-function-call">You</span> <span class="l-variable-parameter">are</span> <span class="l-variable-parameter">working</span> <span class="l-variable-parameter">under</span> <span class="l-variable-parameter">a</span> <span class="l-variable-parameter">slight</span> <span class="l-variable-parameter">handicap.</span>  <span class="l-variable-parameter">You</span> <span class="l-variable-parameter">happen</span> <span class="l-variable-parameter">to</span> <span class="l-variable-parameter">be</span> <span class="l-variable-parameter">human.</span></span>
 <span class="l-line" data-line="3"></span>
 <span class="l-line" data-line="4"><span class="l-variable">root</span><span class="l-function-call">@4b38e523336c:/#</span> <span class="l-variable-parameter">cat</span> <span class="l-variable-parameter">/usr/local/bin/clock.sh</span></span>
 <span class="l-line" data-line="5"><span class="l-comment">#!/bin/bash</span></span>
-<span class="l-line" data-line="6"><span class="l-function-builtin">trap</span> <span class="l-string">&quot;<span class="l-function-builtin">exit</span>&quot;</span> <span class="l-string-special">SIGKILL</span> <span class="l-string-special">SIGTERM</span> <span class="l-string-special">SIGHUP</span> <span class="l-string-special">SIGINT</span> <span class="l-string-special">EXIT</span></span>
+<span class="l-line" data-line="6"><span class="l-function-builtin">trap</span> <span class="l-string">&quot;<span class="l-function-builtin">exit</span>&quot;</span> <span class="l-string-special">SIGTERM</span> <span class="l-string-special">SIGHUP</span> <span class="l-string-special">SIGINT</span> <span class="l-string-special">EXIT</span></span>
 <span class="l-line" data-line="7"><span class="l-keyword-repeat">while</span> <span class="l-function-builtin">true</span><span class="l-punctuation-delimiter">;</span> <span class="l-keyword-repeat">do</span></span>
 <span class="l-line" data-line="8">  <span class="l-function-builtin">echo</span> <span class="l-variable-parameter">It</span> <span class="l-variable-parameter">is</span> <span class="l-punctuation-special">$(</span><span class="l-function-call">date</span><span class="l-punctuation-special">)</span></span>
 <span class="l-line" data-line="9">  <span class="l-function-call">/usr/games/fortune</span></span>
@@ -507,25 +527,27 @@ already installed and the <code>clock.sh</code> script is where we put it:</p>
 <span class="l-line" data-line="3"><span class="l-function-call">Building</span> <span class="l-variable-parameter">dependency</span> <span class="l-variable-parameter">tree...</span> <span class="l-variable-parameter">Done</span></span>
 <span class="l-line" data-line="4"><span class="l-function-call">Reading</span> <span class="l-variable-parameter">state</span> <span class="l-variable-parameter">information...</span> <span class="l-variable-parameter">Done</span></span>
 <span class="l-line" data-line="5"><span class="l-function-call">The</span> <span class="l-variable-parameter">following</span> <span class="l-variable-parameter">additional</span> <span class="l-variable-parameter">packages</span> <span class="l-variable-parameter">will</span> <span class="l-variable-parameter">be</span> <span class="l-variable-parameter">installed:</span></span>
-<span class="l-line" data-line="6">  <span class="l-function-call">libgdbm-compat4t64</span> <span class="l-variable-parameter">libgdbm6t64</span> <span class="l-variable-parameter">libperl5.38t64</span> <span class="l-variable-parameter">libtext-charwidth-perl</span> <span class="l-variable-parameter">perl</span> <span class="l-variable-parameter">perl-modules-5.38</span></span>
+<span class="l-line" data-line="6">  <span class="l-function-call">libgdbm-compat4t64</span> <span class="l-variable-parameter">libgdbm6t64</span> <span class="l-variable-parameter">libperl5.40</span> <span class="l-variable-parameter">libtext-charwidth-perl</span> <span class="l-variable-parameter">netbase</span> <span class="l-variable-parameter">perl</span> <span class="l-variable-parameter">perl-base</span> <span class="l-variable-parameter">perl-modules-5.40</span></span>
 <span class="l-line" data-line="7"><span class="l-function-call">Suggested</span> <span class="l-variable-parameter">packages:</span></span>
 <span class="l-line" data-line="8">  <span class="l-function-call">filters</span> <span class="l-variable-parameter">cowsay-off</span> <span class="l-variable-parameter">gdbm-l10n</span> <span class="l-variable-parameter">perl-doc</span> <span class="l-variable-parameter">libterm-readline-gnu-perl</span> <span class="l-operator">|</span> <span class="l-function-call">libterm-readline-perl-perl</span> <span class="l-variable-parameter">make</span> <span class="l-variable-parameter">libtap-harness-archive-perl</span></span>
 <span class="l-line" data-line="9"><span class="l-function-call">The</span> <span class="l-variable-parameter">following</span> <span class="l-variable-parameter">NEW</span> <span class="l-variable-parameter">packages</span> <span class="l-variable-parameter">will</span> <span class="l-variable-parameter">be</span> <span class="l-variable-parameter">installed:</span></span>
-<span class="l-line" data-line="10">  <span class="l-function-call">cowsay</span> <span class="l-variable-parameter">libgdbm-compat4t64</span> <span class="l-variable-parameter">libgdbm6t64</span> <span class="l-variable-parameter">libperl5.38t64</span> <span class="l-variable-parameter">libtext-charwidth-perl</span> <span class="l-variable-parameter">perl</span> <span class="l-variable-parameter">perl-modules-5.38</span></span>
-<span class="l-line" data-line="11"><span class="l-number">0</span> <span class="l-variable-parameter">upgraded,</span> <span class="l-number">7</span> <span class="l-variable-parameter">newly</span> <span class="l-variable-parameter">installed,</span> <span class="l-number">0</span> <span class="l-variable-parameter">to</span> <span class="l-variable-parameter">remove</span> <span class="l-variable-parameter">and</span> <span class="l-number">0</span> <span class="l-variable-parameter">not</span> <span class="l-variable-parameter">upgraded.</span></span>
-<span class="l-line" data-line="12"><span class="l-function-call">Need</span> <span class="l-variable-parameter">to</span> <span class="l-variable-parameter">get</span> <span class="l-number">8193</span> <span class="l-variable-parameter">kB</span> <span class="l-variable-parameter">of</span> <span class="l-variable-parameter">archives.</span></span>
-<span class="l-line" data-line="13"><span class="l-function-call">After</span> <span class="l-variable-parameter">this</span> <span class="l-variable-parameter">operation,</span> <span class="l-variable-parameter">52.5</span> <span class="l-variable-parameter">MB</span> <span class="l-variable-parameter">of</span> <span class="l-variable-parameter">additional</span> <span class="l-variable-parameter">disk</span> <span class="l-variable-parameter">space</span> <span class="l-variable-parameter">will</span> <span class="l-variable-parameter">be</span> <span class="l-variable-parameter">used.</span></span>
-<span class="l-line" data-line="14"><span class="l-function-call">Get:1</span> <span class="l-variable-parameter">http://ports.ubuntu.com/ubuntu-ports</span> <span class="l-variable-parameter">noble-updates/main</span> <span class="l-variable-parameter">arm64</span> <span class="l-variable-parameter">perl-modules-5.38</span> <span class="l-variable-parameter">all</span> <span class="l-variable-parameter">5.38.2-3.2ubuntu0.2</span> <span class="l-variable-parameter">[</span><span class="l-number">3110</span> <span class="l-variable-parameter">kB]</span></span>
-<span class="l-line" data-line="15"><span class="l-function-call">...</span></span>
-<span class="l-line" data-line="16"><span class="l-function-call">Fetched</span> <span class="l-number">8193</span> <span class="l-variable-parameter">kB</span> <span class="l-variable-parameter">in</span> <span class="l-variable-parameter">3s</span> <span class="l-punctuation-bracket">(</span><span class="l-number">3197</span> <span class="l-variable-parameter">kB/s</span><span class="l-punctuation-bracket">)</span></span>
-<span class="l-line" data-line="17"><span class="l-function-call">...</span></span></code></pre>
+<span class="l-line" data-line="10">  <span class="l-function-call">cowsay</span> <span class="l-variable-parameter">libgdbm-compat4t64</span> <span class="l-variable-parameter">libgdbm6t64</span> <span class="l-variable-parameter">libperl5.40</span> <span class="l-variable-parameter">libtext-charwidth-perl</span> <span class="l-variable-parameter">netbase</span> <span class="l-variable-parameter">perl</span> <span class="l-variable-parameter">perl-modules-5.40</span></span>
+<span class="l-line" data-line="11"><span class="l-function-call">The</span> <span class="l-variable-parameter">following</span> <span class="l-variable-parameter">packages</span> <span class="l-variable-parameter">will</span> <span class="l-variable-parameter">be</span> <span class="l-variable-parameter">upgraded:</span></span>
+<span class="l-line" data-line="12">  <span class="l-function-call">perl-base</span></span>
+<span class="l-line" data-line="13"><span class="l-number">1</span> <span class="l-variable-parameter">upgraded,</span> <span class="l-number">8</span> <span class="l-variable-parameter">newly</span> <span class="l-variable-parameter">installed,</span> <span class="l-number">0</span> <span class="l-variable-parameter">to</span> <span class="l-variable-parameter">remove</span> <span class="l-variable-parameter">and</span> <span class="l-number">10</span> <span class="l-variable-parameter">not</span> <span class="l-variable-parameter">upgraded.</span></span>
+<span class="l-line" data-line="14"><span class="l-function-call">Need</span> <span class="l-variable-parameter">to</span> <span class="l-variable-parameter">get</span> <span class="l-variable-parameter">10.1</span> <span class="l-variable-parameter">MB</span> <span class="l-variable-parameter">of</span> <span class="l-variable-parameter">archives.</span></span>
+<span class="l-line" data-line="15"><span class="l-function-call">After</span> <span class="l-variable-parameter">this</span> <span class="l-variable-parameter">operation,</span> <span class="l-variable-parameter">53.5</span> <span class="l-variable-parameter">MB</span> <span class="l-variable-parameter">of</span> <span class="l-variable-parameter">additional</span> <span class="l-variable-parameter">disk</span> <span class="l-variable-parameter">space</span> <span class="l-variable-parameter">will</span> <span class="l-variable-parameter">be</span> <span class="l-variable-parameter">used.</span></span>
+<span class="l-line" data-line="16"><span class="l-function-call">Get:1</span> <span class="l-variable-parameter">http://archive.ubuntu.com/ubuntu</span> <span class="l-variable-parameter">resolute-updates/main</span> <span class="l-variable-parameter">arm64</span> <span class="l-variable-parameter">perl-base</span> <span class="l-variable-parameter">arm64</span> <span class="l-variable-parameter">5.40.1-7ubuntu0.5</span> <span class="l-variable-parameter">[</span><span class="l-number">1784</span> <span class="l-variable-parameter">kB]</span></span>
+<span class="l-line" data-line="17"><span class="l-function-call">...</span></span>
+<span class="l-line" data-line="18"><span class="l-function-call">Fetched</span> <span class="l-variable-parameter">10.1</span> <span class="l-variable-parameter">MB</span> <span class="l-variable-parameter">in</span> <span class="l-variable-parameter">1s</span> <span class="l-punctuation-bracket">(</span><span class="l-number">6956</span> <span class="l-variable-parameter">kB/s</span><span class="l-punctuation-bracket">)</span></span>
+<span class="l-line" data-line="19"><span class="l-function-call">...</span></span></code></pre>
 <p>Edit the clock script with your favorite editor:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-variable">root</span><span class="l-function-call">@4b38e523336c:/#</span> <span class="l-variable-parameter">nano</span> <span class="l-variable-parameter">/usr/local/bin/clock.sh</span>  <span class="l-comment"># or vim</span></span></code></pre>
 <p>Modify the line calling <code>fortune</code> to pipe into the <code>cowsay</code> command:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-function-call">/usr/games/fortune</span> <span class="l-operator">|</span> <span class="l-function-call">/usr/games/cowsay</span></span></code></pre>
 <p>The final script should look like this:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-keyword-directive">#!/bin/bash</span></span>
-<span class="l-line" data-line="2"><span class="l-function-builtin">trap</span> <span class="l-string">&quot;<span class="l-function-builtin">exit</span>&quot;</span> <span class="l-string-special">SIGKILL</span> <span class="l-string-special">SIGTERM</span> <span class="l-string-special">SIGHUP</span> <span class="l-string-special">SIGINT</span> <span class="l-string-special">EXIT</span></span>
+<span class="l-line" data-line="2"><span class="l-function-builtin">trap</span> <span class="l-string">&quot;<span class="l-function-builtin">exit</span>&quot;</span> <span class="l-string-special">SIGTERM</span> <span class="l-string-special">SIGHUP</span> <span class="l-string-special">SIGINT</span> <span class="l-string-special">EXIT</span></span>
 <span class="l-line" data-line="3"><span class="l-keyword-repeat">while</span> <span class="l-function-builtin">true</span><span class="l-punctuation-delimiter">;</span> <span class="l-keyword-repeat">do</span></span>
 <span class="l-line" data-line="4">  <span class="l-function-builtin">echo</span> <span class="l-variable-parameter">It</span> <span class="l-variable-parameter">is</span> <span class="l-punctuation-special">$(</span><span class="l-function-call">date</span><span class="l-punctuation-special">)</span></span>
 <span class="l-line" data-line="5">  <span class="l-function-call">/usr/games/fortune</span> <span class="l-operator">|</span> <span class="l-function-call">/usr/games/cowsay</span></span>
@@ -534,7 +556,7 @@ already installed and the <code>clock.sh</code> script is where we put it:</p>
 <span class="l-line" data-line="8"><span class="l-keyword-repeat">done</span></span></code></pre>
 <p>Test your improved clock script:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-variable">root</span><span class="l-function-call">@4b38e523336c:/#</span> <span class="l-variable-parameter">clock.sh</span></span>
-<span class="l-line" data-line="2"><span class="l-function-call">It</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">Mon</span> <span class="l-variable-parameter">Apr</span> <span class="l-number">23</span> <span class="l-variable-parameter">09:02:21</span> <span class="l-variable-parameter">UTC</span> <span class="l-number">2018</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">It</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">Mon</span> <span class="l-variable-parameter">Dec</span> <span class="l-number">7</span> <span class="l-variable-parameter">09:02:21</span> <span class="l-variable-parameter">UTC</span> <span class="l-number">2026</span></span>
 <span class="l-line" data-line="3"> <span class="l-function-call">____________________________________</span></span>
 <span class="l-line" data-line="4"><span class="l-function-call">/</span> <span class="l-variable-parameter">Look</span> <span class="l-variable-parameter">afar</span> <span class="l-variable-parameter">and</span> <span class="l-variable-parameter">see</span> <span class="l-variable-parameter">the</span> <span class="l-variable-parameter">end</span> <span class="l-variable-parameter">from</span> <span class="l-variable-parameter">the</span> \</span>
 <span class="l-line" data-line="5">\ <span class="l-variable-parameter">beginning.</span>                         <span class="l-variable-parameter">/</span></span>
@@ -545,7 +567,7 @@ already installed and the <code>clock.sh</code> script is where we put it:</p>
 <span class="l-line" data-line="10">                <span class="l-operator">||</span><span class="l-function-call">----w</span> <span class="l-operator">|</span></span>
 <span class="l-line" data-line="11">                <span class="l-operator">||</span>     <span class="l-operator">||</span></span>
 <span class="l-line" data-line="12"></span>
-<span class="l-line" data-line="13"><span class="l-function-call">It</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">Mon</span> <span class="l-variable-parameter">Apr</span> <span class="l-number">23</span> <span class="l-variable-parameter">09:02:26</span> <span class="l-variable-parameter">UTC</span> <span class="l-number">2018</span></span>
+<span class="l-line" data-line="13"><span class="l-function-call">It</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">Mon</span> <span class="l-variable-parameter">Dec</span> <span class="l-number">7</span> <span class="l-variable-parameter">09:02:26</span> <span class="l-variable-parameter">UTC</span> <span class="l-number">2026</span></span>
 <span class="l-line" data-line="14"> <span class="l-function-call">_______________________________________</span></span>
 <span class="l-line" data-line="15"><span class="l-function-call">/</span> <span class="l-variable-parameter">One</span> <span class="l-variable-parameter">of</span> <span class="l-variable-parameter">the</span> <span class="l-variable-parameter">most</span> <span class="l-variable-parameter">striking</span> <span class="l-variable-parameter">differences</span>  \</span>
 <span class="l-line" data-line="16"><span class="l-operator">|</span> <span class="l-function-call">between</span> <span class="l-variable-parameter">a</span> <span class="l-variable-parameter">cat</span> <span class="l-variable-parameter">and</span> <span class="l-variable-parameter">a</span> <span class="l-variable-parameter">lie</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">that</span> <span class="l-variable-parameter">a</span> <span class="l-variable-parameter">cat</span> <span class="l-operator">|</span></span>
@@ -569,17 +591,17 @@ original clock script, and the newest one we just stopped:</p>
 <span class="l-line" data-line="4"><span class="l-function-call">e07f81d7941d</span>   <span class="l-variable-parameter">ubuntu</span>              <span class="l-string">&quot;bash&quot;</span>    <span class="l-number">12</span> <span class="l-variable-parameter">minutes</span> <span class="l-variable-parameter">ago</span>   <span class="l-variable-parameter">Exited</span> <span class="l-punctuation-bracket">(</span><span class="l-number">130</span><span class="l-punctuation-bracket">)</span> <span class="l-number">6</span> <span class="l-variable-parameter">minutes</span> <span class="l-variable-parameter">ago</span>                      <span class="l-variable-parameter">sweet_euclid</span></span></code></pre>
 <p>Let’s create an image from that latest container, in this case <code>peaceful_turing</code>:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">commit</span> <span class="l-variable-parameter">peaceful_turing</span> <span class="l-variable-parameter">fortune-clock:2.0</span></span>
-<span class="l-line" data-line="2"><span class="l-function-call">sha256:92bfbc9e4c4c68a8427a9c00f26aadb6f7112b41db19a53d4b29d1d6f68de25f</span></span></code></pre>
+<span class="l-line" data-line="2"><span class="l-function-call">sha256:2a68c54153c20c02f6c8d093f0f5e0e64a50aecc6c3ad783bcdcde9969637662</span></span></code></pre>
 <p>As before, the image is available in the list of images:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">images</span></span>
 <span class="l-line" data-line="2"><span class="l-function-call">IMAGE</span>                <span class="l-variable-parameter">ID</span>             <span class="l-variable-parameter">DISK</span> <span class="l-variable-parameter">USAGE</span>   <span class="l-variable-parameter">CONTENT</span> <span class="l-variable-parameter">SIZE</span></span>
-<span class="l-line" data-line="3"><span class="l-function-call">fortune-clock:1.0</span>    <span class="l-variable-parameter">2e94440daea5</span>        <span class="l-variable-parameter">351MB</span>         <span class="l-variable-parameter">94.8MB</span></span>
-<span class="l-line" data-line="4"><span class="l-function-call">fortune-clock:2.0</span>    <span class="l-variable-parameter">bc673d466633</span>        <span class="l-variable-parameter">420MB</span>          <span class="l-variable-parameter">107MB</span></span>
-<span class="l-line" data-line="5"><span class="l-function-call">hello-world:latest</span>   <span class="l-variable-parameter">d4aaab6242e0</span>       <span class="l-variable-parameter">22.5kB</span>         <span class="l-variable-parameter">10.2kB</span></span>
-<span class="l-line" data-line="6"><span class="l-function-call">ubuntu:latest</span>        <span class="l-variable-parameter">c35e29c94501</span>        <span class="l-variable-parameter">141MB</span>         <span class="l-variable-parameter">30.8MB</span></span></code></pre>
+<span class="l-line" data-line="3"><span class="l-function-call">fortune-clock:1.0</span>    <span class="l-variable-parameter">a75b53428e21</span>        <span class="l-variable-parameter">260MB</span>         <span class="l-variable-parameter">74.6MB</span></span>
+<span class="l-line" data-line="4"><span class="l-function-call">fortune-clock:2.0</span>    <span class="l-variable-parameter">2a68c54153c2</span>        <span class="l-variable-parameter">344MB</span>         <span class="l-variable-parameter">89.5MB</span></span>
+<span class="l-line" data-line="5"><span class="l-function-call">hello-world:latest</span>   <span class="l-variable-parameter">1e4c05b897a7</span>       <span class="l-variable-parameter">22.6kB</span>         <span class="l-variable-parameter">10.3kB</span></span>
+<span class="l-line" data-line="6"><span class="l-function-call">ubuntu:latest</span>        <span class="l-variable-parameter">a8417def3fc3</span>        <span class="l-variable-parameter">181MB</span>         <span class="l-variable-parameter">44.9MB</span></span></code></pre>
 <p>You can run it:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">run</span> <span class="l-variable-parameter">--rm</span> <span class="l-variable-parameter">fortune-clock:2.0</span> <span class="l-variable-parameter">clock.sh</span></span>
-<span class="l-line" data-line="2"><span class="l-function-call">It</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">Mon</span> <span class="l-variable-parameter">Apr</span> <span class="l-number">23</span> <span class="l-variable-parameter">09:06:21</span> <span class="l-variable-parameter">UTC</span> <span class="l-number">2018</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">It</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">Mon</span> <span class="l-variable-parameter">Dec</span> <span class="l-number">7</span> <span class="l-variable-parameter">09:06:21</span> <span class="l-variable-parameter">UTC</span> <span class="l-number">2026</span></span>
 <span class="l-line" data-line="3"> <span class="l-function-call">________________________________________</span></span>
 <span class="l-line" data-line="4"><span class="l-function-call">/</span> <span class="l-variable-parameter">Living</span> <span class="l-variable-parameter">your</span> <span class="l-variable-parameter">life</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">a</span> <span class="l-variable-parameter">task</span> <span class="l-variable-parameter">so</span>          \</span>
 <span class="l-line" data-line="5"><span class="l-operator">|</span> <span class="l-function-call">difficult,</span> <span class="l-variable-parameter">it</span> <span class="l-variable-parameter">has</span> <span class="l-variable-parameter">never</span> <span class="l-variable-parameter">been</span> <span class="l-variable-parameter">attempted</span> <span class="l-operator">|</span></span>
@@ -594,7 +616,7 @@ original clock script, and the newest one we just stopped:</p>
 <p>Your <strong>previous image is still available</strong> under the <code>1.0</code> tag. You can run it
 again:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">run</span> <span class="l-variable-parameter">--rm</span> <span class="l-variable-parameter">fortune-clock:1.0</span> <span class="l-variable-parameter">clock.sh</span></span>
-<span class="l-line" data-line="2"><span class="l-function-call">It</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">Mon</span> <span class="l-variable-parameter">Apr</span> <span class="l-number">23</span> <span class="l-variable-parameter">09:08:04</span> <span class="l-variable-parameter">UTC</span> <span class="l-number">2018</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">It</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">Mon</span> <span class="l-variable-parameter">Dec</span> <span class="l-number">7</span> <span class="l-variable-parameter">09:08:04</span> <span class="l-variable-parameter">UTC</span> <span class="l-number">2026</span></span>
 <span class="l-line" data-line="3"><span class="l-function-call">You</span> <span class="l-variable-parameter">attempt</span> <span class="l-variable-parameter">things</span> <span class="l-variable-parameter">that</span> <span class="l-variable-parameter">you</span> <span class="l-variable-parameter">do</span> <span class="l-variable-parameter">not</span> <span class="l-variable-parameter">even</span> <span class="l-variable-parameter">plan</span> <span class="l-variable-parameter">because</span> <span class="l-variable-parameter">of</span> <span class="l-variable-parameter">your</span> <span class="l-variable-parameter">extreme</span> <span class="l-variable-parameter">stupidity.</span></span></code></pre>
 <p>Use Ctrl-C to stop the script (and the container).</p>
 <h3 id="run-containers-in-the-background">Run containers in the background<a href="#run-containers-in-the-background" aria-label="Link to heading 'Run containers in the background'" data-heading-content="Run containers in the background" class="anchor"></a></h3>
@@ -615,7 +637,7 @@ running with <code>docker ps</code>, and that it has the correct name:</p>
 <p>You can use the <code>docker logs &lt;container&gt;</code> command to see the <strong>output of a
 container running in the background</strong>:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">logs</span> <span class="l-variable-parameter">clock</span></span>
-<span class="l-line" data-line="2"><span class="l-function-call">It</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">Mon</span> <span class="l-variable-parameter">Apr</span> <span class="l-number">23</span> <span class="l-variable-parameter">09:12:06</span> <span class="l-variable-parameter">UTC</span> <span class="l-number">2018</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">It</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">Mon</span> <span class="l-variable-parameter">Dec</span> <span class="l-number">7</span> <span class="l-variable-parameter">09:12:06</span> <span class="l-variable-parameter">UTC</span> <span class="l-number">2026</span></span>
 <span class="l-line" data-line="3"> <span class="l-function-call">_____________________________________</span></span>
 <span class="l-line" data-line="4"><span class="l-operator">&lt;</span> <span class="l-string-special-path">Excellent</span> <span class="l-function-call">day</span> <span class="l-variable-parameter">to</span> <span class="l-variable-parameter">have</span> <span class="l-variable-parameter">a</span> <span class="l-variable-parameter">rotten</span> <span class="l-variable-parameter">day.</span> <span class="l-operator">&gt;</span></span>
 <span class="l-line" data-line="5"> <span class="l-string-special-path">-------------------------------------</span></span>
@@ -627,7 +649,7 @@ container running in the background</strong>:</p>
 <span class="l-line" data-line="11"><span class="l-function-call">...</span></span></code></pre>
 <p>Add the <code>-f</code> option to keep following the log <strong>output in real time</strong>:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">logs</span> <span class="l-variable-parameter">-f</span> <span class="l-variable-parameter">clock</span></span>
-<span class="l-line" data-line="2"><span class="l-function-call">It</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">Mon</span> <span class="l-variable-parameter">Apr</span> <span class="l-number">23</span> <span class="l-variable-parameter">09:13:36</span> <span class="l-variable-parameter">UTC</span> <span class="l-number">2018</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">It</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">Mon</span> <span class="l-variable-parameter">Dec</span> <span class="l-number">7</span> <span class="l-variable-parameter">09:13:36</span> <span class="l-variable-parameter">UTC</span> <span class="l-number">2026</span></span>
 <span class="l-line" data-line="3"> <span class="l-function-call">_________________________________________</span></span>
 <span class="l-line" data-line="4"><span class="l-function-call">/</span> <span class="l-variable-parameter">I</span> <span class="l-variable-parameter">have</span> <span class="l-variable-parameter">never</span> <span class="l-variable-parameter">let</span> <span class="l-variable-parameter">my</span> <span class="l-variable-parameter">schooling</span> <span class="l-variable-parameter">interfere</span> \</span>
 <span class="l-line" data-line="5"><span class="l-operator">|</span> <span class="l-function-call">with</span> <span class="l-variable-parameter">my</span> <span class="l-variable-parameter">education.</span>                      <span class="l-operator">|</span></span>
@@ -646,10 +668,10 @@ background. You simply stopped following the logs.</p>
 command:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">stop</span> <span class="l-variable-parameter">clock</span></span>
 <span class="l-line" data-line="2"><span class="l-function-call">clock</span></span></code></pre>
-<p>You can check that is has indeed stopped:</p>
+<p>You can check that it has indeed stopped:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">ps</span> <span class="l-variable-parameter">-a</span></span>
 <span class="l-line" data-line="2"><span class="l-function-call">CONTAINER</span> <span class="l-variable-parameter">ID</span>   <span class="l-variable-parameter">IMAGE</span>               <span class="l-variable-parameter">COMMAND</span>      <span class="l-variable-parameter">CREATED</span>              <span class="l-variable-parameter">STATUS</span>                        <span class="l-variable-parameter">PORTS</span>     <span class="l-variable-parameter">NAMES</span></span>
-<span class="l-line" data-line="3"><span class="l-function-call">06eb72c21805</span>   <span class="l-variable-parameter">fortune-clock:2.0</span>   <span class="l-string">&quot;clock.sh&quot;</span>   <span class="l-variable-parameter">About</span> <span class="l-variable-parameter">a</span> <span class="l-variable-parameter">minute</span> <span class="l-variable-parameter">ago</span>   <span class="l-variable-parameter">Exited</span> <span class="l-punctuation-bracket">(</span><span class="l-number">137</span><span class="l-punctuation-bracket">)</span> <span class="l-number">3</span> <span class="l-variable-parameter">seconds</span> <span class="l-variable-parameter">ago</span>              <span class="l-variable-parameter">clock</span></span>
+<span class="l-line" data-line="3"><span class="l-function-call">06eb72c21805</span>   <span class="l-variable-parameter">fortune-clock:2.0</span>   <span class="l-string">&quot;clock.sh&quot;</span>   <span class="l-variable-parameter">About</span> <span class="l-variable-parameter">a</span> <span class="l-variable-parameter">minute</span> <span class="l-variable-parameter">ago</span>   <span class="l-variable-parameter">Exited</span> <span class="l-punctuation-bracket">(</span><span class="l-number">0</span><span class="l-punctuation-bracket">)</span> <span class="l-number">3</span> <span class="l-variable-parameter">seconds</span> <span class="l-variable-parameter">ago</span>                <span class="l-variable-parameter">clock</span></span>
 <span class="l-line" data-line="4"><span class="l-function-call">4b38e523336c</span>   <span class="l-variable-parameter">fortune-clock:1.0</span>   <span class="l-string">&quot;bash&quot;</span>       <span class="l-number">7</span> <span class="l-variable-parameter">minutes</span> <span class="l-variable-parameter">ago</span>        <span class="l-variable-parameter">Exited</span> <span class="l-punctuation-bracket">(</span><span class="l-number">130</span><span class="l-punctuation-bracket">)</span> <span class="l-number">3</span> <span class="l-variable-parameter">minutes</span> <span class="l-variable-parameter">ago</span>              <span class="l-variable-parameter">peaceful_turing</span></span>
 <span class="l-line" data-line="5"><span class="l-function-call">e07f81d7941d</span>   <span class="l-variable-parameter">ubuntu</span>              <span class="l-string">&quot;bash&quot;</span>       <span class="l-number">16</span> <span class="l-variable-parameter">minutes</span> <span class="l-variable-parameter">ago</span>       <span class="l-variable-parameter">Exited</span> <span class="l-punctuation-bracket">(</span><span class="l-number">130</span><span class="l-punctuation-bracket">)</span> <span class="l-number">10</span> <span class="l-variable-parameter">minutes</span> <span class="l-variable-parameter">ago</span>             <span class="l-variable-parameter">sweet_euclid</span></span></code></pre>
 <p>You can <strong>restart</strong> it with the <code>docker start &lt;container&gt;</code> command. This will
@@ -657,11 +679,12 @@ command:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">start</span> <span class="l-variable-parameter">clock</span></span>
 <span class="l-line" data-line="2"><span class="l-function-call">clock</span></span></code></pre>
 <p>It’s running again:</p>
-<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-function-call">CONTAINER</span> <span class="l-variable-parameter">ID</span>   <span class="l-variable-parameter">IMAGE</span>               <span class="l-variable-parameter">COMMAND</span>      <span class="l-variable-parameter">CREATED</span>         <span class="l-variable-parameter">STATUS</span>         <span class="l-variable-parameter">PORTS</span>     <span class="l-variable-parameter">NAMES</span></span>
-<span class="l-line" data-line="2"><span class="l-function-call">06eb72c21805</span>   <span class="l-variable-parameter">fortune-clock:2.0</span>   <span class="l-string">&quot;clock.sh&quot;</span>   <span class="l-number">2</span> <span class="l-variable-parameter">minutes</span> <span class="l-variable-parameter">ago</span>   <span class="l-variable-parameter">Up</span> <span class="l-number">3</span> <span class="l-variable-parameter">seconds</span>             <span class="l-variable-parameter">clock</span></span></code></pre>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">ps</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">CONTAINER</span> <span class="l-variable-parameter">ID</span>   <span class="l-variable-parameter">IMAGE</span>               <span class="l-variable-parameter">COMMAND</span>      <span class="l-variable-parameter">CREATED</span>         <span class="l-variable-parameter">STATUS</span>         <span class="l-variable-parameter">PORTS</span>     <span class="l-variable-parameter">NAMES</span></span>
+<span class="l-line" data-line="3"><span class="l-function-call">06eb72c21805</span>   <span class="l-variable-parameter">fortune-clock:2.0</span>   <span class="l-string">&quot;clock.sh&quot;</span>   <span class="l-number">2</span> <span class="l-variable-parameter">minutes</span> <span class="l-variable-parameter">ago</span>   <span class="l-variable-parameter">Up</span> <span class="l-number">3</span> <span class="l-variable-parameter">seconds</span>             <span class="l-variable-parameter">clock</span></span></code></pre>
 <p>You can follow its logs again:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-punctuation-special">$</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-string-special-path">logs</span> <span class="l-string-special-path">-f</span> <span class="l-string-special-path">clock</span></span>
-<span class="l-line" data-line="2"><span class="l-function-call">It</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">Mon</span> <span class="l-variable-parameter">Apr</span> <span class="l-number">23</span> <span class="l-variable-parameter">09:14:50</span> <span class="l-variable-parameter">UTC</span> <span class="l-number">2018</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">It</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">Mon</span> <span class="l-variable-parameter">Dec</span> <span class="l-number">7</span> <span class="l-variable-parameter">09:14:50</span> <span class="l-variable-parameter">UTC</span> <span class="l-number">2026</span></span>
 <span class="l-line" data-line="3"> <span class="l-function-call">_________________________________</span></span>
 <span class="l-line" data-line="4"><span class="l-operator">&lt;</span> <span class="l-string-special-path">So</span> <span class="l-function-call">you</span>&#39;re back... about time... &gt;</span>
 <span class="l-line" data-line="5"> ---------------------------------</span>
@@ -693,13 +716,13 @@ one at the same time:</p>
 <span class="l-line" data-line="4"><span class="l-function-call">25c9016ce01f</span>   <span class="l-variable-parameter">fortune-clock:1.0</span>   <span class="l-string">&quot;clock.sh&quot;</span>   <span class="l-number">8</span> <span class="l-variable-parameter">seconds</span> <span class="l-variable-parameter">ago</span>   <span class="l-variable-parameter">Up</span> <span class="l-number">8</span> <span class="l-variable-parameter">seconds</span>             <span class="l-variable-parameter">old-clock</span></span></code></pre>
 <p>Each container is running based on the correct image, as you can see by their output:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">logs</span> <span class="l-variable-parameter">old-clock</span></span>
-<span class="l-line" data-line="2"><span class="l-function-call">It</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">Mon</span> <span class="l-variable-parameter">Apr</span> <span class="l-number">23</span> <span class="l-variable-parameter">09:39:18</span> <span class="l-variable-parameter">UTC</span> <span class="l-number">2018</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">It</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">Mon</span> <span class="l-variable-parameter">Dec</span> <span class="l-number">7</span> <span class="l-variable-parameter">09:39:18</span> <span class="l-variable-parameter">UTC</span> <span class="l-number">2026</span></span>
 <span class="l-line" data-line="3"><span class="l-function-call">Too</span> <span class="l-variable-parameter">much</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">just</span> <span class="l-variable-parameter">enough.</span></span>
 <span class="l-line" data-line="4">                <span class="l-function-call">--</span> <span class="l-variable-parameter">Mark</span> <span class="l-variable-parameter">Twain,</span> <span class="l-variable-parameter">on</span> <span class="l-variable-parameter">whiskey</span></span>
 <span class="l-line" data-line="5"><span class="l-function-call">...</span></span>
 <span class="l-line" data-line="6"></span>
 <span class="l-line" data-line="7">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">logs</span> <span class="l-variable-parameter">new-clock</span></span>
-<span class="l-line" data-line="8"><span class="l-function-call">It</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">Mon</span> <span class="l-variable-parameter">Apr</span> <span class="l-number">23</span> <span class="l-variable-parameter">09:40:36</span> <span class="l-variable-parameter">UTC</span> <span class="l-number">2018</span></span>
+<span class="l-line" data-line="8"><span class="l-function-call">It</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">Mon</span> <span class="l-variable-parameter">Dec</span> <span class="l-number">7</span> <span class="l-variable-parameter">09:40:36</span> <span class="l-variable-parameter">UTC</span> <span class="l-number">2026</span></span>
 <span class="l-line" data-line="9"> <span class="l-function-call">____________________________________</span></span>
 <span class="l-line" data-line="10"><span class="l-function-call">/</span> <span class="l-variable-parameter">You</span> <span class="l-variable-parameter">have</span> <span class="l-variable-parameter">many</span> <span class="l-variable-parameter">friends</span> <span class="l-variable-parameter">and</span> <span class="l-variable-parameter">very</span> <span class="l-variable-parameter">few</span> \</span>
 <span class="l-line" data-line="11">\ <span class="l-variable-parameter">living</span> <span class="l-variable-parameter">enemies.</span>                    <span class="l-variable-parameter">/</span></span>
@@ -721,25 +744,27 @@ name or ID. Let’s see what layers the <code>ubuntu</code> image has:</p>
 <span class="l-line" data-line="3">  <span class="l-string">&quot;RootFS&quot;:</span> <span class="l-variable-parameter">{</span></span>
 <span class="l-line" data-line="4">    <span class="l-string">&quot;Type&quot;:</span> <span class="l-string">&quot;layers&quot;</span><span class="l-variable-parameter">,</span></span>
 <span class="l-line" data-line="5">    <span class="l-string">&quot;Layers&quot;:</span> <span class="l-variable-parameter">[</span></span>
-<span class="l-line" data-line="6">      <span class="l-string">&quot;sha256:a8777d7885428f109ae6a59eec92d9aad13dd105afe5c44aadc1fcad90550610&quot;</span></span>
-<span class="l-line" data-line="7">    <span class="l-function-call">]</span></span>
-<span class="l-line" data-line="8">  <span class="l-string">},</span></span>
-<span class="l-line" data-line="9"><span class="l-function-call">...</span></span></code></pre>
-<p>Each layer is identified by a hash based on previous layer’s hash and the state when the layer was
-created. This is similar to commit hashes in a Git repository.</p>
+<span class="l-line" data-line="6">      <span class="l-string">&quot;sha256:7a7d0d19fafadcb85b317f3e23c52c12dd5100897d20f23cd536d63beb297ec2&quot;,</span></span>
+<span class="l-line" data-line="7">      <span class="l-string">&quot;sha256:7d3f3df3f042a22ef12760d577bf6b32dd20f38a64fa943c7fe2db6446446a17&quot;</span></span>
+<span class="l-line" data-line="8">    <span class="l-function-call">]</span></span>
+<span class="l-line" data-line="9">  <span class="l-string">},</span></span>
+<span class="l-line" data-line="10"><span class="l-function-call">...</span></span></code></pre>
+<p>Each layer is identified by a hash of its contents. Git does the same with the
+files you commit: the same contents always have the same hash.</p>
 <p>Let’s check the layers of our first <code>fortune-clock:1.0</code> image:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">inspect</span> <span class="l-variable-parameter">fortune-clock:1.0</span></span>
 <span class="l-line" data-line="2"><span class="l-function-call">...</span></span>
 <span class="l-line" data-line="3">  <span class="l-string">&quot;RootFS&quot;:</span> <span class="l-variable-parameter">{</span></span>
 <span class="l-line" data-line="4">    <span class="l-string">&quot;Layers&quot;:</span> <span class="l-variable-parameter">[</span></span>
-<span class="l-line" data-line="5">      <span class="l-string">&quot;sha256:a8777d7885428f109ae6a59eec92d9aad13dd105afe5c44aadc1fcad90550610&quot;,</span></span>
-<span class="l-line" data-line="6">      <span class="l-string">&quot;sha256:f144e7fc5f9b65143a8e22419e39bf947fbe343a42510e1b862cfcf36817d295&quot;</span></span>
-<span class="l-line" data-line="7">    <span class="l-string">],</span></span>
-<span class="l-line" data-line="8">    <span class="l-string">&quot;Type&quot;:</span> <span class="l-string">&quot;layers&quot;</span></span>
-<span class="l-line" data-line="9">  <span class="l-string">},</span></span>
-<span class="l-line" data-line="10"><span class="l-function-call">...</span></span></code></pre>
+<span class="l-line" data-line="5">      <span class="l-string">&quot;sha256:7a7d0d19fafadcb85b317f3e23c52c12dd5100897d20f23cd536d63beb297ec2&quot;,</span></span>
+<span class="l-line" data-line="6">      <span class="l-string">&quot;sha256:7d3f3df3f042a22ef12760d577bf6b32dd20f38a64fa943c7fe2db6446446a17&quot;,</span></span>
+<span class="l-line" data-line="7">      <span class="l-string">&quot;sha256:e53b43c8bd59dbb35d1eaafc4fdb2456609f4db0cec79965db7f73665c4de64f&quot;</span></span>
+<span class="l-line" data-line="8">    <span class="l-string">],</span></span>
+<span class="l-line" data-line="9">    <span class="l-string">&quot;Type&quot;:</span> <span class="l-string">&quot;layers&quot;</span></span>
+<span class="l-line" data-line="10">  <span class="l-string">},</span></span>
+<span class="l-line" data-line="11"><span class="l-function-call">...</span></span></code></pre>
 <p>Note that the layers are the same as the <code>ubuntu</code> image, with an additional one
-at the end (starting with <code>f144e7fc5</code>). This additional layer contains the
+at the end (starting with <code>e53b43c8b</code>). This additional layer contains the
 changes we made compared to the original <code>ubuntu</code> image, i.e.:</p>
 <ul>
 <li>Update the package lists with <code>apt update</code></li>
@@ -747,23 +772,23 @@ changes we made compared to the original <code>ubuntu</code> image, i.e.:</p>
 <li>Install <code>nano</code> or <code>vim</code></li>
 <li>Create the <code>/usr/local/bin/clock.sh</code> script</li>
 </ul>
-<p>The new hash (starting with <code>f144e7fc5</code>) is based both on these changes and the
-previous hash (starting with <code>a8777d788</code>), and it <strong>uniquely identifies this
-layer</strong>.</p>
+<p>The new hash (starting with <code>e53b43c8b</code>) is computed from these changes, and it
+<strong>uniquely identifies this layer</strong>.</p>
 <p>Take a look at the layers of our second <code>fortune-clock:2.0</code> image:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">inspect</span> <span class="l-variable-parameter">fortune-clock:2.0</span></span>
 <span class="l-line" data-line="2"><span class="l-function-call">...</span></span>
 <span class="l-line" data-line="3">  <span class="l-string">&quot;RootFS&quot;:</span> <span class="l-variable-parameter">{</span></span>
 <span class="l-line" data-line="4">    <span class="l-string">&quot;Layers&quot;:</span> <span class="l-variable-parameter">[</span></span>
-<span class="l-line" data-line="5">      <span class="l-string">&quot;sha256:a8777d7885428f109ae6a59eec92d9aad13dd105afe5c44aadc1fcad90550610&quot;,</span></span>
-<span class="l-line" data-line="6">      <span class="l-string">&quot;sha256:f144e7fc5f9b65143a8e22419e39bf947fbe343a42510e1b862cfcf36817d295&quot;,</span></span>
-<span class="l-line" data-line="7">      <span class="l-string">&quot;sha256:8549c8f7e09546a3c750575e1eb27984c435d903d4286ba890beda628cb2a77e&quot;</span></span>
-<span class="l-line" data-line="8">    <span class="l-string">],</span></span>
-<span class="l-line" data-line="9">    <span class="l-string">&quot;Type&quot;:</span> <span class="l-string">&quot;layers&quot;</span></span>
-<span class="l-line" data-line="10">  <span class="l-string">},</span></span>
-<span class="l-line" data-line="11"><span class="l-function-call">...</span></span></code></pre>
-<p>Again, we see the same layers, including the <code>f144e7fc5</code> layer from the
-<code>fortune-clock:1.0</code> image, and an additional layer (starting with <code>8549c8f7e</code>).
+<span class="l-line" data-line="5">      <span class="l-string">&quot;sha256:7a7d0d19fafadcb85b317f3e23c52c12dd5100897d20f23cd536d63beb297ec2&quot;,</span></span>
+<span class="l-line" data-line="6">      <span class="l-string">&quot;sha256:7d3f3df3f042a22ef12760d577bf6b32dd20f38a64fa943c7fe2db6446446a17&quot;,</span></span>
+<span class="l-line" data-line="7">      <span class="l-string">&quot;sha256:e53b43c8bd59dbb35d1eaafc4fdb2456609f4db0cec79965db7f73665c4de64f&quot;,</span></span>
+<span class="l-line" data-line="8">      <span class="l-string">&quot;sha256:2754544928b57bad96902bd459a04ff62c688ea7a6423b1920f3d201c675d702&quot;</span></span>
+<span class="l-line" data-line="9">    <span class="l-string">],</span></span>
+<span class="l-line" data-line="10">    <span class="l-string">&quot;Type&quot;:</span> <span class="l-string">&quot;layers&quot;</span></span>
+<span class="l-line" data-line="11">  <span class="l-string">},</span></span>
+<span class="l-line" data-line="12"><span class="l-function-call">...</span></span></code></pre>
+<p>Again, we see the same layers, including the <code>e53b43c8b</code> layer from the
+<code>fortune-clock:1.0</code> image, and an additional layer (starting with <code>275454492</code>).
 This layer contains the following changes we made based on the
 <code>fortune-clock:1.0</code> image:</p>
 <ul>
@@ -807,57 +832,57 @@ is still referenced by previous commits in the history).</p>
 <p>Since layers are read-only and incrementally built based on previous layers,
 <strong>the size of common layers shared by several images is only taken up once</strong>.</p>
 <p>If you take a look at the output of <code>docker images</code>, naively adding the
-displayed sizes adds up to ~232MB, but that is <strong>not</strong> the size that is
+displayed disk usages adds up to ~785MB, but that is <strong>not</strong> the size that is
 actually occupied by these images on your file system.</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">images</span></span>
 <span class="l-line" data-line="2"><span class="l-function-call">IMAGE</span>                <span class="l-variable-parameter">ID</span>             <span class="l-variable-parameter">DISK</span> <span class="l-variable-parameter">USAGE</span>   <span class="l-variable-parameter">CONTENT</span> <span class="l-variable-parameter">SIZE</span></span>
-<span class="l-line" data-line="3"><span class="l-function-call">fortune-clock:1.0</span>    <span class="l-variable-parameter">2e94440daea5</span>        <span class="l-variable-parameter">351MB</span>         <span class="l-variable-parameter">94.8MB</span></span>
-<span class="l-line" data-line="4"><span class="l-function-call">fortune-clock:2.0</span>    <span class="l-variable-parameter">bc673d466633</span>        <span class="l-variable-parameter">420MB</span>          <span class="l-variable-parameter">107MB</span></span>
-<span class="l-line" data-line="5"><span class="l-function-call">hello-world:latest</span>   <span class="l-variable-parameter">d4aaab6242e0</span>       <span class="l-variable-parameter">22.5kB</span>         <span class="l-variable-parameter">10.2kB</span></span>
-<span class="l-line" data-line="6"><span class="l-function-call">ubuntu:latest</span>        <span class="l-variable-parameter">c35e29c94501</span>        <span class="l-variable-parameter">141MB</span>         <span class="l-variable-parameter">30.8MB</span></span></code></pre>
+<span class="l-line" data-line="3"><span class="l-function-call">fortune-clock:1.0</span>    <span class="l-variable-parameter">a75b53428e21</span>        <span class="l-variable-parameter">260MB</span>         <span class="l-variable-parameter">74.6MB</span></span>
+<span class="l-line" data-line="4"><span class="l-function-call">fortune-clock:2.0</span>    <span class="l-variable-parameter">2a68c54153c2</span>        <span class="l-variable-parameter">344MB</span>         <span class="l-variable-parameter">89.5MB</span></span>
+<span class="l-line" data-line="5"><span class="l-function-call">hello-world:latest</span>   <span class="l-variable-parameter">1e4c05b897a7</span>       <span class="l-variable-parameter">22.6kB</span>         <span class="l-variable-parameter">10.3kB</span></span>
+<span class="l-line" data-line="6"><span class="l-function-call">ubuntu:latest</span>        <span class="l-variable-parameter">a8417def3fc3</span>        <span class="l-variable-parameter">181MB</span>         <span class="l-variable-parameter">44.9MB</span></span></code></pre>
 <p>Let’s add the <code>-s</code> or <code>--size</code> option to <code>docker ps</code> to display the size of
 our containers’ file systems:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">ps</span> <span class="l-variable-parameter">-as</span></span>
 <span class="l-line" data-line="2"><span class="l-function-call">CONTAINER</span> <span class="l-variable-parameter">ID</span>   <span class="l-variable-parameter">IMAGE</span>               <span class="l-variable-parameter">COMMAND</span>      <span class="l-variable-parameter">CREATED</span>          <span class="l-variable-parameter">STATUS</span>                        <span class="l-variable-parameter">PORTS</span>     <span class="l-variable-parameter">NAMES</span>              <span class="l-variable-parameter">SIZE</span></span>
-<span class="l-line" data-line="3"><span class="l-function-call">4e367ffdda98</span>   <span class="l-variable-parameter">fortune-clock:2.0</span>   <span class="l-string">&quot;clock.sh&quot;</span>   <span class="l-number">9</span> <span class="l-variable-parameter">minutes</span> <span class="l-variable-parameter">ago</span>    <span class="l-variable-parameter">Up</span> <span class="l-number">9</span> <span class="l-variable-parameter">minutes</span>                            <span class="l-variable-parameter">new-clock</span>          <span class="l-variable-parameter">4.1kB</span> <span class="l-punctuation-bracket">(</span><span class="l-function-call">virtual</span> <span class="l-variable-parameter">314MB</span><span class="l-punctuation-bracket">)</span></span>
-<span class="l-line" data-line="4"><span class="l-function-call">25c9016ce01f</span>   <span class="l-variable-parameter">fortune-clock:1.0</span>   <span class="l-string">&quot;clock.sh&quot;</span>   <span class="l-number">9</span> <span class="l-variable-parameter">minutes</span> <span class="l-variable-parameter">ago</span>    <span class="l-variable-parameter">Up</span> <span class="l-number">9</span> <span class="l-variable-parameter">minutes</span>                            <span class="l-variable-parameter">old-clock</span>          <span class="l-variable-parameter">4.1kB</span> <span class="l-punctuation-bracket">(</span><span class="l-function-call">virtual</span> <span class="l-variable-parameter">256MB</span><span class="l-punctuation-bracket">)</span></span>
-<span class="l-line" data-line="5"><span class="l-function-call">4b38e523336c</span>   <span class="l-variable-parameter">fortune-clock:1.0</span>   <span class="l-string">&quot;bash&quot;</span>       <span class="l-number">19</span> <span class="l-variable-parameter">minutes</span> <span class="l-variable-parameter">ago</span>   <span class="l-variable-parameter">Exited</span> <span class="l-punctuation-bracket">(</span><span class="l-number">130</span><span class="l-punctuation-bracket">)</span> <span class="l-number">15</span> <span class="l-variable-parameter">minutes</span> <span class="l-variable-parameter">ago</span>             <span class="l-variable-parameter">peaceful_turing</span>    <span class="l-variable-parameter">58.6MB</span> <span class="l-punctuation-bracket">(</span><span class="l-function-call">virtual</span> <span class="l-variable-parameter">315MB</span><span class="l-punctuation-bracket">)</span></span>
-<span class="l-line" data-line="6"><span class="l-function-call">e07f81d7941d</span>   <span class="l-variable-parameter">ubuntu</span>              <span class="l-string">&quot;bash&quot;</span>       <span class="l-number">27</span> <span class="l-variable-parameter">minutes</span> <span class="l-variable-parameter">ago</span>   <span class="l-variable-parameter">Exited</span> <span class="l-punctuation-bracket">(</span><span class="l-number">130</span><span class="l-punctuation-bracket">)</span> <span class="l-number">21</span> <span class="l-variable-parameter">minutes</span> <span class="l-variable-parameter">ago</span>             <span class="l-variable-parameter">sweet_euclid</span>       <span class="l-variable-parameter">146MB</span> <span class="l-punctuation-bracket">(</span><span class="l-function-call">virtual</span> <span class="l-variable-parameter">256MB</span><span class="l-punctuation-bracket">)</span></span></code></pre>
+<span class="l-line" data-line="3"><span class="l-function-call">4e367ffdda98</span>   <span class="l-variable-parameter">fortune-clock:2.0</span>   <span class="l-string">&quot;clock.sh&quot;</span>   <span class="l-number">9</span> <span class="l-variable-parameter">minutes</span> <span class="l-variable-parameter">ago</span>    <span class="l-variable-parameter">Up</span> <span class="l-number">9</span> <span class="l-variable-parameter">minutes</span>                            <span class="l-variable-parameter">new-clock</span>          <span class="l-variable-parameter">4.1kB</span> <span class="l-punctuation-bracket">(</span><span class="l-function-call">virtual</span> <span class="l-variable-parameter">254MB</span><span class="l-punctuation-bracket">)</span></span>
+<span class="l-line" data-line="4"><span class="l-function-call">25c9016ce01f</span>   <span class="l-variable-parameter">fortune-clock:1.0</span>   <span class="l-string">&quot;clock.sh&quot;</span>   <span class="l-number">9</span> <span class="l-variable-parameter">minutes</span> <span class="l-variable-parameter">ago</span>    <span class="l-variable-parameter">Up</span> <span class="l-number">9</span> <span class="l-variable-parameter">minutes</span>                            <span class="l-variable-parameter">old-clock</span>          <span class="l-variable-parameter">4.1kB</span> <span class="l-punctuation-bracket">(</span><span class="l-function-call">virtual</span> <span class="l-variable-parameter">185MB</span><span class="l-punctuation-bracket">)</span></span>
+<span class="l-line" data-line="5"><span class="l-function-call">4b38e523336c</span>   <span class="l-variable-parameter">fortune-clock:1.0</span>   <span class="l-string">&quot;bash&quot;</span>       <span class="l-number">19</span> <span class="l-variable-parameter">minutes</span> <span class="l-variable-parameter">ago</span>   <span class="l-variable-parameter">Exited</span> <span class="l-punctuation-bracket">(</span><span class="l-number">130</span><span class="l-punctuation-bracket">)</span> <span class="l-number">15</span> <span class="l-variable-parameter">minutes</span> <span class="l-variable-parameter">ago</span>             <span class="l-variable-parameter">peaceful_turing</span>    <span class="l-variable-parameter">70.2MB</span> <span class="l-punctuation-bracket">(</span><span class="l-function-call">virtual</span> <span class="l-variable-parameter">256MB</span><span class="l-punctuation-bracket">)</span></span>
+<span class="l-line" data-line="6"><span class="l-function-call">e07f81d7941d</span>   <span class="l-variable-parameter">ubuntu</span>              <span class="l-string">&quot;bash&quot;</span>       <span class="l-number">27</span> <span class="l-variable-parameter">minutes</span> <span class="l-variable-parameter">ago</span>   <span class="l-variable-parameter">Exited</span> <span class="l-punctuation-bracket">(</span><span class="l-number">130</span><span class="l-punctuation-bracket">)</span> <span class="l-number">21</span> <span class="l-variable-parameter">minutes</span> <span class="l-variable-parameter">ago</span>             <span class="l-variable-parameter">sweet_euclid</span>       <span class="l-variable-parameter">49.7MB</span> <span class="l-punctuation-bracket">(</span><span class="l-function-call">virtual</span> <span class="l-variable-parameter">186MB</span><span class="l-punctuation-bracket">)</span></span></code></pre>
 <p>The <code>SIZE</code> column shows the size of the top writable container layer, and the
 total virtual size of all the layers (including the top one) in parentheses.
-If you look at the virual sizes, you can see that:</p>
+If you look at the virtual sizes, you can see that:</p>
 <ul>
-<li>The virtual size of the <code>sweet_euclid</code> container is 256MB, which corresponds
-to the size of the <code>fortune-clock:1.0</code> image, since we committed that image
-based on that container’s state.</li>
-<li>Similarly, the virtual size of the <code>peaceful_turing</code> container is 315MB,
-which corresponds to the size of the <code>fortune-clock:2.0</code> image.</li>
-<li>The <code>old-clock</code> and <code>new-clock</code> containers also have the same respective
-virtual sizes since they are based on the same images.</li>
+<li>The virtual size of the <code>sweet_euclid</code> container is 186MB, which corresponds
+to the uncompressed size of the <code>fortune-clock:1.0</code> image, since we committed
+that image based on that container’s state.</li>
+<li>Similarly, the virtual size of the <code>peaceful_turing</code> container is 256MB,
+which corresponds to the uncompressed size of the <code>fortune-clock:2.0</code> image.</li>
+<li>The <code>old-clock</code> and <code>new-clock</code> containers also have nearly the same
+respective virtual sizes since they are based on the same images.</li>
 </ul>
 <p>Taking a look at the sizes of the top writable container layers, we can see
 that:</p>
 <ul>
 <li>
-<p>The size of the <code>sweet_euclid</code> container’s top layer is 146MB. This
+<p>The size of the <code>sweet_euclid</code> container’s top layer is 49.7MB. This
 corresponds to the space taken up by the package lists, the <code>fortune</code> and
 <code>nano/vim</code> packages and their dependencies, and the <code>clock.sh</code> script.</p>
-<p>The virtual size of 256MB corresponds to the uncompressed size of the
-<code>ubuntu</code> base image, plus the 146MB of the top layer. As we’ve seen above,
+<p>The virtual size of 186MB corresponds to the 136MB of the uncompressed
+<code>ubuntu</code> base image, plus the 49.7MB of the top layer. As we’ve seen above,
 this is also the size of the <code>fortune-clock:1.0</code> image.</p>
 <p>You can check the uncompressed size of the <code>ubuntu</code> image by running a new
 container based on it with <code>docker run --name tmp-ubuntu ubuntu</code> and then
 running <code>docker ps -as</code> again:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">ps</span> <span class="l-variable-parameter">-as</span></span>
-<span class="l-line" data-line="2"><span class="l-function-call">1d49f97ef21d</span>  <span class="l-variable-parameter">ubuntu</span>  <span class="l-string">&quot;/bin/bash&quot;</span>  <span class="l-number">2</span> <span class="l-variable-parameter">seconds</span> <span class="l-variable-parameter">ago</span>  <span class="l-variable-parameter">Exited</span> <span class="l-punctuation-bracket">(</span><span class="l-number">0</span><span class="l-punctuation-bracket">)</span> <span class="l-number">2</span> <span class="l-variable-parameter">seconds</span> <span class="l-variable-parameter">ago</span>  <span class="l-variable-parameter">tmp-ubuntu</span>  <span class="l-variable-parameter">4.1kB</span> <span class="l-punctuation-bracket">(</span><span class="l-function-call">virtual</span> <span class="l-variable-parameter">110MB</span><span class="l-punctuation-bracket">)</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">1d49f97ef21d</span>  <span class="l-variable-parameter">ubuntu</span>  <span class="l-string">&quot;/bin/bash&quot;</span>  <span class="l-number">2</span> <span class="l-variable-parameter">seconds</span> <span class="l-variable-parameter">ago</span>  <span class="l-variable-parameter">Exited</span> <span class="l-punctuation-bracket">(</span><span class="l-number">0</span><span class="l-punctuation-bracket">)</span> <span class="l-number">2</span> <span class="l-variable-parameter">seconds</span> <span class="l-variable-parameter">ago</span>  <span class="l-variable-parameter">tmp-ubuntu</span>  <span class="l-variable-parameter">4.1kB</span> <span class="l-punctuation-bracket">(</span><span class="l-function-call">virtual</span> <span class="l-variable-parameter">136MB</span><span class="l-punctuation-bracket">)</span></span>
 <span class="l-line" data-line="3"><span class="l-function-call">...</span></span></code></pre>
 </li>
 <li>
-<p>The size of the <code>peaceful_turing</code> container’s top layer is 58.6MB. This
+<p>The size of the <code>peaceful_turing</code> container’s top layer is 70.2MB. This
 corresponds to the space taken up by the <code>cowsay</code> package and its
 dependencies, and the new version of the <code>clock.sh</code> script.</p>
-<p>The virtual size of 315MB corresponds to the 256MB of the
-<code>fortune-clock:1.0</code> base image, plus the 58.6MB of the top layer. As we’ve
+<p>The virtual size of 256MB corresponds to the 186MB of the
+<code>fortune-clock:1.0</code> base image, plus the 70.2MB of the top layer. As we’ve
 seen above, this is also the size of the <code>fortune-clock:2.0</code> image.</p>
 </li>
 <li>
@@ -869,19 +894,27 @@ correspond to their base images’ size.</p>
 <p>Using all that we’ve learned, we can determine the total size taken up on your
 machine’s file system:</p>
 <ul>
-<li>The 110MB of the <code>ubuntu</code> image’s layer, even though they are used by 3
+<li>The 136MB of the <code>ubuntu</code> image’s layers, even though they are used by 3
 images (the <code>ubuntu</code> image itself and the <code>fortune-clock:1.0</code> and
 <code>fortune-clock:2.0</code> images), are taken up only once.</li>
-<li>Similarly, the 16MB of the <code>fortune-clock:1.0</code> image’s additional layer
+<li>Similarly, the 49.7MB of the <code>fortune-clock:1.0</code> image’s additional layer
 are taken up only once, even though the layer is used by 2 images (the
 <code>fortune-clock:1.0</code> image itself and the <code>fortune-clock:2.0</code> image).</li>
-<li>Finally, the 58.6MB of the <code>fortune-clock:2.0</code> image’s additional layer are
+<li>Finally, the 70.2MB of the <code>fortune-clock:2.0</code> image’s additional layer are
 also taken up once.</li>
 </ul>
-<p>Therefore, all these containers based on the <code>ubuntu</code>, <code>fortune-clock:1.0</code> and
-<code>fortune-clock:2.0</code> images take up only 184.6MB of space on your file system,
-not 232MB. Basically, it’s the same size as the <code>fortune-clock:2.0</code> image,
-since it re-uses the <code>fortune-clock:1.0</code> and <code>ubuntu</code> images’ layers, and the
+<p>Adding these up, the uncompressed layers of the <code>ubuntu</code>, <code>fortune-clock:1.0</code>
+and <code>fortune-clock:2.0</code> images take up about 256MB.</p>
+<p>Docker also keeps a compressed copy of each layer. Their size is in the
+<code>CONTENT SIZE</code> column of <code>docker images</code>, and the <code>DISK USAGE</code> column is the
+sum of both: for the <code>ubuntu</code> image, 136MB of uncompressed layers plus 44.9MB of
+compressed layers is 181MB. The compressed layers are shared between images
+too, so those of <code>fortune-clock:2.0</code>, 89.5MB, include those of the two other
+images.</p>
+<p>Therefore, all these images and the containers based on them take up only
+about 345MB of space on your file system (256MB + 89.5MB), not 785MB.
+Basically, it’s the same size as the <code>fortune-clock:2.0</code> image, since it
+re-uses the <code>fortune-clock:1.0</code> and <code>ubuntu</code> images’ layers, and the
 <code>fortune-clock:1.0</code> image also re-uses the <code>ubuntu</code> image’s layers.</p>
 <p>The <code>hello-world</code> image takes up some additional space on your file system,
 since it has no layers in common with any of the other images.</p>
@@ -963,7 +996,7 @@ the container.</li>
 Dockerfile to it. Also copy the final version of the <code>clock.sh</code> script into that
 directory:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-keyword-directive">#!/bin/bash</span></span>
-<span class="l-line" data-line="2"><span class="l-function-builtin">trap</span> <span class="l-string">&quot;<span class="l-function-builtin">exit</span>&quot;</span> <span class="l-string-special">SIGKILL</span> <span class="l-string-special">SIGTERM</span> <span class="l-string-special">SIGHUP</span> <span class="l-string-special">SIGINT</span> <span class="l-string-special">EXIT</span></span>
+<span class="l-line" data-line="2"><span class="l-function-builtin">trap</span> <span class="l-string">&quot;<span class="l-function-builtin">exit</span>&quot;</span> <span class="l-string-special">SIGTERM</span> <span class="l-string-special">SIGHUP</span> <span class="l-string-special">SIGINT</span> <span class="l-string-special">EXIT</span></span>
 <span class="l-line" data-line="3"><span class="l-keyword-repeat">while</span> <span class="l-function-builtin">true</span><span class="l-punctuation-delimiter">;</span> <span class="l-keyword-repeat">do</span></span>
 <span class="l-line" data-line="4">  <span class="l-function-builtin">echo</span> <span class="l-variable-parameter">It</span> <span class="l-variable-parameter">is</span> <span class="l-punctuation-special">$(</span><span class="l-function-call">date</span><span class="l-punctuation-special">)</span></span>
 <span class="l-line" data-line="5">  <span class="l-function-call">/usr/games/fortune</span> <span class="l-operator">|</span> <span class="l-function-call">/usr/games/cowsay</span></span>
@@ -977,14 +1010,14 @@ directory:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">build</span> <span class="l-variable-parameter">-t</span> <span class="l-variable-parameter">fortune-clock:3.0</span> <span class="l-variable-parameter">.</span></span>
 <span class="l-line" data-line="2"><span class="l-punctuation-bracket">[</span><span class="l-operator">+</span>] Building 10.0s <span class="l-punctuation-bracket">(</span>11/11<span class="l-punctuation-bracket">)</span> <span class="l-constant">FINISHED</span></span>
 <span class="l-line" data-line="3"> <span class="l-operator">=&gt;</span> <span class="l-string">[internal</span><span class="l-punctuation-bracket">]</span> <span class="l-function-call">load</span> <span class="l-variable-parameter">build</span> <span class="l-variable-parameter">definition</span> <span class="l-variable-parameter">from</span> <span class="l-variable-parameter">Dockerfile</span></span>
-<span class="l-line" data-line="4"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">transferring</span> <span class="l-string-special-path">dockerfile:</span></span>
+<span class="l-line" data-line="4"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">transferring</span> <span class="l-string-special-path">dockerfile:</span> <span class="l-string-special-path">197B</span></span>
 <span class="l-line" data-line="5"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string">[internal]</span> <span class="l-string-special-path">load</span> <span class="l-string-special-path">metadata</span> <span class="l-string-special-path">for</span> <span class="l-string-special-path">docker.io/library/ubuntu:latest</span></span>
 <span class="l-line" data-line="6"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string">[internal]</span> <span class="l-string-special-path">load</span> <span class="l-string-special-path">.dockerignore</span></span>
 <span class="l-line" data-line="7"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">transferring</span> <span class="l-string-special-path">context:</span> <span class="l-string-special-path">2B</span></span>
-<span class="l-line" data-line="8"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string">[1/6]</span> <span class="l-string-special-path">FROM</span> <span class="l-string-special-path">docker.io/library/ubuntu:latest@sha256:c35e29c9450151419d9448b0fd75374fec4fff364a27f176fb458d472dfc9e54</span></span>
-<span class="l-line" data-line="9"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">resolve</span> <span class="l-string-special-path">docker.io/library/ubuntu:latest@sha256:c35e29c9450151419d9448b0fd75374fec4fff364a27f176fb458d472dfc9e54</span></span>
+<span class="l-line" data-line="8"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string">[1/6]</span> <span class="l-string-special-path">FROM</span> <span class="l-string-special-path">docker.io/library/ubuntu:latest@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd</span></span>
+<span class="l-line" data-line="9"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">resolve</span> <span class="l-string-special-path">docker.io/library/ubuntu:latest@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd</span></span>
 <span class="l-line" data-line="10"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string">[internal]</span> <span class="l-string-special-path">load</span> <span class="l-string-special-path">build</span> <span class="l-string-special-path">context</span></span>
-<span class="l-line" data-line="11"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">transferring</span> <span class="l-string-special-path">context:</span> <span class="l-string-special-path">195B</span></span>
+<span class="l-line" data-line="11"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">transferring</span> <span class="l-string-special-path">context:</span> <span class="l-string-special-path">187B</span></span>
 <span class="l-line" data-line="12"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string">[2/6]</span> <span class="l-string-special-path">RUN</span> <span class="l-string-special-path">apt</span> <span class="l-string-special-path">update</span></span>
 <span class="l-line" data-line="13"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string">[3/6]</span> <span class="l-string-special-path">RUN</span> <span class="l-string-special-path">apt</span> <span class="l-string-special-path">install</span> <span class="l-string-special-path">-y</span> <span class="l-string-special-path">fortune</span></span>
 <span class="l-line" data-line="14"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string">[4/6]</span> <span class="l-string-special-path">RUN</span> <span class="l-string-special-path">apt</span> <span class="l-string-special-path">install</span> <span class="l-string-special-path">-y</span> <span class="l-string-special-path">cowsay</span></span>
@@ -992,16 +1025,16 @@ directory:</p>
 <span class="l-line" data-line="16"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string">[6/6]</span> <span class="l-string-special-path">RUN</span> <span class="l-string-special-path">chmod</span> <span class="l-string-special-path">+x</span> <span class="l-string-special-path">/usr/local/bin/clock.sh</span></span>
 <span class="l-line" data-line="17"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">exporting</span> <span class="l-string-special-path">to</span> <span class="l-string-special-path">image</span></span>
 <span class="l-line" data-line="18"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">exporting</span> <span class="l-string-special-path">layers</span></span>
-<span class="l-line" data-line="19"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">exporting</span> <span class="l-string-special-path">manifest</span> <span class="l-string-special-path">sha256:6a9d66d1460597beb1bbf3976874b6652359c98f5ea51c340ac255bf0322178f</span></span>
-<span class="l-line" data-line="20"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">exporting</span> <span class="l-string-special-path">config</span> <span class="l-string-special-path">sha256:75052aa282f3633d112575c446a085caa4b3701ad27f9e2f0a1e9a56dcf50acb</span></span>
-<span class="l-line" data-line="21"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">exporting</span> <span class="l-string-special-path">attestation</span> <span class="l-string-special-path">manifest</span> <span class="l-string-special-path">sha256:1facac2fda70bb65fbbdd502185203404382caaa657d708f815f20c6df0ed248</span></span>
-<span class="l-line" data-line="22"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">exporting</span> <span class="l-string-special-path">manifest</span> <span class="l-string-special-path">list</span> <span class="l-string-special-path">sha256:8e96de510874be5de6274118d287871451724708f50d6b4e43500a294d43d1e4</span></span>
+<span class="l-line" data-line="19"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">exporting</span> <span class="l-string-special-path">manifest</span> <span class="l-string-special-path">sha256:5867014007a63d07def3edcfc4c8bf45d72f18c0675c7ff8525be16a58b0bab9</span></span>
+<span class="l-line" data-line="20"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">exporting</span> <span class="l-string-special-path">config</span> <span class="l-string-special-path">sha256:f7ea8e78bec22fece1075ec8ca2c7c70e2d1c4262c9d3a82cc530377dd16f483</span></span>
+<span class="l-line" data-line="21"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">exporting</span> <span class="l-string-special-path">attestation</span> <span class="l-string-special-path">manifest</span> <span class="l-string-special-path">sha256:2da96d5643b2b4fc51f545f31d05f2a57a185104c2c4fcb37af7b8da2e723e7b</span></span>
+<span class="l-line" data-line="22"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">exporting</span> <span class="l-string-special-path">manifest</span> <span class="l-string-special-path">list</span> <span class="l-string-special-path">sha256:79a8b6b0074b3d0fd02e620ab871267c847e354ce688b3093cd5e11a82ea904b</span></span>
 <span class="l-line" data-line="23"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">naming</span> <span class="l-string-special-path">to</span> <span class="l-string-special-path">docker.io/library/fortune-clock:3.0</span></span>
 <span class="l-line" data-line="24"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">unpacking</span> <span class="l-string-special-path">to</span> <span class="l-string-special-path">docker.io/library/fortune-clock:3.0</span></span></code></pre>
 <p>As you can see, Docker:</p>
 <ul>
-<li><strong>Uploaded to build context</strong> (i.e. the contents of the <code>fortune-clock</code> directory) to the Docker
-deamon.</li>
+<li><strong>Uploaded the build context</strong> (i.e. the contents of the <code>fortune-clock</code> directory) to the Docker
+daemon.</li>
 <li><strong>Ran each instruction</strong> in the Dockerfile <strong>one by one</strong>, creating an intermediate container each
 time, based on the previous state.</li>
 <li><strong>Created an image</strong> with the final state, and the specified tag (i.e. <code>fortune-clock:3.0</code>).</li>
@@ -1009,14 +1042,14 @@ time, based on the previous state.</li>
 <p>You can see that new image in the list of images:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">images</span></span>
 <span class="l-line" data-line="2"><span class="l-function-call">IMAGE</span>                <span class="l-variable-parameter">ID</span>             <span class="l-variable-parameter">DISK</span> <span class="l-variable-parameter">USAGE</span>   <span class="l-variable-parameter">CONTENT</span> <span class="l-variable-parameter">SIZE</span></span>
-<span class="l-line" data-line="3"><span class="l-function-call">fortune-clock:1.0</span>    <span class="l-variable-parameter">2e94440daea5</span>        <span class="l-variable-parameter">351MB</span>         <span class="l-variable-parameter">94.8MB</span></span>
-<span class="l-line" data-line="4"><span class="l-function-call">fortune-clock:2.0</span>    <span class="l-variable-parameter">bc673d466633</span>        <span class="l-variable-parameter">420MB</span>          <span class="l-variable-parameter">107MB</span></span>
-<span class="l-line" data-line="5"><span class="l-function-call">fortune-clock:3.0</span>    <span class="l-variable-parameter">8e96de510874</span>        <span class="l-variable-parameter">315MB</span>         <span class="l-variable-parameter">83.6MB</span></span>
-<span class="l-line" data-line="6"><span class="l-function-call">hello-world:latest</span>   <span class="l-variable-parameter">d4aaab6242e0</span>       <span class="l-variable-parameter">22.5kB</span>         <span class="l-variable-parameter">10.2kB</span></span>
-<span class="l-line" data-line="7"><span class="l-function-call">ubuntu:latest</span>        <span class="l-variable-parameter">c35e29c94501</span>        <span class="l-variable-parameter">141MB</span>         <span class="l-variable-parameter">30.8MB</span></span></code></pre>
+<span class="l-line" data-line="3"><span class="l-function-call">fortune-clock:1.0</span>    <span class="l-variable-parameter">a75b53428e21</span>        <span class="l-variable-parameter">260MB</span>         <span class="l-variable-parameter">74.6MB</span></span>
+<span class="l-line" data-line="4"><span class="l-function-call">fortune-clock:2.0</span>    <span class="l-variable-parameter">2a68c54153c2</span>        <span class="l-variable-parameter">344MB</span>         <span class="l-variable-parameter">89.5MB</span></span>
+<span class="l-line" data-line="5"><span class="l-function-call">fortune-clock:3.0</span>    <span class="l-variable-parameter">79a8b6b0074b</span>        <span class="l-variable-parameter">343MB</span>         <span class="l-variable-parameter">88.9MB</span></span>
+<span class="l-line" data-line="6"><span class="l-function-call">hello-world:latest</span>   <span class="l-variable-parameter">1e4c05b897a7</span>       <span class="l-variable-parameter">22.6kB</span>         <span class="l-variable-parameter">10.3kB</span></span>
+<span class="l-line" data-line="7"><span class="l-function-call">ubuntu:latest</span>        <span class="l-variable-parameter">a8417def3fc3</span>        <span class="l-variable-parameter">181MB</span>         <span class="l-variable-parameter">44.9MB</span></span></code></pre>
 <p>You can also run a container based on it like we did before:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">run</span> <span class="l-variable-parameter">--rm</span> <span class="l-variable-parameter">fortune-clock:3.0</span> <span class="l-variable-parameter">clock.sh</span></span>
-<span class="l-line" data-line="2"><span class="l-function-call">It</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">Mon</span> <span class="l-variable-parameter">Apr</span> <span class="l-number">23</span> <span class="l-variable-parameter">12:10:16</span> <span class="l-variable-parameter">UTC</span> <span class="l-number">2018</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">It</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">Mon</span> <span class="l-variable-parameter">Dec</span> <span class="l-number">7</span> <span class="l-variable-parameter">12:10:16</span> <span class="l-variable-parameter">UTC</span> <span class="l-number">2026</span></span>
 <span class="l-line" data-line="3"> <span class="l-function-call">_____________________________________</span></span>
 <span class="l-line" data-line="4"><span class="l-function-call">/</span> <span class="l-variable-parameter">Today</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">National</span> <span class="l-variable-parameter">Existential</span> <span class="l-variable-parameter">Ennui</span> \</span>
 <span class="l-line" data-line="5">\ <span class="l-variable-parameter">Awareness</span> <span class="l-variable-parameter">Day.</span>                      <span class="l-variable-parameter">/</span></span>
@@ -1033,17 +1066,18 @@ time, based on the previous state.</li>
 <span class="l-line" data-line="3">  <span class="l-string">&quot;RootFS&quot;:</span> <span class="l-variable-parameter">{</span></span>
 <span class="l-line" data-line="4">    <span class="l-string">&quot;Type&quot;:</span> <span class="l-string">&quot;layers&quot;</span><span class="l-variable-parameter">,</span></span>
 <span class="l-line" data-line="5">    <span class="l-string">&quot;Layers&quot;:</span> <span class="l-variable-parameter">[</span></span>
-<span class="l-line" data-line="6">      <span class="l-string">&quot;sha256:a8777d7885428f109ae6a59eec92d9aad13dd105afe5c44aadc1fcad90550610&quot;,</span></span>
-<span class="l-line" data-line="7">      <span class="l-string">&quot;sha256:dd2eebdf8c20b51a1ee4b923c34e681eb5252f00afca3c8f078db60cd51a1597&quot;,</span></span>
-<span class="l-line" data-line="8">      <span class="l-string">&quot;sha256:21c6522005259f7fc68fe1d9941e0cb41ad218f3716e7b0905317423a3e87c92&quot;,</span></span>
-<span class="l-line" data-line="9">      <span class="l-string">&quot;sha256:556fa4e762a5df67dfc881aaeba2a2da1060bb843cd3cea0a58fbe826056e7c8&quot;,</span></span>
-<span class="l-line" data-line="10">      <span class="l-string">&quot;sha256:d7e894b8bb9e80185191d0bd29e9df2d08dce1f17824cd2c5500c1226df11410&quot;,</span></span>
-<span class="l-line" data-line="11">      <span class="l-string">&quot;sha256:cd53e0d8f4e9712cf99cedbf542e01ac63f3b7a4b60ce8537c24f781414f6267&quot;</span></span>
-<span class="l-line" data-line="12">    <span class="l-function-call">]</span></span>
-<span class="l-line" data-line="13">  <span class="l-string">},</span></span>
-<span class="l-line" data-line="14"><span class="l-function-call">...</span></span></code></pre>
-<p>The first layer (starting with <code>a8777d788</code>) is the same as before, since it is
-the <code>ubuntu</code> image’s base layer. The last 5 layers, however, are new.</p>
+<span class="l-line" data-line="6">      <span class="l-string">&quot;sha256:7a7d0d19fafadcb85b317f3e23c52c12dd5100897d20f23cd536d63beb297ec2&quot;,</span></span>
+<span class="l-line" data-line="7">      <span class="l-string">&quot;sha256:7d3f3df3f042a22ef12760d577bf6b32dd20f38a64fa943c7fe2db6446446a17&quot;,</span></span>
+<span class="l-line" data-line="8">      <span class="l-string">&quot;sha256:0a1603a07ae78ab4628b0627d2bbb373895885edc20457c77eb7550bb5bd215d&quot;,</span></span>
+<span class="l-line" data-line="9">      <span class="l-string">&quot;sha256:0416ca44c9cbc04f567e7e442e4eb011c84a88602bb43820d248278b6042507c&quot;,</span></span>
+<span class="l-line" data-line="10">      <span class="l-string">&quot;sha256:7a8057f54bd53492d2be29cf6a3cc0a7c0ec8a9df20dc3968fe3351a04937ee7&quot;,</span></span>
+<span class="l-line" data-line="11">      <span class="l-string">&quot;sha256:ad83877ae9b8f89e0e922c5ce3b7abfdca4f0592f3f67a73b40eb4aa8c202dfd&quot;,</span></span>
+<span class="l-line" data-line="12">      <span class="l-string">&quot;sha256:4a1eac1cb9ba39ad6376285ef068f71a9724c56fc1710e12ea5785c98683bae5&quot;</span></span>
+<span class="l-line" data-line="13">    <span class="l-function-call">]</span></span>
+<span class="l-line" data-line="14">  <span class="l-string">},</span></span>
+<span class="l-line" data-line="15"><span class="l-function-call">...</span></span></code></pre>
+<p>The first two layers (starting with <code>7a7d0d19f</code> and <code>7d3f3df3f</code>) are the same as
+before, since they are the <code>ubuntu</code> image’s layers. The last 5 layers, however, are new.</p>
 <p>Basically, Docker created <strong>one layer for each instruction in the Dockerfile</strong>.
 Since we have 4 <code>RUN</code> instructions and 1 <code>COPY</code> instruction in the Dockerfile we
 used, there are 5 additional layers.</p>
@@ -1056,8 +1090,8 @@ used, there are 5 additional layers.</p>
 <span class="l-line" data-line="5"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string">[internal]</span> <span class="l-string-special-path">load</span> <span class="l-string-special-path">metadata</span> <span class="l-string-special-path">for</span> <span class="l-string-special-path">docker.io/library/ubuntu:latest</span></span>
 <span class="l-line" data-line="6"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string">[internal]</span> <span class="l-string-special-path">load</span> <span class="l-string-special-path">.dockerignore</span></span>
 <span class="l-line" data-line="7"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">transferring</span> <span class="l-string-special-path">context:</span> <span class="l-string-special-path">2B</span></span>
-<span class="l-line" data-line="8"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string">[1/6]</span> <span class="l-string-special-path">FROM</span> <span class="l-string-special-path">docker.io/library/ubuntu:latest@sha256:c35e29c9450151419d9448b0fd75374fec4fff364a27f176fb458d472dfc9e54</span></span>
-<span class="l-line" data-line="9"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">resolve</span> <span class="l-string-special-path">docker.io/library/ubuntu:latest@sha256:c35e29c9450151419d9448b0fd75374fec4fff364a27f176fb458d472dfc9e54</span></span>
+<span class="l-line" data-line="8"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string">[1/6]</span> <span class="l-string-special-path">FROM</span> <span class="l-string-special-path">docker.io/library/ubuntu:latest@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd</span></span>
+<span class="l-line" data-line="9"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">resolve</span> <span class="l-string-special-path">docker.io/library/ubuntu:latest@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd</span></span>
 <span class="l-line" data-line="10"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string">[internal]</span> <span class="l-string-special-path">load</span> <span class="l-string-special-path">build</span> <span class="l-string-special-path">context</span></span>
 <span class="l-line" data-line="11"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">transferring</span> <span class="l-string-special-path">context:</span> <span class="l-string-special-path">30B</span></span>
 <span class="l-line" data-line="12"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">CACHED</span> <span class="l-string">[2/6]</span> <span class="l-string-special-path">RUN</span> <span class="l-string-special-path">apt</span> <span class="l-string-special-path">update</span></span>
@@ -1067,10 +1101,10 @@ used, there are 5 additional layers.</p>
 <span class="l-line" data-line="16"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">CACHED</span> <span class="l-string">[6/6]</span> <span class="l-string-special-path">RUN</span> <span class="l-string-special-path">chmod</span> <span class="l-string-special-path">+x</span> <span class="l-string-special-path">/usr/local/bin/clock.sh</span></span>
 <span class="l-line" data-line="17"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">exporting</span> <span class="l-string-special-path">to</span> <span class="l-string-special-path">image</span></span>
 <span class="l-line" data-line="18"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">exporting</span> <span class="l-string-special-path">layers</span></span>
-<span class="l-line" data-line="19"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">exporting</span> <span class="l-string-special-path">manifest</span> <span class="l-string-special-path">sha256:6a9d66d1460597beb1bbf3976874b6652359c98f5ea51c340ac255bf0322178f</span></span>
-<span class="l-line" data-line="20"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">exporting</span> <span class="l-string-special-path">config</span> <span class="l-string-special-path">sha256:75052aa282f3633d112575c446a085caa4b3701ad27f9e2f0a1e9a56dcf50acb</span></span>
-<span class="l-line" data-line="21"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">exporting</span> <span class="l-string-special-path">attestation</span> <span class="l-string-special-path">manifest</span> <span class="l-string-special-path">sha256:37824dba0bfdaa09e8d189379e343583a841cfe0787fed76a7245931e413109e</span></span>
-<span class="l-line" data-line="22"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">exporting</span> <span class="l-string-special-path">manifest</span> <span class="l-string-special-path">list</span> <span class="l-string-special-path">sha256:45719f4dd1e4607c2638e52aca8a586582e3c903a6b142e447740c2bd44babba</span></span>
+<span class="l-line" data-line="19"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">exporting</span> <span class="l-string-special-path">manifest</span> <span class="l-string-special-path">sha256:5867014007a63d07def3edcfc4c8bf45d72f18c0675c7ff8525be16a58b0bab9</span></span>
+<span class="l-line" data-line="20"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">exporting</span> <span class="l-string-special-path">config</span> <span class="l-string-special-path">sha256:f7ea8e78bec22fece1075ec8ca2c7c70e2d1c4262c9d3a82cc530377dd16f483</span></span>
+<span class="l-line" data-line="21"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">exporting</span> <span class="l-string-special-path">attestation</span> <span class="l-string-special-path">manifest</span> <span class="l-string-special-path">sha256:2c9dad9bfb6f80df69eab4a4bd74166db6d9e01865f388c728ba92f7605a9de8</span></span>
+<span class="l-line" data-line="22"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">exporting</span> <span class="l-string-special-path">manifest</span> <span class="l-string-special-path">list</span> <span class="l-string-special-path">sha256:a40727245f73ffe77836d42afc5c627dd2b07361b50a28aea8b105ec774ac823</span></span>
 <span class="l-line" data-line="23"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">naming</span> <span class="l-string-special-path">to</span> <span class="l-string-special-path">docker.io/library/fortune-clock:3.0</span></span>
 <span class="l-line" data-line="24"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">unpacking</span> <span class="l-string-special-path">to</span> <span class="l-string-special-path">docker.io/library/fortune-clock:3.0</span></span></code></pre>
 <p>It was much faster this time. As you can see by the <code>CACHED</code> indications in the
@@ -1081,7 +1115,7 @@ committed layer.</p>
 <p>Make a change to the <code>clock.sh</code> script in the <code>fortune-clock</code> directory. For
 example, add a new line or a comment:</p>
 <pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-keyword-directive">#!/bin/bash</span></span>
-<span class="l-line" data-line="2"><span class="l-function-builtin">trap</span> <span class="l-string">&quot;<span class="l-function-builtin">exit</span>&quot;</span> <span class="l-string-special">SIGKILL</span> <span class="l-string-special">SIGTERM</span> <span class="l-string-special">SIGHUP</span> <span class="l-string-special">SIGINT</span> <span class="l-string-special">EXIT</span></span>
+<span class="l-line" data-line="2"><span class="l-function-builtin">trap</span> <span class="l-string">&quot;<span class="l-function-builtin">exit</span>&quot;</span> <span class="l-string-special">SIGTERM</span> <span class="l-string-special">SIGHUP</span> <span class="l-string-special">SIGINT</span> <span class="l-string-special">EXIT</span></span>
 <span class="l-line" data-line="3"></span>
 <span class="l-line" data-line="4"><span class="l-comment"># <span class="l-comment-todo">TODO</span><span class="l-punctuation-delimiter">:</span> add new lines or a comment here!</span></span>
 <span class="l-line" data-line="5"></span>
@@ -1100,10 +1134,10 @@ example, add a new line or a comment:</p>
 <span class="l-line" data-line="5"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string">[internal]</span> <span class="l-string-special-path">load</span> <span class="l-string-special-path">metadata</span> <span class="l-string-special-path">for</span> <span class="l-string-special-path">docker.io/library/ubuntu:latest</span></span>
 <span class="l-line" data-line="6"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string">[internal]</span> <span class="l-string-special-path">load</span> <span class="l-string-special-path">.dockerignore</span></span>
 <span class="l-line" data-line="7"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">transferring</span> <span class="l-string-special-path">context:</span> <span class="l-string-special-path">2B</span></span>
-<span class="l-line" data-line="8"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string">[1/6]</span> <span class="l-string-special-path">FROM</span> <span class="l-string-special-path">docker.io/library/ubuntu:latest@sha256:c35e29c9450151419d9448b0fd75374fec4fff364a27f176fb458d472dfc9e54</span></span>
-<span class="l-line" data-line="9"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">resolve</span> <span class="l-string-special-path">docker.io/library/ubuntu:latest@sha256:c35e29c9450151419d9448b0fd75374fec4fff364a27f176fb458d472dfc9e54</span></span>
+<span class="l-line" data-line="8"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string">[1/6]</span> <span class="l-string-special-path">FROM</span> <span class="l-string-special-path">docker.io/library/ubuntu:latest@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd</span></span>
+<span class="l-line" data-line="9"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">resolve</span> <span class="l-string-special-path">docker.io/library/ubuntu:latest@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd</span></span>
 <span class="l-line" data-line="10"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string">[internal]</span> <span class="l-string-special-path">load</span> <span class="l-string-special-path">build</span> <span class="l-string-special-path">context</span></span>
-<span class="l-line" data-line="11"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">transferring</span> <span class="l-string-special-path">context:</span> <span class="l-string-special-path">239B</span></span>
+<span class="l-line" data-line="11"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">transferring</span> <span class="l-string-special-path">context:</span> <span class="l-string-special-path">278B</span></span>
 <span class="l-line" data-line="12"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">CACHED</span> <span class="l-string">[2/6]</span> <span class="l-string-special-path">RUN</span> <span class="l-string-special-path">apt</span> <span class="l-string-special-path">update</span></span>
 <span class="l-line" data-line="13"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">CACHED</span> <span class="l-string">[3/6]</span> <span class="l-string-special-path">RUN</span> <span class="l-string-special-path">apt</span> <span class="l-string-special-path">install</span> <span class="l-string-special-path">-y</span> <span class="l-string-special-path">fortune</span></span>
 <span class="l-line" data-line="14"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">CACHED</span> <span class="l-string">[4/6]</span> <span class="l-string-special-path">RUN</span> <span class="l-string-special-path">apt</span> <span class="l-string-special-path">install</span> <span class="l-string-special-path">-y</span> <span class="l-string-special-path">cowsay</span></span>
@@ -1111,10 +1145,10 @@ example, add a new line or a comment:</p>
 <span class="l-line" data-line="16"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string">[6/6]</span> <span class="l-string-special-path">RUN</span> <span class="l-string-special-path">chmod</span> <span class="l-string-special-path">+x</span> <span class="l-string-special-path">/usr/local/bin/clock.sh</span></span>
 <span class="l-line" data-line="17"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">exporting</span> <span class="l-string-special-path">to</span> <span class="l-string-special-path">image</span></span>
 <span class="l-line" data-line="18"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">exporting</span> <span class="l-string-special-path">layers</span></span>
-<span class="l-line" data-line="19"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">exporting</span> <span class="l-string-special-path">manifest</span> <span class="l-string-special-path">sha256:ae6f815ae1dd4e3a36687693c4ade928063cb5e24b7daa56d3d64c48e629d665</span></span>
-<span class="l-line" data-line="20"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">exporting</span> <span class="l-string-special-path">config</span> <span class="l-string-special-path">sha256:691befbaa4723f128977ae914b150501ba8584ef69717ee8382c0383aead0860</span></span>
-<span class="l-line" data-line="21"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">exporting</span> <span class="l-string-special-path">attestation</span> <span class="l-string-special-path">manifest</span> <span class="l-string-special-path">sha256:9046974209454baa51a1854f2ea138e54c08d403fc9cf364be7d64b790ef6a67</span></span>
-<span class="l-line" data-line="22"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">exporting</span> <span class="l-string-special-path">manifest</span> <span class="l-string-special-path">list</span> <span class="l-string-special-path">sha256:5847c0c87acfb215f0f127d5c59f5c2ffe32e456fd7dde69fe795c8693222b22</span></span>
+<span class="l-line" data-line="19"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">exporting</span> <span class="l-string-special-path">manifest</span> <span class="l-string-special-path">sha256:41fbf0106dc0b748a986ec2252cdbbb7c947194aec649f19832c8f19ffa0fcf4</span></span>
+<span class="l-line" data-line="20"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">exporting</span> <span class="l-string-special-path">config</span> <span class="l-string-special-path">sha256:1ccf1d11c87a871045cd0dc8511f4ccb9684004cbb31ac794162857d7b1cb6d6</span></span>
+<span class="l-line" data-line="21"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">exporting</span> <span class="l-string-special-path">attestation</span> <span class="l-string-special-path">manifest</span> <span class="l-string-special-path">sha256:672f2ac05b262c097ee684a8bbaf7778994b73a4d445879f498f07de9cc5799a</span></span>
+<span class="l-line" data-line="22"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">exporting</span> <span class="l-string-special-path">manifest</span> <span class="l-string-special-path">list</span> <span class="l-string-special-path">sha256:0368c86739ba24f8539385cee9b0f8a00bf89a5f0cd3ea22b946a23b53106521</span></span>
 <span class="l-line" data-line="23"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">naming</span> <span class="l-string-special-path">to</span> <span class="l-string-special-path">docker.io/library/fortune-clock:3.0</span></span>
 <span class="l-line" data-line="24"> <span class="l-function-call">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">=</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">unpacking</span> <span class="l-string-special-path">to</span> <span class="l-string-special-path">docker.io/library/fortune-clock:3.0</span></span></code></pre>
 <p>Docker is still using its cache for the first 3 commands (the <code>apt update</code> and
@@ -1127,15 +1161,14 @@ detects that <strong>the <code>clock.sh</code> script has changed</strong>.</p>
 cache</strong>, since the state upon which they are based has changed. Therefore, the
 last <code>RUN</code> instruction also does not use the cache.</p>
 <h2 id="debugging-containers">Debugging containers<a href="#debugging-containers" aria-label="Link to heading 'Debugging containers'" data-heading-content="Debugging containers" class="anchor"></a></h2>
-<p>A very useful command to debug containers is <code>docker exec &lt;command...&gt;</code>. It
-executes a command <strong>in a running container</strong>.</p>
+<p>A very useful command to debug containers is <code>docker exec &lt;container&gt; &lt;command...&gt;</code>. It executes a command <strong>in a running container</strong>.</p>
 <p>For example, let’s say you want to check what’s in the <code>/usr/local/bin</code>
 directory in the <code>new-clock</code> container (assuming it’s still running):</p>
-<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-builtin">exec</span> <span class="l-variable-parameter">new-clock</span> <span class="l-variable-parameter">ls</span> <span class="l-variable-parameter">/usr/local/bin</span></span>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-builtin">exec</span> <span class="l-variable-parameter">new-clock</span> <span class="l-variable-parameter">ls</span> <span class="l-variable-parameter">-la</span> <span class="l-variable-parameter">/usr/local/bin</span></span>
 <span class="l-line" data-line="2"><span class="l-function-call">total</span> <span class="l-number">12</span></span>
-<span class="l-line" data-line="3"><span class="l-function-call">drwxr-xr-x</span> <span class="l-number">1</span> <span class="l-variable-parameter">root</span> <span class="l-variable-parameter">root</span> <span class="l-number">4096</span> <span class="l-variable-parameter">Dec</span> <span class="l-number">12</span> <span class="l-variable-parameter">08:59</span> <span class="l-variable-parameter">.</span></span>
-<span class="l-line" data-line="4"><span class="l-function-call">drwxr-xr-x</span> <span class="l-number">1</span> <span class="l-variable-parameter">root</span> <span class="l-variable-parameter">root</span> <span class="l-number">4096</span> <span class="l-variable-parameter">Oct</span> <span class="l-number">13</span> <span class="l-variable-parameter">16:06</span> <span class="l-variable-parameter">..</span></span>
-<span class="l-line" data-line="5"><span class="l-function-call">-rwxr-xr-x</span> <span class="l-number">1</span> <span class="l-variable-parameter">root</span> <span class="l-variable-parameter">root</span>  <span class="l-number">158</span> <span class="l-variable-parameter">Dec</span> <span class="l-number">12</span> <span class="l-variable-parameter">08:59</span> <span class="l-variable-parameter">clock.sh</span></span></code></pre>
+<span class="l-line" data-line="3"><span class="l-function-call">drwxr-xr-x</span> <span class="l-number">1</span> <span class="l-variable-parameter">root</span> <span class="l-variable-parameter">root</span> <span class="l-number">4096</span> <span class="l-variable-parameter">Dec</span>  <span class="l-number">7</span> <span class="l-variable-parameter">08:59</span> <span class="l-variable-parameter">.</span></span>
+<span class="l-line" data-line="4"><span class="l-function-call">drwxr-xr-x</span> <span class="l-number">1</span> <span class="l-variable-parameter">root</span> <span class="l-variable-parameter">root</span> <span class="l-number">4096</span> <span class="l-variable-parameter">Nov</span> <span class="l-number">23</span> <span class="l-variable-parameter">15:53</span> <span class="l-variable-parameter">..</span></span>
+<span class="l-line" data-line="5"><span class="l-function-call">-rwxr-xr-x</span> <span class="l-number">1</span> <span class="l-variable-parameter">root</span> <span class="l-variable-parameter">root</span>  <span class="l-number">150</span> <span class="l-variable-parameter">Dec</span>  <span class="l-number">7</span> <span class="l-variable-parameter">08:59</span> <span class="l-variable-parameter">clock.sh</span></span></code></pre>
 <p>You can execute any available command, including a full shell (if there is one
 in your container’s file system). For example, let’s run a shell in the
 <code>new-clock</code> container:</p>
@@ -1173,6 +1206,62 @@ running containers in such a stateless fashion.</p>
 </li>
 <li><a href="https://12factor.net" target="_blank" rel="noopener noreferrer">The Twelve-Factor App</a></li>
 </ul>
+<h2 id="appendix-multi-stage-builds">Appendix: multi-stage builds<a href="#appendix-multi-stage-builds" aria-label="Link to heading 'Appendix: multi-stage builds'" data-heading-content="Appendix: multi-stage builds" class="anchor"></a></h2>
+<p>Some applications must be <strong>compiled</strong> before they can run, with tools that they
+no longer need once compiled. A <strong>multi-stage build</strong> keeps these tools out of
+the final image.</p>
+<p>Take this small Java program, in a file named <code>Hello.java</code>:</p>
+<pre class="lumis"><code class="language-java" translate="no" tabindex="0"><span class="l-line" data-line="1">public class Hello {</span>
+<span class="l-line" data-line="2">  public static void main(String[] args) {</span>
+<span class="l-line" data-line="3">    System.out.println(&quot;Hello from Java &quot; + Runtime.version().feature());</span>
+<span class="l-line" data-line="4">  }</span>
+<span class="l-line" data-line="5">}</span></code></pre>
+<p>This Dockerfile compiles it with <code>javac</code>, the Java compiler, then runs it with
+<code>java</code>:</p>
+<pre class="lumis"><code class="language-dockerfile" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-keyword">FROM</span> eclipse-temurin<span class="l-operator">:</span>25-jdk</span>
+<span class="l-line" data-line="2"></span>
+<span class="l-line" data-line="3"><span class="l-keyword">WORKDIR</span> /hello</span>
+<span class="l-line" data-line="4"><span class="l-keyword">COPY</span> Hello.java ./</span>
+<span class="l-line" data-line="5"><span class="l-keyword">RUN</span> <span class="l-function-call">javac</span> <span class="l-variable-parameter">Hello.java</span></span>
+<span class="l-line" data-line="6"></span>
+<span class="l-line" data-line="7"><span class="l-keyword">CMD</span> [&quot;java&quot;, &quot;Hello&quot;]</span></code></pre>
+<p>It works, but the image contains the whole Java Development Kit (JDK), including
+the compiler, as well as the source code. Running the program only takes
+<code>Hello.class</code>, the file produced by the compiler, and the Java Runtime
+Environment (JRE).</p>
+<p>A Dockerfile can have several <code>FROM</code> instructions. Each one starts a new
+<strong>stage</strong>, from its own base image, and <strong>only the last stage ends up in the
+final image</strong>:</p>
+<pre class="lumis"><code class="language-dockerfile" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-comment"># Stage 1: compile the program with the JDK.</span></span>
+<span class="l-line l-highlighted" data-line="2"><span class="l-keyword">FROM</span> eclipse-temurin<span class="l-operator">:</span>25-jdk <span class="l-keyword">AS</span> build</span>
+<span class="l-line" data-line="3"></span>
+<span class="l-line" data-line="4"><span class="l-keyword">WORKDIR</span> /hello</span>
+<span class="l-line" data-line="5"><span class="l-keyword">COPY</span> Hello.java ./</span>
+<span class="l-line" data-line="6"><span class="l-keyword">RUN</span> <span class="l-function-call">javac</span> <span class="l-variable-parameter">Hello.java</span></span>
+<span class="l-line" data-line="7"></span>
+<span class="l-line" data-line="8"><span class="l-comment"># Stage 2: run the compiled program with the JRE.</span></span>
+<span class="l-line l-highlighted" data-line="9"><span class="l-keyword">FROM</span> eclipse-temurin<span class="l-operator">:</span>25-jre</span>
+<span class="l-line" data-line="10"></span>
+<span class="l-line" data-line="11"><span class="l-keyword">WORKDIR</span> /hello</span>
+<span class="l-line" data-line="12"><span class="l-keyword">COPY</span> --from=build /hello/Hello.class ./</span>
+<span class="l-line" data-line="13"></span>
+<span class="l-line" data-line="14"><span class="l-keyword">CMD</span> [&quot;java&quot;, &quot;Hello&quot;]</span></code></pre>
+<ul>
+<li><code>AS build</code> gives a name to the first stage.</li>
+<li><code>COPY --from=build</code> copies a file from that stage, instead of from the build
+context.</li>
+</ul>
+<p>Both images do the same thing when you run them, but the second one is smaller.
+This is the first Dockerfile built as <code>hello-java:1.0</code>, and the second one as
+<code>hello-java:2.0</code>:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">images</span> <span class="l-variable-parameter">hello-java</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">IMAGE</span>            <span class="l-variable-parameter">ID</span>             <span class="l-variable-parameter">DISK</span> <span class="l-variable-parameter">USAGE</span>   <span class="l-variable-parameter">CONTENT</span> <span class="l-variable-parameter">SIZE</span></span>
+<span class="l-line" data-line="3"><span class="l-function-call">hello-java:1.0</span>   <span class="l-variable-parameter">94b83798e9d8</span>        <span class="l-variable-parameter">610MB</span>          <span class="l-variable-parameter">149MB</span></span>
+<span class="l-line" data-line="4"><span class="l-function-call">hello-java:2.0</span>   <span class="l-variable-parameter">b9d93a18e5fb</span>        <span class="l-variable-parameter">493MB</span>          <span class="l-variable-parameter">115MB</span></span></code></pre>
+<p>A smaller image is faster to download. It is also safer: a compiler that is not
+in the image is of no use to an attacker who gets into the container.</p>
+<p>Read <a href="https://docs.docker.com/build/building/multi-stage/" target="_blank" rel="noopener noreferrer">Docker’s documentation on multi-stage builds</a> to learn
+more.</p>
 
       <div class="@toc:hidden w-full flex justify-center items-center">
         <a href="#top" id="back-to-top-bottom" class="btn btn-ghost btn-sm">
@@ -1263,6 +1352,9 @@ running containers in such a stateless fashion.</p>
   </li><li class="toc-entry toc-h2">
     <a href="#references">References</a>
     
+  </li><li class="toc-entry toc-h2">
+    <a href="#appendix-multi-stage-builds">Appendix: multi-stage builds</a>
+    
   </li>
 </ul>
       </nav>
@@ -1277,7 +1369,7 @@ running containers in such a stateless fashion.</p>
   <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5m.75-9 3-3 2.148 2.148A12.061 12.061 0 0 1 16.5 7.605"/>
 </svg>
         </a>
-        <a href="https://github.com/ArchiDep/website/blob/c0435ee1742e023c1a2401b83f49d956bf0b7299/course/chapters/701-docker/subject.md" class="tooltip" data-tip="Source code" target="_blank" rel="noopener noreferrer">
+        <a href="https://github.com/ArchiDep/website/blob/9ef89d6232b620e24693cb2643aac6f92a1f5206/course/chapters/701-docker/subject.md" class="tooltip" data-tip="Source code" target="_blank" rel="noopener noreferrer">
           <svg class="size-6 opacity-50 hover:opacity-100" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <title>GitHub</title>
   <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path>
@@ -1814,7 +1906,7 @@ running containers in such a stateless fashion.</p>
           
         </a>
       </li><li class="group hidden peer-has-checked/section-6:flex course-item-next">
-        <a href="/2026/course/702-docker-fibscale/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/702-docker-brewscale/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
   <span>Containerize a web application using Docker</span>
@@ -1832,7 +1924,16 @@ running containers in such a stateless fashion.</p>
           
         </a>
       </li><li class="group hidden peer-has-checked/section-6:flex course-item-future">
-        <a href="/2026/course/704-docker-compose/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/704-container-isolation/" target="_self" class="flex items-center gap-2">
+          <span class="flex items-center gap-x-2">
+  <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
+  <span>Explore container isolation</span>
+</span>
+          
+          
+        </a>
+      </li><li class="group hidden peer-has-checked/section-6:flex course-item-future">
+        <a href="/2026/course/705-docker-compose/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f4d6-794df59352a0aab153763ae7c1a4b67c.svg" alt="Subject" width="20" height="20" /></span>
   <span>Docker Compose</span>
@@ -1841,7 +1942,7 @@ running containers in such a stateless fashion.</p>
           
         </a>
       </li><li class="group hidden peer-has-checked/section-6:flex course-item-future">
-        <a href="/2026/course/705-docker-compose-deployment/" target="_self" class="flex items-center gap-2">
+        <a href="/2026/course/706-docker-compose-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
   <span>Deploy a PHP application with Docker Compose</span>
@@ -1969,7 +2070,7 @@ running containers in such a stateless fashion.</p>
         <span class="font-title">ArchiDep</span>
       </a>
       <span class="tooltip tooltip-left">
-        <span class="tooltip-content">main@c0435ee</span>
+        <span class="tooltip-content">main@9ef89d6</span>
         <span class="font-title">0.1.0</span>
       </span>
       
