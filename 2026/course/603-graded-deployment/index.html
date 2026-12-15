@@ -24,7 +24,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/favicons/archidep-rocket-192.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/favicons/archidep-rocket-180.png">
     <link rel="shortcut icon" href="/favicon.ico">
-    <script src="/2026/assets/course/course-3e904c6e36aaab304d56a7d09cf7e1a9.js" defer>
+    <script src="/2026/assets/course/course-25193fbbce582d03b0b1c018cb56a3fd.js" defer>
     </script>
   </head>
 
@@ -97,7 +97,7 @@
       </span>
     </li>
     <li>
-      <a href="https://github.com/ArchiDep/website/blob/9ef89d6232b620e24693cb2643aac6f92a1f5206/course/chapters/603-graded-deployment/exercise.md">Rev: 9ef89d6232b620e24693cb2643aac6f92a1f5206</a>
+      <a href="https://github.com/ArchiDep/website/blob/adbcaf4c9c5a4cb7d1e08318a95a1ca9043d66df/course/chapters/603-graded-deployment/exercise.md">Rev: adbcaf4c9c5a4cb7d1e08318a95a1ca9043d66df</a>
     </li>
   </ul>
 </div>
@@ -634,10 +634,13 @@ svg.diagram .edge.control path { stroke-dasharray: 3 4; }
 svg.diagram .edge text { font-size: 14px; fill: #000; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 8px; stroke-linejoin: round; }
 svg.diagram .edge text.beside { text-anchor: end; }
 svg.diagram .edge text.start { text-anchor: start; }
+svg.diagram .edge text.in-network { stroke: none; }
 svg.diagram .socket path { fill: none; stroke: #000; stroke-width: 1.5; stroke-linecap: round; }
 svg.diagram .process .socket text, svg.diagram .socket text { font-size: 14px; fill: #000; text-anchor: end; }
-svg.diagram .group rect { fill: #edf5fd; stroke: #6aa5dc; stroke-width: 1.25; }
+svg.diagram .group rect { fill: #6aa5dc; fill-opacity: 0.12; stroke: #6aa5dc; stroke-width: 1.25; }
 svg.diagram .group text { font-size: 15px; font-weight: 700; fill: #2368a8; }
+svg.diagram .group.second rect { fill: #e0a020; fill-opacity: 0.16; stroke: #c98a1b; }
+svg.diagram .group.second text { fill: #8a5a00; }
 svg.diagram .block path { fill: none; stroke: #d62828; stroke-width: 3; stroke-linecap: round; }
 svg.diagram .marker-comm { fill: #000; }
 svg.diagram .marker-control { fill: #fff; stroke: #000; stroke-width: 1.25; }
@@ -1368,6 +1371,16 @@ publicly available: the address of your nginx site, with <code>https://</code>.<
 must use another free port that is not exposed to complete the exercise, since
 one of the requirements is to expose the application only through nginx. Port
 3000 is already used by Guess It.</p></div></div>
+<div class="solution collapse screen:collapse-arrow print:collapse-open border border-neutral"><input type="checkbox" class="peer" /><div class="collapse-title font-semibold peer-hover:bg-primary/25"><div class="flex items-center gap-2"><img class="emoji" src="/2026/assets/emoji/1f511-f8bae833e841f69bd5d5bd23568f9a09.svg" alt="🔑" width="20" height="20" /><span>Solution</span></div></div><div class="collapse-content overflow-x-auto"><p>Your <code>/etc/minesweeper/minesweeper.env</code> file on your server should look
+something like this, with your database password, your secret key base, a port
+that is free on your server, and your hostname:</p>
+<pre class="lumis"><code class="language-plaintext" translate="no" tabindex="0"><span class="l-line" data-line="1">MINESWEEPER_DATABASE_URL=ecto://minesweeper:********@localhost:5432/minesweeper</span>
+<span class="l-line" data-line="2">MINESWEEPER_SECRET_KEY_BASE=********</span>
+<span class="l-line" data-line="3">MINESWEEPER_HTTP_PORT=4400</span>
+<span class="l-line" data-line="4">MINESWEEPER_URL=https://minesweeper.jde.archidepN.ch</span></code></pre>
+<p>It must belong to <code>root</code>, with the permissions <code>600</code>:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">ls</span> <span class="l-function-call">-l</span> <span class="l-variable-parameter">/etc/minesweeper/minesweeper.env</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">-rw-------</span> <span class="l-number">1</span> <span class="l-variable-parameter">root</span> <span class="l-variable-parameter">root</span> <span class="l-number">251</span> <span class="l-variable-parameter">Dec</span>  <span class="l-number">3</span> <span class="l-variable-parameter">10:12</span> <span class="l-variable-parameter">/etc/minesweeper/minesweeper.env</span></span></code></pre></div></div>
 <h2 id="create-a-systemd-service"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Create a systemd service<a href="#create-a-systemd-service" aria-label="Link to heading 'Create a systemd service'" data-heading-content="Create a systemd service" class="anchor"></a></h2>
 <p>Create and enable a systemd unit file like in the <a href="/2026/course/506-systemd-deployment/">systemd
 exercise</a>. Make the necessary changes to run Minesweeper
@@ -1376,6 +1389,37 @@ instead of Guess It.</p>
 Remember that systemd requires the absolute path of the program in <code>ExecStart</code>.</p></div></div>
 <p>Once you have enabled and started the service, it should start automatically the
 next time you restart the server with <code>sudo reboot</code>.</p>
+<div class="solution collapse screen:collapse-arrow print:collapse-open border border-neutral"><input type="checkbox" class="peer" /><div class="collapse-title font-semibold peer-hover:bg-primary/25"><div class="flex items-center gap-2"><img class="emoji" src="/2026/assets/emoji/1f511-f8bae833e841f69bd5d5bd23568f9a09.svg" alt="🔑" width="20" height="20" /><span>Solution</span></div></div><div class="collapse-content overflow-x-auto"><p>The <code>/etc/systemd/system/minesweeper.service</code> file on your server should look
+something like this:</p>
+<pre class="lumis"><code class="language-ini" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-punctuation-bracket">[</span><span class="l-markup-heading">Unit</span><span class="l-punctuation-bracket">]</span></span>
+<span class="l-line" data-line="2"><span class="l-property">Description</span><span class="l-operator">=</span><span class="l-string">Minesweeper</span></span>
+<span class="l-line" data-line="3"></span>
+<span class="l-line" data-line="4"><span class="l-comment"># Minesweeper should start after PostgreSQL, since it stores its games in the</span></span>
+<span class="l-line" data-line="5"><span class="l-comment"># database.</span></span>
+<span class="l-line" data-line="6"><span class="l-property">After</span><span class="l-operator">=</span><span class="l-string">postgresql.service</span></span>
+<span class="l-line" data-line="7"></span>
+<span class="l-line" data-line="8"><span class="l-punctuation-bracket">[</span><span class="l-markup-heading">Service</span><span class="l-punctuation-bracket">]</span></span>
+<span class="l-line" data-line="9"></span>
+<span class="l-line" data-line="10"><span class="l-comment"># Run the release in production mode.</span></span>
+<span class="l-line" data-line="11"><span class="l-property">ExecStart</span><span class="l-operator">=</span><span class="l-string">/srv/minesweeper/_build/prod/rel/minesweeper/bin/minesweeper start</span></span>
+<span class="l-line" data-line="12"></span>
+<span class="l-line" data-line="13"><span class="l-comment"># Run it in the directory of the deployment.</span></span>
+<span class="l-line" data-line="14"><span class="l-property">WorkingDirectory</span><span class="l-operator">=</span><span class="l-string">/srv/minesweeper</span></span>
+<span class="l-line" data-line="15"></span>
+<span class="l-line" data-line="16"><span class="l-comment"># Run it as the dedicated user, which cannot modify its code or use sudo.</span></span>
+<span class="l-line" data-line="17"><span class="l-property">User</span><span class="l-operator">=</span><span class="l-string">minesweeper</span></span>
+<span class="l-line" data-line="18"></span>
+<span class="l-line" data-line="19"><span class="l-comment"># Read the configuration, including the database password and the secret key</span></span>
+<span class="l-line" data-line="20"><span class="l-comment"># base, from a file that only root can read.</span></span>
+<span class="l-line" data-line="21"><span class="l-property">EnvironmentFile</span><span class="l-operator">=</span><span class="l-string">/etc/minesweeper/minesweeper.env</span></span>
+<span class="l-line" data-line="22"></span>
+<span class="l-line" data-line="23"><span class="l-comment"># Restart it if it crashes.</span></span>
+<span class="l-line" data-line="24"><span class="l-property">Restart</span><span class="l-operator">=</span><span class="l-string">on-failure</span></span>
+<span class="l-line" data-line="25"></span>
+<span class="l-line" data-line="26"><span class="l-punctuation-bracket">[</span><span class="l-markup-heading">Install</span><span class="l-punctuation-bracket">]</span></span>
+<span class="l-line" data-line="27"></span>
+<span class="l-line" data-line="28"><span class="l-comment"># Automatically start on boot.</span></span>
+<span class="l-line" data-line="29"><span class="l-property">WantedBy</span><span class="l-operator">=</span><span class="l-string">multi-user.target</span></span></code></pre></div></div>
 <h2 id="serve-the-application-through-nginx"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Serve the application through nginx<a href="#serve-the-application-through-nginx" aria-label="Link to heading 'Serve the application through nginx'" data-heading-content="Serve the application through nginx" class="anchor"></a></h2>
 <p>Create an nginx configuration to serve the application at
 <code>minesweeper.jde.archidepN.ch</code>, like in the <a href="/2026/course/511-nginx-reverse-proxy-deployment/">reverse proxy
@@ -1384,6 +1428,21 @@ requests to the port you configured for Minesweeper.</p>
 <div class="note note-more"><div class="title"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /><span>More information</span></div><div class="content"><p>Minesweeper serves its own static files (the compiled frontend, its stylesheets
 and images) from its <code>priv/static</code> directory, so a single <code>location /</code> that
 proxies everything to the application is enough, as for Guess It.</p></div></div>
+<div class="solution collapse screen:collapse-arrow print:collapse-open border border-neutral"><input type="checkbox" class="peer" /><div class="collapse-title font-semibold peer-hover:bg-primary/25"><div class="flex items-center gap-2"><img class="emoji" src="/2026/assets/emoji/1f511-f8bae833e841f69bd5d5bd23568f9a09.svg" alt="🔑" width="20" height="20" /><span>Solution</span></div></div><div class="collapse-content overflow-x-auto"><p>Before you provision a TLS certificate, your
+<code>/etc/nginx/sites-available/minesweeper</code> file on your server should look
+something like this, with the port you configured for Minesweeper:</p>
+<pre class="lumis"><code class="language-nginx" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-keyword">server</span> <span class="l-punctuation-bracket">{</span></span>
+<span class="l-line" data-line="2">  <span class="l-keyword">listen</span> <span class="l-number">80</span><span class="l-punctuation-delimiter">;</span></span>
+<span class="l-line" data-line="3">  <span class="l-keyword">server_name</span> <span class="l-variable">minesweeper.jde.archidepN.ch</span><span class="l-punctuation-delimiter">;</span></span>
+<span class="l-line" data-line="4"></span>
+<span class="l-line" data-line="5">  <span class="l-comment"># Forward every request to Minesweeper.</span></span>
+<span class="l-line" data-line="6">  <span class="l-keyword">location</span> <span class="l-string-special">/ </span><span class="l-punctuation-bracket">{</span></span>
+<span class="l-line" data-line="7">    <span class="l-keyword">proxy_pass</span> <span class="l-variable">http://127.0.0.1:4400</span><span class="l-punctuation-delimiter">;</span></span>
+<span class="l-line" data-line="8">  <span class="l-punctuation-bracket">}</span></span>
+<span class="l-line" data-line="9"><span class="l-punctuation-bracket">}</span></span></code></pre>
+<p>It must be enabled with a symbolic link in <code>/etc/nginx/sites-enabled</code>:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">ls</span> <span class="l-function-call">-l</span> <span class="l-variable-parameter">/etc/nginx/sites-enabled/minesweeper</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">lrwxrwxrwx</span> <span class="l-number">1</span> <span class="l-variable-parameter">root</span> <span class="l-variable-parameter">root</span> <span class="l-number">38</span> <span class="l-variable-parameter">Dec</span>  <span class="l-number">3</span> <span class="l-variable-parameter">10:31</span> <span class="l-variable-parameter">/etc/nginx/sites-enabled/minesweeper</span> <span class="l-variable-parameter">-</span><span class="l-operator">&gt;</span> <span class="l-string-special-path">/etc/nginx/sites-available/minesweeper</span></span></code></pre></div></div>
 <h2 id="provision-a-tls-certificate"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Provision a TLS certificate<a href="#provision-a-tls-certificate" aria-label="Link to heading 'Provision a TLS certificate'" data-heading-content="Provision a TLS certificate" class="anchor"></a></h2>
 <p>Obtain a TLS certificate valid for <code>minesweeper.jde.archidepN.ch</code>, and configure
 nginx to use it, like in the <a href="/2026/course/514-certbot-deployment/">TLS exercise</a>.</p>
@@ -1409,6 +1468,36 @@ certificate valid for all of them.</p>
 your whole class shares the same domain. Make sure Minesweeper works at
 <code>http://minesweeper.jde.archidepN.ch</code> before you run Certbot, and do not run it
 again to experiment.</p></div></div></div>
+<div class="solution collapse screen:collapse-arrow print:collapse-open border border-neutral"><input type="checkbox" class="peer" /><div class="collapse-title font-semibold peer-hover:bg-primary/25"><div class="flex items-center gap-2"><img class="emoji" src="/2026/assets/emoji/1f511-f8bae833e841f69bd5d5bd23568f9a09.svg" alt="🔑" width="20" height="20" /><span>Solution</span></div></div><div class="collapse-content overflow-x-auto"><p>Once Certbot has modified it, your <code>/etc/nginx/sites-available/minesweeper</code> file
+should look something like this, with the name of your certificate’s directory:</p>
+<pre class="lumis"><code class="language-nginx" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-keyword">server</span> <span class="l-punctuation-bracket">{</span></span>
+<span class="l-line" data-line="2">  <span class="l-keyword">server_name</span> <span class="l-variable">minesweeper.jde.archidepN.ch</span><span class="l-punctuation-delimiter">;</span></span>
+<span class="l-line" data-line="3"></span>
+<span class="l-line" data-line="4">  <span class="l-comment"># Forward every request to Minesweeper.</span></span>
+<span class="l-line" data-line="5">  <span class="l-keyword">location</span> <span class="l-string-special">/ </span><span class="l-punctuation-bracket">{</span></span>
+<span class="l-line" data-line="6">    <span class="l-keyword">proxy_pass</span> <span class="l-variable">http://127.0.0.1:4400</span><span class="l-punctuation-delimiter">;</span></span>
+<span class="l-line" data-line="7">  <span class="l-punctuation-bracket">}</span></span>
+<span class="l-line" data-line="8"></span>
+<span class="l-line" data-line="9">    <span class="l-keyword">listen</span> <span class="l-number">443</span> <span class="l-variable">ssl</span><span class="l-punctuation-delimiter">;</span> <span class="l-comment"># managed by Certbot</span></span>
+<span class="l-line" data-line="10">    <span class="l-keyword">ssl_certificate</span> <span class="l-variable">/etc/letsencrypt/live/brewscale.jde.archidepN.ch/fullchain.pem</span><span class="l-punctuation-delimiter">;</span> <span class="l-comment"># managed by Certbot</span></span>
+<span class="l-line" data-line="11">    <span class="l-keyword">ssl_certificate_key</span> <span class="l-variable">/etc/letsencrypt/live/brewscale.jde.archidepN.ch/privkey.pem</span><span class="l-punctuation-delimiter">;</span> <span class="l-comment"># managed by Certbot</span></span>
+<span class="l-line" data-line="12">    <span class="l-keyword">include</span> <span class="l-string-special-path">/etc/letsencrypt/options-ssl-nginx.conf</span><span class="l-punctuation-delimiter">;</span> <span class="l-comment"># managed by Certbot</span></span>
+<span class="l-line" data-line="13">    <span class="l-keyword">ssl_dhparam</span> <span class="l-variable">/etc/letsencrypt/ssl-dhparams.pem</span><span class="l-punctuation-delimiter">;</span> <span class="l-comment"># managed by Certbot</span></span>
+<span class="l-line" data-line="14"></span>
+<span class="l-line" data-line="15"><span class="l-punctuation-bracket">}</span></span>
+<span class="l-line" data-line="16"><span class="l-keyword">server</span> <span class="l-punctuation-bracket">{</span></span>
+<span class="l-line" data-line="17">    <span class="l-keyword-conditional">if</span> <span class="l-variable-builtin">($host = minesweeper.jde.archidepN.ch)</span> <span class="l-punctuation-bracket">{</span></span>
+<span class="l-line" data-line="18">        <span class="l-keyword">return</span> <span class="l-number">301</span> <span class="l-variable">https://$host$request_uri</span><span class="l-punctuation-delimiter">;</span></span>
+<span class="l-line" data-line="19">    <span class="l-punctuation-bracket">}</span> <span class="l-comment"># managed by Certbot</span></span>
+<span class="l-line" data-line="20"></span>
+<span class="l-line" data-line="21"></span>
+<span class="l-line" data-line="22">  <span class="l-keyword">listen</span> <span class="l-number">80</span><span class="l-punctuation-delimiter">;</span></span>
+<span class="l-line" data-line="23">  <span class="l-keyword">server_name</span> <span class="l-variable">minesweeper.jde.archidepN.ch</span><span class="l-punctuation-delimiter">;</span></span>
+<span class="l-line" data-line="24">    <span class="l-keyword">return</span> <span class="l-number">404</span><span class="l-punctuation-delimiter">;</span> <span class="l-comment"># managed by Certbot</span></span>
+<span class="l-line" data-line="25"></span>
+<span class="l-line" data-line="26"></span>
+<span class="l-line" data-line="27"><span class="l-punctuation-bracket">}</span></span></code></pre>
+<p>Your other sites’ files use the same certificate.</p></div></div>
 <h2 id="set-up-an-automated-deployment-with-a-git-hook"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Set up an automated deployment with a Git hook<a href="#set-up-an-automated-deployment-with-a-git-hook" aria-label="Link to heading 'Set up an automated deployment with a Git hook'" data-heading-content="Set up an automated deployment with a Git hook" class="anchor"></a></h2>
 <p>Change your deployment so that the application can be automatically updated via
 a Git hook, like in the <a href="/2026/course/602-git-automated-deployment/">automated deployment exercise</a>:
@@ -1441,6 +1530,35 @@ changed.</p>
 </ul>
 <p>The <a href="https://github.com/ArchiDep/minesweeper#updating" target="_blank" rel="noopener noreferrer">project’s README</a> explains how to do all of this except
 restarting the systemd service, which you can do with <code>sudo systemctl restart minesweeper</code>, as for Guess It.</p>
+<div class="solution collapse screen:collapse-arrow print:collapse-open border border-neutral"><input type="checkbox" class="peer" /><div class="collapse-title font-semibold peer-hover:bg-primary/25"><div class="flex items-center gap-2"><img class="emoji" src="/2026/assets/emoji/1f511-f8bae833e841f69bd5d5bd23568f9a09.svg" alt="🔑" width="20" height="20" /><span>Solution</span></div></div><div class="collapse-content overflow-x-auto"><p>The repository in <code>/srv/minesweeper</code> must accept pushes to its checked-out
+branch:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">git</span> <span class="l-function-call">-C</span> <span class="l-variable-parameter">/srv/minesweeper</span> <span class="l-variable-parameter">config</span> <span class="l-variable-parameter">receive.denyCurrentBranch</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">updateInstead</span></span></code></pre>
+<p>Your <code>/srv/minesweeper/.git/hooks/post-receive</code> file on your server should look
+something like this:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-keyword-directive">#!/usr/bin/env bash</span></span>
+<span class="l-line" data-line="2"><span class="l-function-builtin">set</span> <span class="l-variable-parameter">-e</span></span>
+<span class="l-line" data-line="3"></span>
+<span class="l-line" data-line="4"><span class="l-comment"># Git runs this hook in the .git directory: go to the deployment first.</span></span>
+<span class="l-line" data-line="5"><span class="l-function-builtin">cd</span> <span class="l-variable-parameter">/srv/minesweeper</span></span>
+<span class="l-line" data-line="6"></span>
+<span class="l-line" data-line="7"><span class="l-comment"># The hook does not read ~/.bashrc: add Erlang and Elixir to the PATH.</span></span>
+<span class="l-line" data-line="8"><span class="l-keyword-import">export</span> <span class="l-variable-builtin">PATH</span><span class="l-operator">=</span><span class="l-punctuation-special">$</span><span class="l-variable-builtin">HOME</span><span class="l-string">/.elixir-install/installs/otp/29.1.3/bin:</span><span class="l-punctuation-special">$</span><span class="l-variable-builtin">PATH</span></span>
+<span class="l-line" data-line="9"><span class="l-keyword-import">export</span> <span class="l-variable-builtin">PATH</span><span class="l-operator">=</span><span class="l-punctuation-special">$</span><span class="l-variable-builtin">HOME</span><span class="l-string">/.elixir-install/installs/elixir/1.20.5-otp-29/bin:</span><span class="l-punctuation-special">$</span><span class="l-variable-builtin">PATH</span></span>
+<span class="l-line" data-line="10"></span>
+<span class="l-line" data-line="11"><span class="l-function-builtin">echo</span> <span class="l-variable-parameter">Updating</span> <span class="l-variable-parameter">dependencies...</span></span>
+<span class="l-line" data-line="12"><span class="l-function-call">mix</span> <span class="l-variable-parameter">do</span> <span class="l-variable-parameter">deps.get</span> <span class="l-variable-parameter">+</span> <span class="l-variable-parameter">frontend.update</span></span>
+<span class="l-line" data-line="13"></span>
+<span class="l-line" data-line="14"><span class="l-function-builtin">echo</span> <span class="l-variable-parameter">Building</span> <span class="l-variable-parameter">the</span> <span class="l-variable-parameter">frontend</span> <span class="l-variable-parameter">and</span> <span class="l-variable-parameter">the</span> <span class="l-variable-parameter">release...</span></span>
+<span class="l-line" data-line="15"><span class="l-constant">MIX_ENV</span><span class="l-operator">=</span><span class="l-string">prod</span> <span class="l-function-call">mix</span> <span class="l-variable-parameter">do</span> <span class="l-variable-parameter">frontend.build</span> <span class="l-variable-parameter">+</span> <span class="l-variable-parameter">phx.digest</span> <span class="l-variable-parameter">+</span> <span class="l-variable-parameter">release</span> <span class="l-variable-parameter">--overwrite</span></span>
+<span class="l-line" data-line="16"></span>
+<span class="l-line" data-line="17"><span class="l-function-builtin">echo</span> <span class="l-variable-parameter">Restarting</span> <span class="l-variable-parameter">Minesweeper...</span></span>
+<span class="l-line" data-line="18"><span class="l-function-call">sudo</span> <span class="l-variable-parameter">systemctl</span> <span class="l-variable-parameter">restart</span> <span class="l-variable-parameter">minesweeper</span></span>
+<span class="l-line" data-line="19"></span>
+<span class="l-line" data-line="20"><span class="l-function-builtin">echo</span> <span class="l-variable-parameter">Deployment</span> <span class="l-variable-parameter">successful</span></span></code></pre>
+<p>It must be executable, and belong to you:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">ls</span> <span class="l-function-call">-l</span> <span class="l-variable-parameter">/srv/minesweeper/.git/hooks/post-receive</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">-rwxr-xr-x</span> <span class="l-number">1</span> <span class="l-variable-parameter">jde</span> <span class="l-variable-parameter">jde</span> <span class="l-number">607</span> <span class="l-variable-parameter">Dec</span>  <span class="l-number">3</span> <span class="l-variable-parameter">11:05</span> <span class="l-variable-parameter">/srv/minesweeper/.git/hooks/post-receive</span></span></code></pre></div></div>
 <h3 id="test-the-automated-deployment"><img class="emoji" src="/2026/assets/emoji/2757-4467f392af6cb1ad2acd20ae416a69ab.svg" alt="❗" width="20" height="20" /> Test the automated deployment<a href="#test-the-automated-deployment" aria-label="Link to heading 'Test the automated deployment'" data-heading-content="Test the automated deployment" class="anchor"></a></h3>
 <div class="callout callout-exercise group/callout"><div class="icon image"><img class="emoji" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="🛠️" width="20" height="20" /></div><div class="container"><div class="content"><p>Do this part of the exercise on your computer, not on your server.</p></div></div></div>
 <p>Clone your fork of the repository on your computer, add a remote pointing to
@@ -1504,10 +1622,13 @@ svg.diagram .edge.control path { stroke-dasharray: 3 4; }
 svg.diagram .edge text { font-size: 14px; fill: #000; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 8px; stroke-linejoin: round; }
 svg.diagram .edge text.beside { text-anchor: end; }
 svg.diagram .edge text.start { text-anchor: start; }
+svg.diagram .edge text.in-network { stroke: none; }
 svg.diagram .socket path { fill: none; stroke: #000; stroke-width: 1.5; stroke-linecap: round; }
 svg.diagram .process .socket text, svg.diagram .socket text { font-size: 14px; fill: #000; text-anchor: end; }
-svg.diagram .group rect { fill: #edf5fd; stroke: #6aa5dc; stroke-width: 1.25; }
+svg.diagram .group rect { fill: #6aa5dc; fill-opacity: 0.12; stroke: #6aa5dc; stroke-width: 1.25; }
 svg.diagram .group text { font-size: 15px; font-weight: 700; fill: #2368a8; }
+svg.diagram .group.second rect { fill: #e0a020; fill-opacity: 0.16; stroke: #c98a1b; }
+svg.diagram .group.second text { fill: #8a5a00; }
 svg.diagram .block path { fill: none; stroke: #d62828; stroke-width: 3; stroke-linecap: round; }
 svg.diagram .marker-comm { fill: #000; }
 svg.diagram .marker-control { fill: #fff; stroke: #000; stroke-width: 1.25; }
@@ -2519,7 +2640,7 @@ if you run into this issue, and do not run Certbot again.</p>
 </svg>
         </a>
         
-        <a href="https://github.com/ArchiDep/website/blob/9ef89d6232b620e24693cb2643aac6f92a1f5206/course/chapters/603-graded-deployment/exercise.md" class="tooltip" data-tip="Source code" target="_blank" rel="noopener noreferrer">
+        <a href="https://github.com/ArchiDep/website/blob/adbcaf4c9c5a4cb7d1e08318a95a1ca9043d66df/course/chapters/603-graded-deployment/exercise.md" class="tooltip" data-tip="Source code" target="_blank" rel="noopener noreferrer">
           <svg class="size-6 opacity-50 hover:opacity-100" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <title>GitHub</title>
   <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path>
@@ -3104,7 +3225,7 @@ if you run into this issue, and do not run Certbot again.</p>
         <a href="/2026/course/706-docker-compose-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
-  <span>Deploy a PHP application with Docker Compose</span>
+  <span>Deploy a web application with Docker Compose</span>
 </span>
           
           
@@ -3229,7 +3350,7 @@ if you run into this issue, and do not run Certbot again.</p>
         <span class="font-title">ArchiDep</span>
       </a>
       <span class="tooltip tooltip-left">
-        <span class="tooltip-content">main@9ef89d6</span>
+        <span class="tooltip-content">main@adbcaf4</span>
         <span class="font-title">0.1.0</span>
       </span>
       

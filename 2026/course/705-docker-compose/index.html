@@ -5,13 +5,13 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Docker Compose · ArchiDep</title>
-<meta name="description" content="Learn the basics of Docker Compose, a tool for defining and running multi-container applications. Recommended reading Docker" />
+<meta name="description" content="Learn the basics of Docker Compose, a tool for defining and running multi-container applications. Recommended reading Docker Docker Isolation" />
 <link rel="canonical" href="https://archidep.ch/2026/course/705-docker-compose/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="ArchiDep" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:title" content="Docker Compose" />
-<meta property="og:description" content="Learn the basics of Docker Compose, a tool for defining and running multi-container applications. Recommended reading Docker" />
+<meta property="og:description" content="Learn the basics of Docker Compose, a tool for defining and running multi-container applications. Recommended reading Docker Docker Isolation" />
 <meta property="og:url" content="https://archidep.ch/2026/course/705-docker-compose/" />
 <meta name="twitter:card" content="summary" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,7 +24,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/favicons/archidep-rocket-192.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/favicons/archidep-rocket-180.png">
     <link rel="shortcut icon" href="/favicon.ico">
-    <script src="/2026/assets/course/course-3e904c6e36aaab304d56a7d09cf7e1a9.js" defer>
+    <script src="/2026/assets/course/course-25193fbbce582d03b0b1c018cb56a3fd.js" defer>
     </script>
   </head>
 
@@ -97,7 +97,7 @@
       </span>
     </li>
     <li>
-      <a href="https://github.com/ArchiDep/website/blob/9ef89d6232b620e24693cb2643aac6f92a1f5206/course/chapters/705-docker-compose/subject.md">Rev: 9ef89d6232b620e24693cb2643aac6f92a1f5206</a>
+      <a href="https://github.com/ArchiDep/website/blob/adbcaf4c9c5a4cb7d1e08318a95a1ca9043d66df/course/chapters/705-docker-compose/subject.md">Rev: adbcaf4c9c5a4cb7d1e08318a95a1ca9043d66df</a>
     </li>
   </ul>
 </div>
@@ -125,6 +125,7 @@ running <strong>multi-container applications</strong>.</p>
 <p><strong>Recommended reading</strong></p>
 <ul>
 <li><a href="/2026/course/701-docker/">Docker</a></li>
+<li><a href="/2026/course/703-docker-isolation/">Docker Isolation</a></li>
 </ul></div>
 
       <div class="my-4 toc collapse screen:collapse-arrow print:collapse-open bg-neutral/25 dark:bg-neutral border-base-300 border @toc:hidden">
@@ -145,10 +146,27 @@ running <strong>multi-container applications</strong>.</p>
     <a href="#other-compose-concepts">Other Compose concepts</a>
     
   </li><li class="toc-entry toc-h2">
-    <a href="#going-further">Going further</a>
+    <a href="#references">References</a>
     
   </li><li class="toc-entry toc-h2">
-    <a href="#references">References</a>
+    <a href="#appendix-wait-for-the-database">Appendix: wait for the database</a>
+    <ul class="section-nav">
+  <li class="toc-entry toc-h3">
+    <a href="#started-is-not-ready">Started is not ready</a>
+    
+  </li><li class="toc-entry toc-h3">
+    <a href="#add-a-healthcheck">Add a healthcheck</a>
+    
+  </li><li class="toc-entry toc-h3">
+    <a href="#wait-until-it-is-healthy">Wait until it is healthy</a>
+    
+  </li><li class="toc-entry toc-h3">
+    <a href="#what-it-does-not-do">What it does not do</a>
+    
+  </li>
+</ul>
+  </li><li class="toc-entry toc-h2">
+    <a href="#appendix-going-further">Appendix: going further</a>
     
   </li>
 </ul>
@@ -178,12 +196,18 @@ running <strong>multi-container applications</strong>.</p>
 </div>
 
       <h2 id="the-docker-compose-command-line">The Docker Compose command line<a href="#the-docker-compose-command-line" aria-label="Link to heading 'The Docker Compose command line'" data-heading-content="The Docker Compose command line" class="anchor"></a></h2>
-<p>Docker Compose is also a <strong>Docker subcommand</strong>. Based on a Compose file, it can:</p>
+<p>The <code>docker compose</code> command works with the <code>compose.yml</code> file in the current
+directory. It can:</p>
 <ul>
-<li>Start, stop, and rebuild services:
+<li>Create and start services, or update them to match the Compose file:
 <ul>
-<li><a href="https://docs.docker.com/reference/cli/docker/compose/up/" target="_blank" rel="noopener noreferrer"><code>docker compose up [service]</code></a></li>
-<li><a href="https://docs.docker.com/reference/cli/docker/compose/stop/" target="_blank" rel="noopener noreferrer"><code>docker compose stop [service]</code></a></li>
+<li><a href="https://docs.docker.com/reference/cli/docker/compose/up/" target="_blank" rel="noopener noreferrer"><code>docker compose up [service]</code></a>, with the <code>--detach</code>
+option to run them in the background, and the <code>--build</code> option to build their
+images again first, which you need when your code has changed</li>
+</ul>
+</li>
+<li>Build the images of services without starting them:
+<ul>
 <li><a href="https://docs.docker.com/reference/cli/docker/compose/build/" target="_blank" rel="noopener noreferrer"><code>docker compose build [service]</code></a></li>
 </ul>
 </li>
@@ -192,63 +216,169 @@ running <strong>multi-container applications</strong>.</p>
 <li><a href="https://docs.docker.com/reference/cli/docker/compose/ps/" target="_blank" rel="noopener noreferrer"><code>docker compose ps [service]</code></a></li>
 </ul>
 </li>
-<li>Stream the log output of running services:
+<li>Show the log output of services, and keep following it with <code>--follow</code>:
 <ul>
 <li><a href="https://docs.docker.com/reference/cli/docker/compose/logs/" target="_blank" rel="noopener noreferrer"><code>docker compose logs [--follow] [service]</code></a></li>
 </ul>
 </li>
+<li>Stop services, but keep their containers:
+<ul>
+<li><a href="https://docs.docker.com/reference/cli/docker/compose/stop/" target="_blank" rel="noopener noreferrer"><code>docker compose stop [service]</code></a></li>
 </ul>
+</li>
+<li>Stop services, and remove their containers and their network:
+<ul>
+<li><a href="https://docs.docker.com/reference/cli/docker/compose/down/" target="_blank" rel="noopener noreferrer"><code>docker compose down</code></a></li>
+</ul>
+</li>
+</ul>
+<p>Since <code>down</code> removes the containers, anything that was only in their file
+systems is lost. Named volumes are kept, unless you add the <code>--volumes</code> option.</p>
 <div class="note note-more"><div class="title"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /><span>More information</span></div><div class="content"><p>Read the <a href="https://docs.docker.com/reference/cli/docker/compose/" target="_blank" rel="noopener noreferrer"><code>docker compose</code> command reference</a> or run <code>docker compose help</code> for a complete list of commands and options.</p></div></div>
 <h2 id="other-compose-concepts">Other Compose concepts<a href="#other-compose-concepts" aria-label="Link to heading 'Other Compose concepts'" data-heading-content="Other Compose concepts" class="anchor"></a></h2>
-<p><a href="https://docs.docker.com/engine/network/" target="_blank" rel="noopener noreferrer"><strong>Networks</strong></a> are the layer that allow services to
-communicate with each other. Compose lets you <a href="https://docs.docker.com/reference/compose-file/networks/" target="_blank" rel="noopener noreferrer">configure named
-networks</a> that can be reused across multiple services for
-greater control and security.</p>
-<p><a href="https://docs.docker.com/engine/storage/volumes/" target="_blank" rel="noopener noreferrer"><strong>Volumes</strong></a> are persistent data stores implemented by the
-container engine. Compose offers a neutral way for services to <a href="https://docs.docker.com/reference/compose-file/volumes/" target="_blank" rel="noopener noreferrer">mount
-volumes</a>, and configuration parameters to allocate them to
-infrastructure.</p>
+<p><a href="https://docs.docker.com/engine/network/" target="_blank" rel="noopener noreferrer"><strong>Networks</strong></a> allow services to communicate with each other.
+Compose creates one for your application, which all of its services join. Each
+service can <a href="/2026/course/703-docker-isolation/#reach-a-container-by-its-name">reach the others by name</a>: the
+name of a service is also its host name. You can also <a href="https://docs.docker.com/reference/compose-file/networks/" target="_blank" rel="noopener noreferrer">define several
+networks</a>, to choose which services can communicate with each
+other.</p>
+<p><a href="https://docs.docker.com/engine/storage/volumes/" target="_blank" rel="noopener noreferrer"><strong>Volumes</strong></a> keep <a href="/2026/course/703-docker-isolation/#persistent-storage">data outside of the containers</a>, so that it is
+still there when a container is replaced. A named volume is declared <a href="https://docs.docker.com/reference/compose-file/volumes/" target="_blank" rel="noopener noreferrer">at the top
+level of the Compose file</a>, and mounted by the services that
+need it.</p>
 <p>You will use these concepts in the following exercise.</p>
-<h2 id="going-further">Going further<a href="#going-further" aria-label="Link to heading 'Going further'" data-heading-content="Going further" class="anchor"></a></h2>
-<p>The following tools are (completely) out of scope for this course, but
-interesting to learn about if you want to go further with Docker:</p>
-<ul>
-<li>
-<p><a href="https://traefik.io" target="_blank" rel="noopener noreferrer">Traefik</a> and <a href="https://caddyserver.com" target="_blank" rel="noopener noreferrer">Caddy</a> are <strong>reverse proxies developed to
-integrate with microservices</strong> such as Docker Compose services. Using it, you
-can get rid of nginx and its site configuration files. For example, Traefik
-can interrogate the Docker Daemon about running containers and <a href="https://doc.traefik.io/traefik/providers/docker/" target="_blank" rel="noopener noreferrer">configure
-itself automatically</a>.</p>
-</li>
-<li>
-<p><a href="https://docs.docker.com/engine/swarm/" target="_blank" rel="noopener noreferrer">Docker Swarm</a> can network a cluster of Docker engines together across
-multiple servers, allowing you to <strong>aggregate separate machines into one giant
-pool of resources</strong>. You can then simply deploy Compose services to the swarm
-and containers will be automatically spawned on one of the cluster’s machines.</p>
-<p>With a swarm, you can also use more advanced Compose features like:</p>
-<ul>
-<li><a href="https://docs.docker.com/reference/compose-file/configs/" target="_blank" rel="noopener noreferrer"><strong>Configs</strong></a> allow services to adapt their behaviour
-without the need to rebuild a Docker image. Services can only access configs
-when explicitly granted in the Compose file. Configs are mounted as files
-into the file system of a service’s container.</li>
-<li><a href="https://docs.docker.com/compose/how-tos/use-secrets/" target="_blank" rel="noopener noreferrer"><strong>Secrets</strong></a> are a flavor of Configs focusing on sensitive
-data, with specific constraint for this usage. Services can only access
-secrets when explicitly granted in the Compose file. Secrets are either read
-from files or from the environment.</li>
-</ul>
-</li>
-<li>
-<p>If you want to go even further into large-scale Docker deployments, look at
-<a href="https://kubernetes.io" target="_blank" rel="noopener noreferrer">Kubernetes</a>, an open-source system for <strong>automating deployment, scaling,
-and management of containerized applications</strong>. It groups containers that make
-up an application into logical units for easy management and discovery.</p>
-</li>
-</ul>
 <h2 id="references">References<a href="#references" aria-label="Link to heading 'References'" data-heading-content="References" class="anchor"></a></h2>
 <ul>
 <li><a href="https://docs.docker.com/compose/" target="_blank" rel="noopener noreferrer">Docker Compose</a></li>
 <li><a href="https://dev.to/iblancasa/containers-philosophy-2714" target="_blank" rel="noopener noreferrer">Containers philosophy</a></li>
 <li><a href="https://medium.com/factualopinions/the-first-thing-you-should-know-when-learning-about-docker-containers-e0de29ddb6c3" target="_blank" rel="noopener noreferrer">The First Thing You Should Know When Learning About Docker Containers</a></li>
+</ul>
+<h2 id="appendix-wait-for-the-database">Appendix: wait for the database<a href="#appendix-wait-for-the-database" aria-label="Link to heading 'Appendix: wait for the database'" data-heading-content="Appendix: wait for the database" class="anchor"></a></h2>
+<p><a href="https://docs.docker.com/reference/compose-file/services/#depends_on" target="_blank" rel="noopener noreferrer"><code>depends_on</code></a> tells Compose in which order to start the
+services. In this example, <code>app</code> depends on <code>db</code>, so Compose starts the database
+first:</p>
+<pre class="lumis"><code class="language-yaml" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-property">services</span><span class="l-punctuation-delimiter">:</span></span>
+<span class="l-line" data-line="2">  <span class="l-property">app</span><span class="l-punctuation-delimiter">:</span></span>
+<span class="l-line" data-line="3">    <span class="l-property">build</span><span class="l-punctuation-delimiter">:</span> <span class="l-string">.</span></span>
+<span class="l-line l-highlighted" data-line="4">    <span class="l-property">depends_on</span><span class="l-punctuation-delimiter">:</span></span>
+<span class="l-line l-highlighted" data-line="5">      <span class="l-punctuation-delimiter">-</span> <span class="l-string">db</span></span>
+<span class="l-line" data-line="6">    <span class="l-property">restart</span><span class="l-punctuation-delimiter">:</span> <span class="l-string">always</span></span>
+<span class="l-line" data-line="7">    <span class="l-comment"># ...</span></span>
+<span class="l-line" data-line="8">  <span class="l-property">db</span><span class="l-punctuation-delimiter">:</span></span>
+<span class="l-line" data-line="9">    <span class="l-property">image</span><span class="l-punctuation-delimiter">:</span> <span class="l-string">postgres:18</span></span>
+<span class="l-line" data-line="10">    <span class="l-property">restart</span><span class="l-punctuation-delimiter">:</span> <span class="l-string">always</span></span>
+<span class="l-line" data-line="11">    <span class="l-comment"># ...</span></span></code></pre>
+<p>Yet the first time you start these services, the logs of the application may
+look like this:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">compose</span> <span class="l-variable-parameter">logs</span> <span class="l-variable-parameter">app</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">app-1</span>  <span class="l-operator">|</span> <span class="l-function-call">Error:</span> <span class="l-variable-parameter">connect</span> <span class="l-variable-parameter">ECONNREFUSED</span> <span class="l-variable-parameter">172.18.0.2:5432</span></span>
+<span class="l-line" data-line="3"><span class="l-function-call">app-1</span>  <span class="l-operator">|</span> <span class="l-function-call">Error:</span> <span class="l-variable-parameter">connect</span> <span class="l-variable-parameter">ECONNREFUSED</span> <span class="l-variable-parameter">172.18.0.2:5432</span></span>
+<span class="l-line" data-line="4"><span class="l-function-call">app-1</span>  <span class="l-operator">|</span> <span class="l-function-call">Error:</span> <span class="l-variable-parameter">connect</span> <span class="l-variable-parameter">ECONNREFUSED</span> <span class="l-variable-parameter">172.18.0.2:5432</span></span>
+<span class="l-line" data-line="5"><span class="l-function-call">app-1</span>  <span class="l-operator">|</span> <span class="l-function-call">Connected</span> <span class="l-variable-parameter">to</span> <span class="l-variable-parameter">the</span> <span class="l-variable-parameter">database</span></span>
+<span class="l-line" data-line="6"><span class="l-function-call">app-1</span>  <span class="l-operator">|</span> <span class="l-function-call">Listening</span> <span class="l-variable-parameter">on</span> <span class="l-variable-parameter">port</span> <span class="l-number">3000</span></span></code></pre>
+<h3 id="started-is-not-ready">Started is not ready<a href="#started-is-not-ready" aria-label="Link to heading 'Started is not ready'" data-heading-content="Started is not ready" class="anchor"></a></h3>
+<p><strong>A container is started as soon as its process is running.</strong> That does not mean
+that the process can already do its job. PostgreSQL needs a few seconds to create
+its database the first time, and only then does it listen on its port. Compose
+does not know that: it started the container of <code>db</code>, so it starts the one of
+<code>app</code>, whose first connection is refused.</p>
+<p>In this example, the application exits when it cannot connect, and <code>restart: always</code> starts it again until it succeeds. It works in the end, by crashing until
+the database is ready. An application that does not exit may instead keep running
+without its database.</p>
+<h3 id="add-a-healthcheck">Add a healthcheck<a href="#add-a-healthcheck" aria-label="Link to heading 'Add a healthcheck'" data-heading-content="Add a healthcheck" class="anchor"></a></h3>
+<p>A <strong>healthcheck</strong> is a command that Docker runs regularly in a container, to find
+out whether it can do its job. Its <a href="/2026/course/408-unix-processes/#exit-status">exit status</a> is the answer: 0 if the
+container is healthy, 1 if it is not.</p>
+<p>Only the service knows what being ready means, so each kind of service has its
+own command. PostgreSQL comes with one made for this, <a href="https://www.postgresql.org/docs/18/app-pg-isready.html" target="_blank" rel="noopener noreferrer"><code>pg_isready</code></a>,
+which checks that the server accepts connections:</p>
+<pre class="lumis"><code class="language-yaml" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-property">services</span><span class="l-punctuation-delimiter">:</span></span>
+<span class="l-line" data-line="2">  <span class="l-property">db</span><span class="l-punctuation-delimiter">:</span></span>
+<span class="l-line" data-line="3">    <span class="l-property">image</span><span class="l-punctuation-delimiter">:</span> <span class="l-string">postgres:18</span></span>
+<span class="l-line l-highlighted" data-line="4">    <span class="l-property">healthcheck</span><span class="l-punctuation-delimiter">:</span></span>
+<span class="l-line l-highlighted" data-line="5">      <span class="l-property">test</span><span class="l-punctuation-delimiter">:</span> <span class="l-string">pg_isready --host localhost --username app</span></span>
+<span class="l-line l-highlighted" data-line="6">      <span class="l-property">interval</span><span class="l-punctuation-delimiter">:</span> <span class="l-string">5s</span></span>
+<span class="l-line l-highlighted" data-line="7">      <span class="l-property">timeout</span><span class="l-punctuation-delimiter">:</span> <span class="l-string">3s</span></span>
+<span class="l-line l-highlighted" data-line="8">      <span class="l-property">retries</span><span class="l-punctuation-delimiter">:</span> <span class="l-number">5</span></span>
+<span class="l-line l-highlighted" data-line="9">      <span class="l-property">start_period</span><span class="l-punctuation-delimiter">:</span> <span class="l-string">30s</span></span>
+<span class="l-line" data-line="10">    <span class="l-comment"># ...</span></span></code></pre>
+<p>Docker runs this command every 5 seconds (<code>interval</code>), and considers that it
+failed if it takes more than 3 seconds (<code>timeout</code>). After 5 failures in a row
+(<code>retries</code>), the container is unhealthy. Failures do not count during the first
+30 seconds (<code>start_period</code>), to leave the database the time to start.</p>
+<p>The status of the container now also shows its health, which is <code>starting</code>,
+<code>healthy</code> or <code>unhealthy</code>:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">compose</span> <span class="l-variable-parameter">ps</span> <span class="l-variable-parameter">db</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">NAME</span>        <span class="l-variable-parameter">IMAGE</span>         <span class="l-variable-parameter">COMMAND</span>                  <span class="l-variable-parameter">SERVICE</span>   <span class="l-variable-parameter">CREATED</span>         <span class="l-variable-parameter">STATUS</span>                   <span class="l-variable-parameter">PORTS</span></span>
+<span class="l-line" data-line="3"><span class="l-function-call">blog-db-1</span>   <span class="l-variable-parameter">postgres:18</span>   <span class="l-string">&quot;docker-entrypoint.s…&quot;</span>   <span class="l-variable-parameter">db</span>        <span class="l-number">6</span> <span class="l-variable-parameter">seconds</span> <span class="l-variable-parameter">ago</span>   <span class="l-variable-parameter">Up</span> <span class="l-number">5</span> <span class="l-variable-parameter">seconds</span> <span class="l-punctuation-bracket">(</span><span class="l-function-call">healthy</span><span class="l-punctuation-bracket">)</span>   5432/tcp</span></code></pre>
+<div class="note note-more"><div class="title"><img class="emoji" src="/2026/assets/emoji/1f4da-9515c498b6c2e3d2e3e3b5ad73b6c22f.svg" alt="📚" width="20" height="20" /><span>More information</span></div><div class="content"><p>Why <code>--host localhost</code>? The first time it starts, the <code>postgres</code> image runs a
+temporary server to create the database, then stops it and starts the real one.
+The temporary server does not listen on any port, only on a <a href="/2026/course/402-unix-basics/#appendix-unix-file-types">Unix socket</a>, which is what
+<code>pg_isready</code> uses by default. With <code>--host localhost</code>, it connects to the port,
+as your application does, and cannot mistake the temporary server for the real
+one.</p></div></div>
+<h3 id="wait-until-it-is-healthy">Wait until it is healthy<a href="#wait-until-it-is-healthy" aria-label="Link to heading 'Wait until it is healthy'" data-heading-content="Wait until it is healthy" class="anchor"></a></h3>
+<p>A healthcheck alone does not change when <code>app</code> starts. You must also tell Compose
+what to wait for, with the long form of <code>depends_on</code>:</p>
+<pre class="lumis"><code class="language-yaml" translate="no" tabindex="0"><span class="l-line" data-line="1"><span class="l-property">services</span><span class="l-punctuation-delimiter">:</span></span>
+<span class="l-line" data-line="2">  <span class="l-property">app</span><span class="l-punctuation-delimiter">:</span></span>
+<span class="l-line" data-line="3">    <span class="l-property">build</span><span class="l-punctuation-delimiter">:</span> <span class="l-string">.</span></span>
+<span class="l-line l-highlighted" data-line="4">    <span class="l-property">depends_on</span><span class="l-punctuation-delimiter">:</span></span>
+<span class="l-line l-highlighted" data-line="5">      <span class="l-property">db</span><span class="l-punctuation-delimiter">:</span></span>
+<span class="l-line l-highlighted" data-line="6">        <span class="l-property">condition</span><span class="l-punctuation-delimiter">:</span> <span class="l-string">service_healthy</span></span>
+<span class="l-line" data-line="7">    <span class="l-property">restart</span><span class="l-punctuation-delimiter">:</span> <span class="l-string">always</span></span>
+<span class="l-line" data-line="8">    <span class="l-comment"># ...</span></span></code></pre>
+<p>With <code>service_healthy</code>, Compose waits for the healthcheck of <code>db</code> to succeed
+before it starts <code>app</code>. The short form you saw before means <code>service_started</code>.</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">compose</span> <span class="l-variable-parameter">up</span> <span class="l-variable-parameter">--detach</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">...</span></span>
+<span class="l-line" data-line="3"> <span class="l-function-call">Container</span> <span class="l-variable-parameter">blog-db-1</span> <span class="l-variable-parameter">Starting</span></span>
+<span class="l-line" data-line="4"> <span class="l-function-call">Container</span> <span class="l-variable-parameter">blog-db-1</span> <span class="l-variable-parameter">Started</span></span>
+<span class="l-line" data-line="5"> <span class="l-function-call">Container</span> <span class="l-variable-parameter">blog-db-1</span> <span class="l-variable-parameter">Waiting</span></span>
+<span class="l-line" data-line="6"> <span class="l-function-call">Container</span> <span class="l-variable-parameter">blog-db-1</span> <span class="l-variable-parameter">Healthy</span></span>
+<span class="l-line" data-line="7"> <span class="l-function-call">Container</span> <span class="l-variable-parameter">blog-app-1</span> <span class="l-variable-parameter">Starting</span></span>
+<span class="l-line" data-line="8"> <span class="l-function-call">Container</span> <span class="l-variable-parameter">blog-app-1</span> <span class="l-variable-parameter">Started</span></span>
+<span class="l-line" data-line="9"></span>
+<span class="l-line" data-line="10">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">compose</span> <span class="l-variable-parameter">logs</span> <span class="l-variable-parameter">app</span></span>
+<span class="l-line" data-line="11"><span class="l-function-call">app-1</span>  <span class="l-operator">|</span> <span class="l-function-call">Connected</span> <span class="l-variable-parameter">to</span> <span class="l-variable-parameter">the</span> <span class="l-variable-parameter">database</span></span>
+<span class="l-line" data-line="12"><span class="l-function-call">app-1</span>  <span class="l-operator">|</span> <span class="l-function-call">Listening</span> <span class="l-variable-parameter">on</span> <span class="l-variable-parameter">port</span> <span class="l-number">3000</span></span></code></pre>
+<p>If the database becomes unhealthy instead, Compose does not start the application,
+and tells you which service is the problem:</p>
+<pre class="lumis"><code class="language-bash" translate="no" tabindex="0"><span class="l-line" data-line="1">$<span class="l-operator">&gt;</span> <span class="l-string-special-path">docker</span> <span class="l-function-call">compose</span> <span class="l-variable-parameter">up</span> <span class="l-variable-parameter">--detach</span></span>
+<span class="l-line" data-line="2"><span class="l-function-call">...</span></span>
+<span class="l-line" data-line="3"><span class="l-function-call">dependency</span> <span class="l-variable-parameter">failed</span> <span class="l-variable-parameter">to</span> <span class="l-variable-parameter">start:</span> <span class="l-variable-parameter">container</span> <span class="l-variable-parameter">blog-db-1</span> <span class="l-variable-parameter">is</span> <span class="l-variable-parameter">unhealthy</span></span></code></pre>
+<h3 id="what-it-does-not-do">What it does not do<a href="#what-it-does-not-do" aria-label="Link to heading 'What it does not do'" data-heading-content="What it does not do" class="anchor"></a></h3>
+<p>These conditions are only checked <strong>when Compose starts the services</strong>. They do
+not replace two other things:</p>
+<ul>
+<li><strong>An application that handles errors.</strong> The database can also stop or restart
+later, while the application is running. The application must then be able to
+connect again by itself.</li>
+<li><strong>A restart policy.</strong> <code>restart: always</code> starts a container again when its
+process stops, not when it becomes unhealthy. An unhealthy container keeps
+running until you do something about it.</li>
+</ul>
+<h2 id="appendix-going-further">Appendix: going further<a href="#appendix-going-further" aria-label="Link to heading 'Appendix: going further'" data-heading-content="Appendix: going further" class="anchor"></a></h2>
+<p>The following tools are (completely) out of scope for this course, but
+interesting to learn about if you want to go further with Docker:</p>
+<ul>
+<li><a href="https://traefik.io" target="_blank" rel="noopener noreferrer">Traefik</a> is a <strong>reverse proxy made to work with containers</strong>. With
+it, you can get rid of nginx and its site configuration files: it asks the
+Docker daemon which containers are running, and <a href="https://doc.traefik.io/traefik/providers/docker/" target="_blank" rel="noopener noreferrer">configures itself
+automatically</a>.</li>
+<li><a href="https://docs.docker.com/reference/compose-file/configs/" target="_blank" rel="noopener noreferrer"><strong>Configs</strong></a> and <a href="https://docs.docker.com/compose/how-tos/use-secrets/" target="_blank" rel="noopener noreferrer"><strong>secrets</strong></a> are two other
+things a Compose file can describe. A service only has access to the ones it
+is explicitly given, which are mounted as files in its containers. Configs
+change how a service behaves without building its image again. Secrets are for
+sensitive data, such as passwords.</li>
+<li><a href="https://docs.docker.com/engine/swarm/" target="_blank" rel="noopener noreferrer">Docker Swarm</a> connects the Docker engines of several servers together,
+allowing you to <strong>use separate machines as one pool of resources</strong>. You can
+deploy a Compose file to a swarm, which distributes the containers among its
+machines.</li>
+<li>If you want to go even further into large-scale Docker deployments, look at
+<a href="https://kubernetes.io" target="_blank" rel="noopener noreferrer">Kubernetes</a>, an open-source system for <strong>automating deployment, scaling,
+and management of containerized applications</strong>. It groups containers that make
+up an application into logical units for easy management and discovery.</li>
 </ul>
 
       <div class="@toc:hidden w-full flex justify-center items-center">
@@ -275,10 +405,27 @@ up an application into logical units for easy management and discovery.</p>
     <a href="#other-compose-concepts">Other Compose concepts</a>
     
   </li><li class="toc-entry toc-h2">
-    <a href="#going-further">Going further</a>
+    <a href="#references">References</a>
     
   </li><li class="toc-entry toc-h2">
-    <a href="#references">References</a>
+    <a href="#appendix-wait-for-the-database">Appendix: wait for the database</a>
+    <ul class="section-nav">
+  <li class="toc-entry toc-h3">
+    <a href="#started-is-not-ready">Started is not ready</a>
+    
+  </li><li class="toc-entry toc-h3">
+    <a href="#add-a-healthcheck">Add a healthcheck</a>
+    
+  </li><li class="toc-entry toc-h3">
+    <a href="#wait-until-it-is-healthy">Wait until it is healthy</a>
+    
+  </li><li class="toc-entry toc-h3">
+    <a href="#what-it-does-not-do">What it does not do</a>
+    
+  </li>
+</ul>
+  </li><li class="toc-entry toc-h2">
+    <a href="#appendix-going-further">Appendix: going further</a>
     
   </li>
 </ul>
@@ -294,7 +441,7 @@ up an application into logical units for easy management and discovery.</p>
   <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5m.75-9 3-3 2.148 2.148A12.061 12.061 0 0 1 16.5 7.605"/>
 </svg>
         </a>
-        <a href="https://github.com/ArchiDep/website/blob/9ef89d6232b620e24693cb2643aac6f92a1f5206/course/chapters/705-docker-compose/subject.md" class="tooltip" data-tip="Source code" target="_blank" rel="noopener noreferrer">
+        <a href="https://github.com/ArchiDep/website/blob/adbcaf4c9c5a4cb7d1e08318a95a1ca9043d66df/course/chapters/705-docker-compose/subject.md" class="tooltip" data-tip="Source code" target="_blank" rel="noopener noreferrer">
           <svg class="size-6 opacity-50 hover:opacity-100" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <title>GitHub</title>
   <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path>
@@ -878,7 +1025,7 @@ up an application into logical units for easy management and discovery.</p>
         <a href="/2026/course/706-docker-compose-deployment/" target="_self" class="flex items-center gap-2">
           <span class="flex items-center gap-x-2">
   <span class="size-4"><img class="emoji size-4" src="/2026/assets/emoji/1f6e0-28a6206f93399999d1a908d5c45232ad.svg" alt="Exercise" width="20" height="20" /></span>
-  <span>Deploy a PHP application with Docker Compose</span>
+  <span>Deploy a web application with Docker Compose</span>
 </span>
           
           
@@ -1003,7 +1150,7 @@ up an application into logical units for easy management and discovery.</p>
         <span class="font-title">ArchiDep</span>
       </a>
       <span class="tooltip tooltip-left">
-        <span class="tooltip-content">main@9ef89d6</span>
+        <span class="tooltip-content">main@adbcaf4</span>
         <span class="font-title">0.1.0</span>
       </span>
       
